@@ -1,0 +1,341 @@
+{
+ "說明": "點名紀錄用的同義詞表：講者說法（簡稱、英文名、常見誤聽）→ 正式代號。只放確定的對應，不確定的不放（會標「無法辨識」並保留原始說法）。not_company：不是公司的詞（產業、類股、產品、技術），people：人名，這兩類不列入點名。",
+ "tw": {
+  "TSMC": "2330",
+  "台積": "2330",
+  "Foxconn": "2317",
+  "鴻海集團": "2317",
+  "日月光": "3711",
+  "台達": "2308",
+  "光寶": "2301",
+  "中華電信": "2412",
+  "世界先進": "5347",
+  "Vanguard": "5347",
+  "士林電機": "1503",
+  "南港輪胎": "2101",
+  "台光": "2383",
+  "發哥": "2454",
+  "MTK": "2454",
+  "MediaTek": "2454",
+  "MEDIATECH": "2454",
+  "MediaTag": "2454",
+  "BizLink": "3665",
+  "貿聯": "3665",
+  "茂聯": "3665",
+  "茂蓮": "3665",
+  "L-Chip": "3661",
+  "L-chip": "3661",
+  "Elchip": "3661",
+  "Alchip": "3661",
+  "世芯": "3661",
+  "Wistron": "3231",
+  "韋創": "3231",
+  "偽創": "3231",
+  "偽創集團": "3231",
+  "緯創集團": "3231",
+  "韋印": "6669",
+  "微影": "6669",
+  "Wiwynn": "6669",
+  "河碩": "4938",
+  "建策": "3653",
+  "齊鴻": "3017",
+  "齊鸿": "3017",
+  "Yagio": "2327",
+  "Yageo": "2327",
+  "國巨": "2327",
+  "漢堂": "2404",
+  "聲達科": "3491",
+  "光盛": "6442",
+  "Foxtron": "2258",
+  "APMemory": "6531",
+  "愛普": "6531",
+  "KYEC": "2449",
+  "京元電": "2449",
+  "Archip": "3661",
+  "聯發": "2454",
+  "金豪科": "3006",
+  "華邦店": "2344",
+  "利基電": "6770",
+  "利基店": "6770",
+  "力積店": "6770",
+  "真頂": "4958",
+  "蒸鼎": "4958",
+  "大力光": "3008",
+  "富士達": "6805",
+  "和聲堂": "3026",
+  "和聲坦": "3026",
+  "國劇": "2327",
+  "國具": "2327",
+  "雙紅": "3324",
+  "信倉電": "6173",
+  "玉金光": "3406",
+  "張銀": "2801",
+  "晶圓電": "2449",
+  "華興科": "2492",
+  "瑞育": "2379",
+  "微剛": "3260",
+  "艾普": "6531",
+  "實權": "4967",
+  "群演": "8299",
+  "合碩": "4938",
+  "新富發": "2542",
+  "硬業打": "2356",
+  "硬業打啦": "2356",
+  "漢宇伯德": "5469",
+  "瀚宇博德": "5469",
+  "台灣大哥大": "3045",
+  "偉創": "3231",
+  "圍影": "6669"
+ },
+ "us": {
+  "Marvel": "MRVL",
+  "Marvell": "MRVL",
+  "Avago": "AVGO",
+  "Broadcom": "AVGO",
+  "Brockham": "AVGO",
+  "Parentier": "PLTR",
+  "Pentier": "PLTR",
+  "Pelantir": "PLTR",
+  "Parenteer": "PLTR",
+  "Planetier": "PLTR",
+  "Palantir": "PLTR",
+  "Cloudstrike": "CRWD",
+  "Crosstrike": "CRWD",
+  "Crossride": "CRWD",
+  "CrowdStrike": "CRWD",
+  "Lumenton": "LITE",
+  "Lumaton": "LITE",
+  "Lumentum": "LITE",
+  "Cohereen": "COHR",
+  "Coherent": "COHR",
+  "Supermicro": "SMCI",
+  "美超微": "SMCI",
+  "Selastica": "CLS",
+  "Celestica": "CLS",
+  "Flectronic": "FLEX",
+  "Flextronics": "FLEX",
+  "Anphenol": "APH",
+  "Amphenol": "APH",
+  "Credo": "CRDO",
+  "Cloudflare": "NET",
+  "Calflare": "NET",
+  "Teladoc": "TDOC",
+  "Square": "XYZ",
+  "Robinhood": "HOOD",
+  "Lululemon": "LULU",
+  "Selforce": "CRM",
+  "Salesforce": "CRM",
+  "CoreWeave": "CRWV",
+  "Corewave": "CRWV",
+  "Navius": "NBIS",
+  "Nebius": "NBIS",
+  "AOI": "AAOI",
+  "Estar Labs": "ALAB",
+  "SDR Labs": "ALAB",
+  "Style Labs": "ALAB",
+  "SR Lab": "ALAB",
+  "Astera Labs": "ALAB",
+  "Facebook": "META",
+  "NAM Research": "LRCX",
+  "Lam Research": "LRCX",
+  "柯林": "LRCX",
+  "科林": "LRCX",
+  "科林研發": "LRCX",
+  "硬材": "AMAT",
+  "應材": "AMAT",
+  "應用材料": "AMAT",
+  "SML": "ASML",
+  "艾司摩爾": "ASML",
+  "康寧玻璃": "GLW",
+  "康寧": "GLW",
+  "HiMax": "HIMX",
+  "Himax": "HIMX",
+  "奇景": "HIMX",
+  "QUACOM": "QCOM",
+  "Qualcomm": "QCOM",
+  "IVIDIA": "NVDA",
+  "英跳": "INTC",
+  "SpaceX": "SPCX",
+  "Space X": "SPCX",
+  "太空探索": "SPCX",
+  "Anthropic": "ANT",
+  "Cerebras": "CBRS",
+  "Navitas": "NVTS",
+  "Crowstrike": "CRWD",
+  "MACOM": "MTSI",
+  "惠普": "HPQ"
+ },
+ "other": {
+  "TEL": [
+   "8035.T",
+   "日股"
+  ],
+  "東京威力科創TEL": [
+   "8035.T",
+   "日股"
+  ],
+  "Fujitsu": [
+   "6702.T",
+   "日股"
+  ],
+  "富士通": [
+   "6702.T",
+   "日股"
+  ],
+  "Softbank": [
+   "9984.T",
+   "日股"
+  ],
+  "SoftBank": [
+   "9984.T",
+   "日股"
+  ],
+  "三星電機": [
+   "009150.KS",
+   "韓股"
+  ],
+  "風華高科": [
+   "000636.SZ",
+   "陸股"
+  ],
+  "Harmonic Drive Systems": [
+   "6324.T",
+   "日股"
+  ],
+  "Socionext": [
+   "6526.T",
+   "日股"
+  ],
+  "日東坊": [
+   "3110.T",
+   "日股"
+  ],
+  "日東紡": [
+   "3110.T",
+   "日股"
+  ],
+  "FII": [
+   "601138.SS",
+   "陸股"
+  ],
+  "工業富聯": [
+   "601138.SS",
+   "陸股"
+  ],
+  "SK Hynix": [
+   "000660.KS",
+   "韓股"
+  ],
+  "SK hynix": [
+   "000660.KS",
+   "韓股"
+  ],
+  "Samsung": [
+   "005930.KS",
+   "韓股"
+  ],
+  "SEMCO": [
+   "009150.KS",
+   "韓股"
+  ],
+  "Panasonic": [
+   "6752.T",
+   "日股"
+  ],
+  "Nichicon": [
+   "6996.T",
+   "日股"
+  ],
+  "Nichikon": [
+   "6996.T",
+   "日股"
+  ],
+  "Nippon Kemicon": [
+   "6997.T",
+   "日股"
+  ],
+  "Chemicon": [
+   "6997.T",
+   "日股"
+  ],
+  "Murata": [
+   "6981.T",
+   "日股"
+  ],
+  "IFX": [
+   "IFX.DE",
+   "德股"
+  ],
+  "Infineon": [
+   "IFX.DE",
+   "德股"
+  ],
+  "三星": [
+   "005930.KS",
+   "韓股"
+  ],
+  "三星電子": [
+   "005930.KS",
+   "韓股"
+  ]
+ },
+ "not_company": [
+  "記憶體股",
+  "記憶體",
+  "食品股",
+  "動能股",
+  "軟體股",
+  "光通",
+  "矽晶圓",
+  "ABF宅板",
+  "ABF載板",
+  "MLCC",
+  "TLVR",
+  "Power Rack",
+  "PowerRack",
+  "Neo Cloud",
+  "Optical Engines",
+  "CW LASER",
+  "Sidecar",
+  "Dimman",
+  "正二",
+  "正惡",
+  "台穀",
+  "台股",
+  "AWS",
+  "Azure",
+  "Starlink",
+  "Grog",
+  "Grok",
+  "TikTok",
+  "X",
+  "港鐵界0050",
+  "ERG",
+  "被動元件",
+  "權值股",
+  "金融股",
+  "航運股",
+  "費半",
+  "費半指數",
+  "日本",
+  "建設",
+  "台灣加權",
+  "ABF",
+  "陸續",
+  "持續",
+  "繼續",
+  "陸陸續續"
+ ],
+ "people": [
+  "木頭姐",
+  "馬斯克",
+  "川普",
+  "Stanley Druckenmiller",
+  "Ryan Peterson",
+  "孫正義",
+  "黃仁勳",
+  "巴菲特",
+  "蘇姿丰",
+  "鮑爾"
+ ]
+}

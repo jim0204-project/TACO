@@ -1,0 +1,11891 @@
+{
+"source": "N-STOCK market.sqlite3 securities",
+"updated": "2026-12-14 21:53",
+"stocks": {
+"006201": {
+"name": "元大富櫃50",
+"market": "上櫃",
+"type": "ETF"
+},
+"00679B": {
+"name": "元大美債20年",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00687B": {
+"name": "國泰20年美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00687C": {
+"name": "國泰20年美債+櫃U",
+"market": "上櫃",
+"type": "ETF"
+},
+"00694B": {
+"name": "富邦美債1-3",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00695B": {
+"name": "富邦美債7-10",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00696B": {
+"name": "富邦美債20年",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00697B": {
+"name": "元大美債7-10",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00719B": {
+"name": "元大美債1-3",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00720B": {
+"name": "元大投資級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00722B": {
+"name": "群益投資級電信債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00723B": {
+"name": "群益投資級科技債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00724B": {
+"name": "群益投資級金融債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00725B": {
+"name": "國泰投資級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00726B": {
+"name": "國泰新興投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00727B": {
+"name": "國泰優選非投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00734B": {
+"name": "台新JPM新興債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00740B": {
+"name": "富邦全球投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00741B": {
+"name": "富邦全球非投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00746B": {
+"name": "富邦A級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00749B": {
+"name": "凱基新興債10+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00750B": {
+"name": "凱基科技債10+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00751B": {
+"name": "元大AAA至A公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00754B": {
+"name": "群益AAA-AA公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00755B": {
+"name": "群益投資級公用債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00756B": {
+"name": "群益投等新興公債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00758B": {
+"name": "復華能源債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00759B": {
+"name": "復華製藥債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00760B": {
+"name": "復華新興企業債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00761B": {
+"name": "國泰A級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00764B": {
+"name": "群益25年美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00768B": {
+"name": "復華20年美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00772B": {
+"name": "中信高評級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00773B": {
+"name": "中信優先金融債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00777B": {
+"name": "凱基AAA至A公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00778B": {
+"name": "凱基金融債20+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00779B": {
+"name": "凱基美債25+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00780B": {
+"name": "國泰A級金融債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00781B": {
+"name": "國泰A級科技債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00782B": {
+"name": "國泰A級公用債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00785B": {
+"name": "富邦金融投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00786B": {
+"name": "元大10年IG銀行債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00787B": {
+"name": "元大10年IG醫療債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00788B": {
+"name": "元大10年IG電能債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00789B": {
+"name": "復華公司債A3",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00791B": {
+"name": "復華信用債1-5",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00792B": {
+"name": "群益A級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00793B": {
+"name": "群益AAA-A醫療債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00795B": {
+"name": "中信美國公債20年",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00799B": {
+"name": "國泰A級醫療債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00834B": {
+"name": "第一金金融債10+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00836B": {
+"name": "永豐10年A公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00840B": {
+"name": "凱基IG精選15+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00841B": {
+"name": "凱基AAA-AA公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00842B": {
+"name": "台新美元銀行債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00844B": {
+"name": "台新15年IG金融債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00845B": {
+"name": "富邦新興投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00846B": {
+"name": "富邦歐洲銀行債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00847B": {
+"name": "中信美國市政債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00848B": {
+"name": "中信新興亞洲債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00849B": {
+"name": "中信EM主權債0-5",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00853B": {
+"name": "統一美債10年Aa-A",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00856B": {
+"name": "永豐1-3年美公債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00857B": {
+"name": "永豐20年美公債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00858": {
+"name": "永豐美國500大",
+"market": "上櫃",
+"type": "ETF"
+},
+"00859B": {
+"name": "群益0-1年美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00860B": {
+"name": "群益1-5Y投資級債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00862B": {
+"name": "中信投資級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00863B": {
+"name": "中信全球電信債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00864B": {
+"name": "中信美國公債0-1",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00867B": {
+"name": "台新A-BBB電信債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00870B": {
+"name": "元大15年EM主權債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00877": {
+"name": "復華中國5G",
+"market": "上櫃",
+"type": "ETF"
+},
+"00884B": {
+"name": "中信低碳新興債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00886": {
+"name": "永豐美國科技",
+"market": "上櫃",
+"type": "ETF"
+},
+"00887": {
+"name": "永豐中國科技50大",
+"market": "上櫃",
+"type": "ETF"
+},
+"00888": {
+"name": "永豐台灣ESG",
+"market": "上櫃",
+"type": "ETF"
+},
+"00890B": {
+"name": "凱基ESG BBB債15+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00928": {
+"name": "中信上櫃ESG 30",
+"market": "上櫃",
+"type": "ETF"
+},
+"00931B": {
+"name": "統一美債20年",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00933B": {
+"name": "國泰10Y+金融債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00937B": {
+"name": "群益ESG投等債20+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00942B": {
+"name": "台新美A公司債20+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00948B": {
+"name": "中信優息投資級債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00950B": {
+"name": "凱基A級公司債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00955": {
+"name": "中信日本商社",
+"market": "上櫃",
+"type": "ETF"
+},
+"00957B": {
+"name": "兆豐US優選投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00958B": {
+"name": "永豐ESG銀行債15+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00959B": {
+"name": "大華投等美債15Y+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00966B": {
+"name": "統一ESG投等債15+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00967B": {
+"name": "元大優息美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00968B": {
+"name": "元大優息投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00969B": {
+"name": "元大零息超長美債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00970B": {
+"name": "台新BBB投等債20+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"009806": {
+"name": "台新標普500",
+"market": "上櫃",
+"type": "ETF"
+},
+"009807": {
+"name": "台新標普科技精選",
+"market": "上櫃",
+"type": "ETF"
+},
+"00980B": {
+"name": "台新特選IG債10+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00980D": {
+"name": "主動聯博投等入息",
+"market": "上櫃",
+"type": "ETF_MULTI_ASSET"
+},
+"00980T": {
+"name": "平衡凱基美國TOP",
+"market": "上櫃",
+"type": "ETF_BALANCED"
+},
+"009814": {
+"name": "富邦標普500",
+"market": "上櫃",
+"type": "ETF"
+},
+"009815": {
+"name": "大華美國MAG7+",
+"market": "上櫃",
+"type": "ETF"
+},
+"00981B": {
+"name": "第一金優選非投債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00981D": {
+"name": "主動中信非投等債",
+"market": "上櫃",
+"type": "ETF_MULTI_ASSET"
+},
+"009822": {
+"name": "華南永昌未來金融",
+"market": "上櫃",
+"type": "ETF"
+},
+"009823": {
+"name": "群益S&P500",
+"market": "上櫃",
+"type": "ETF"
+},
+"009825": {
+"name": "聯邦美國金融創新",
+"market": "上櫃",
+"type": "ETF"
+},
+"00982B": {
+"name": "FT投資級債20+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00983B": {
+"name": "大華優利美公債20",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00984B": {
+"name": "大華優利美A債15",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00985D": {
+"name": "主動貝萊德優投等",
+"market": "上櫃",
+"type": "ETF_MULTI_ASSET"
+},
+"00986B": {
+"name": "FT金融債10+",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00986D": {
+"name": "主動復華金融債息",
+"market": "上櫃",
+"type": "ETF_MULTI_ASSET"
+},
+"00987B": {
+"name": "野村10+澳洲公債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00988B": {
+"name": "玉山嚴選非投債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00989B": {
+"name": "台新美國非投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00990B": {
+"name": "國泰收益非投等債",
+"market": "上櫃",
+"type": "ETF_BOND"
+},
+"00998A": {
+"name": "主動復華金融股息",
+"market": "上櫃",
+"type": "ETF_ACTIVE"
+},
+"1240": {
+"name": "茂生農經",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1259": {
+"name": "安心",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1264": {
+"name": "德麥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1268": {
+"name": "漢來美食",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1294": {
+"name": "漢田生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1295": {
+"name": "生合",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1336": {
+"name": "台翰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1565": {
+"name": "精華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1569": {
+"name": "濱川",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1570": {
+"name": "力肯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1580": {
+"name": "新麥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1584": {
+"name": "精剛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1586": {
+"name": "和勤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1591": {
+"name": "駿吉-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1593": {
+"name": "祺驊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1595": {
+"name": "川寶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1599": {
+"name": "宏佳騰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1742": {
+"name": "台蠟",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1777": {
+"name": "生泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1780": {
+"name": "立弘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1781": {
+"name": "合世",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1784": {
+"name": "訊聯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1785": {
+"name": "光洋科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1788": {
+"name": "杏昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1796": {
+"name": "金穎生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1799": {
+"name": "易威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1813": {
+"name": "寶利徠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"1815": {
+"name": "富喬",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2035": {
+"name": "唐榮公司",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2061": {
+"name": "風青",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2063": {
+"name": "世鎧精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2064": {
+"name": "晉椿",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2065": {
+"name": "世豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2066": {
+"name": "世德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2067": {
+"name": "嘉鋼",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2070": {
+"name": "精湛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2073": {
+"name": "雄順",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2221": {
+"name": "大甲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2230": {
+"name": "泰茂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2235": {
+"name": "謚源",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2249": {
+"name": "湧盛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2596": {
+"name": "綠意",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2640": {
+"name": "大車隊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2641": {
+"name": "正德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2643": {
+"name": "捷迅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2718": {
+"name": "全心投控",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2719": {
+"name": "燦星旅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2724": {
+"name": "藝舍-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2726": {
+"name": "雅茗-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2729": {
+"name": "瓦城",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2732": {
+"name": "六角",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2734": {
+"name": "易飛網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2736": {
+"name": "富野",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2740": {
+"name": "華軒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2743": {
+"name": "山富",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2745": {
+"name": "五福",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2751": {
+"name": "王座",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2752": {
+"name": "豆府",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2754": {
+"name": "亞洲藏壽司",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2755": {
+"name": "揚秦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2756": {
+"name": "聯發國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2916": {
+"name": "滿心",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2924": {
+"name": "宏太-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2926": {
+"name": "誠品生活",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2937": {
+"name": "集雅社",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2938": {
+"name": "床的世界",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2941": {
+"name": "米斯特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2947": {
+"name": "振宇五金",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2948": {
+"name": "寶陞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"2949": {
+"name": "欣新網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3064": {
+"name": "泰偉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3066": {
+"name": "李洲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3067": {
+"name": "全域",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3071": {
+"name": "協禧",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3073": {
+"name": "天方能源",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3078": {
+"name": "僑威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3081": {
+"name": "聯亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3083": {
+"name": "網龍",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3085": {
+"name": "新零售",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3086": {
+"name": "華義*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3088": {
+"name": "艾訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3093": {
+"name": "港建*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3095": {
+"name": "及成",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3105": {
+"name": "穩懋",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3114": {
+"name": "好德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3115": {
+"name": "富榮綱",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3118": {
+"name": "進階",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3122": {
+"name": "笙泉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3128": {
+"name": "昇銳",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3131": {
+"name": "弘塑",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3141": {
+"name": "晶宏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3147": {
+"name": "大綜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3152": {
+"name": "璟德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3158": {
+"name": "嘉實",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3162": {
+"name": "精確",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3163": {
+"name": "波若威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3169": {
+"name": "亞信",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3171": {
+"name": "炎洲流通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3176": {
+"name": "基亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3178": {
+"name": "公準",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3188": {
+"name": "鑫龍騰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3191": {
+"name": "雲嘉南",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3205": {
+"name": "佰研",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3206": {
+"name": "志豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3207": {
+"name": "耀勝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3211": {
+"name": "順達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3213": {
+"name": "茂訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3217": {
+"name": "優群",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3218": {
+"name": "大學光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3219": {
+"name": "倚強科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3221": {
+"name": "台嘉碩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3224": {
+"name": "三顧",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3226": {
+"name": "龍鋒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3227": {
+"name": "原相",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3228": {
+"name": "金麗科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3230": {
+"name": "錦明",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3232": {
+"name": "昱捷",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3234": {
+"name": "光環",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3236": {
+"name": "千如",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3252": {
+"name": "海灣",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3259": {
+"name": "鑫創",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3260": {
+"name": "威剛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3264": {
+"name": "欣銓",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3265": {
+"name": "台星科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3268": {
+"name": "海德威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3272": {
+"name": "東碩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3276": {
+"name": "宇環",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3284": {
+"name": "太普高",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3285": {
+"name": "微端",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3287": {
+"name": "廣寰科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3288": {
+"name": "點晶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3289": {
+"name": "宜特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3290": {
+"name": "東浦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3293": {
+"name": "鈊象",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3294": {
+"name": "英濟",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3297": {
+"name": "杭特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3303": {
+"name": "岱稜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3306": {
+"name": "鼎天",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3310": {
+"name": "佳穎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3313": {
+"name": "斐成",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3317": {
+"name": "尼克森",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3322": {
+"name": "建舜電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3323": {
+"name": "加百裕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3324": {
+"name": "雙鴻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3325": {
+"name": "旭品",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3332": {
+"name": "幸康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3339": {
+"name": "泰谷",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3349": {
+"name": "寶德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3354": {
+"name": "律勝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3357": {
+"name": "臺慶科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3360": {
+"name": "尚立",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3362": {
+"name": "先進光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3363": {
+"name": "上詮",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3372": {
+"name": "典範",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3373": {
+"name": "熱映",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3374": {
+"name": "精材",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3379": {
+"name": "彬台",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3388": {
+"name": "崇越電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3390": {
+"name": "旭軟",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3402": {
+"name": "漢科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3430": {
+"name": "奇鈦科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3434": {
+"name": "哲固",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3438": {
+"name": "類比科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3441": {
+"name": "聯一光電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3444": {
+"name": "利機",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3455": {
+"name": "由田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3465": {
+"name": "進泰電子",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3466": {
+"name": "德晉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3467": {
+"name": "台灣精材",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3479": {
+"name": "安勤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3483": {
+"name": "力致",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3484": {
+"name": "崧騰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3485": {
+"name": "敘豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3489": {
+"name": "長耀地產",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3490": {
+"name": "單井",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3491": {
+"name": "昇達科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3492": {
+"name": "長盛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3498": {
+"name": "陽程",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3499": {
+"name": "環天科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3508": {
+"name": "位速",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3511": {
+"name": "矽瑪",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3512": {
+"name": "皇龍",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3516": {
+"name": "亞帝歐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3520": {
+"name": "華盈",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3521": {
+"name": "台鋼建設",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3522": {
+"name": "御嵿",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3523": {
+"name": "迎輝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3526": {
+"name": "凡甲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3527": {
+"name": "聚積",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3529": {
+"name": "力旺",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3531": {
+"name": "先益",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3537": {
+"name": "堡達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3540": {
+"name": "曜越",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3541": {
+"name": "西柏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3546": {
+"name": "宇峻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3548": {
+"name": "兆利",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3551": {
+"name": "世禾",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3552": {
+"name": "同致",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3555": {
+"name": "博士旺",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3556": {
+"name": "禾瑞亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3558": {
+"name": "神準",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3564": {
+"name": "其陽",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3567": {
+"name": "逸昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3570": {
+"name": "大塚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3577": {
+"name": "泓格",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3580": {
+"name": "友威科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3581": {
+"name": "博磊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3587": {
+"name": "閎康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3594": {
+"name": "磐儀",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3597": {
+"name": "映興",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3609": {
+"name": "三一東林",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3611": {
+"name": "鼎翰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3615": {
+"name": "安可",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3623": {
+"name": "富晶通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3624": {
+"name": "光頡",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3625": {
+"name": "西勝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3628": {
+"name": "盈正",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3629": {
+"name": "地心引力",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3630": {
+"name": "新鉅科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3631": {
+"name": "晟楠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3632": {
+"name": "研勤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3646": {
+"name": "艾恩特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3663": {
+"name": "鑫科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3664": {
+"name": "安瑞-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3666": {
+"name": "光耀",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3672": {
+"name": "康聯訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3675": {
+"name": "德微",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3680": {
+"name": "家登",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3684": {
+"name": "榮昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3685": {
+"name": "元創精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3687": {
+"name": "歐買尬",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3689": {
+"name": "湧德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3691": {
+"name": "碩禾",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3693": {
+"name": "營邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3707": {
+"name": "漢磊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3709": {
+"name": "鑫聯大投控",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3710": {
+"name": "連展投控",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3713": {
+"name": "新晶投控",
+"market": "上櫃",
+"type": "STOCK"
+},
+"3718": {
+"name": "中光電投控",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4102": {
+"name": "永日",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4105": {
+"name": "東洋",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4107": {
+"name": "邦特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4109": {
+"name": "加捷生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4111": {
+"name": "濟生",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4113": {
+"name": "聯上",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4114": {
+"name": "健喬",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4116": {
+"name": "明基醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4120": {
+"name": "友華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4121": {
+"name": "優盛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4123": {
+"name": "晟德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4126": {
+"name": "太醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4127": {
+"name": "天良",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4128": {
+"name": "中天",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4129": {
+"name": "聯合",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4131": {
+"name": "浩泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4138": {
+"name": "曜亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4139": {
+"name": "馬光-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4147": {
+"name": "中裕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4153": {
+"name": "鈺緯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4154": {
+"name": "樂威科-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4157": {
+"name": "太景*-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4160": {
+"name": "訊聯基因",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4161": {
+"name": "聿新科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4162": {
+"name": "智擎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4163": {
+"name": "鐿鈦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4166": {
+"name": "友霖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4167": {
+"name": "松瑞藥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4168": {
+"name": "醣聯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4171": {
+"name": "瑞基",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4173": {
+"name": "久裕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4174": {
+"name": "浩鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4175": {
+"name": "杏一",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4183": {
+"name": "福永生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4188": {
+"name": "安克",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4192": {
+"name": "杏國",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4198": {
+"name": "欣大健康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4205": {
+"name": "中華食",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4207": {
+"name": "環泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4303": {
+"name": "信立",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4304": {
+"name": "勝昱",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4305": {
+"name": "世坤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4401": {
+"name": "東隆興",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4402": {
+"name": "郡都開發",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4406": {
+"name": "新昕纖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4413": {
+"name": "飛寶企業",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4416": {
+"name": "三圓",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4417": {
+"name": "金洲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4419": {
+"name": "皇家美食",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4420": {
+"name": "光明",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4430": {
+"name": "耀億",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4432": {
+"name": "銘旺實",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4433": {
+"name": "興采",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4442": {
+"name": "竣邦-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4502": {
+"name": "健信",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4503": {
+"name": "金雨",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4506": {
+"name": "崇友",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4510": {
+"name": "高鋒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4513": {
+"name": "福裕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4523": {
+"name": "永彰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4527": {
+"name": "方方土霖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4528": {
+"name": "江興鍛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4529": {
+"name": "淳紳",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4530": {
+"name": "天意能創",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4533": {
+"name": "協易機",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4534": {
+"name": "慶騰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4535": {
+"name": "至興",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4538": {
+"name": "大詠城",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4541": {
+"name": "晟田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4542": {
+"name": "科嶠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4543": {
+"name": "萬在",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4549": {
+"name": "桓達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4550": {
+"name": "長佳",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4554": {
+"name": "橙的",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4556": {
+"name": "旭然",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4558": {
+"name": "寶緯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4561": {
+"name": "健椿",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4563": {
+"name": "百德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4568": {
+"name": "科際精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4577": {
+"name": "達航科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4580": {
+"name": "捷流閥業",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4584": {
+"name": "君帆",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4609": {
+"name": "唐鋒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4702": {
+"name": "中美實",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4706": {
+"name": "大恭",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4707": {
+"name": "磐亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4711": {
+"name": "永純",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4714": {
+"name": "永捷",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4716": {
+"name": "大立",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4721": {
+"name": "美琪瑪",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4726": {
+"name": "永昕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4728": {
+"name": "雙美",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4729": {
+"name": "熒茂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4735": {
+"name": "豪展",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4741": {
+"name": "泓瀚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4743": {
+"name": "合一",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4744": {
+"name": "皇將",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4745": {
+"name": "合富-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4747": {
+"name": "強生*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4749": {
+"name": "新應材",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4754": {
+"name": "國碳科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4760": {
+"name": "勤凱科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4767": {
+"name": "誠泰科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4768": {
+"name": "晶呈科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4772": {
+"name": "台特化",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4804": {
+"name": "大略-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4806": {
+"name": "桂田文創",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4903": {
+"name": "聯光通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4905": {
+"name": "台聯電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4907": {
+"name": "富宇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4908": {
+"name": "前鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4909": {
+"name": "新復興",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4911": {
+"name": "德英",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4923": {
+"name": "力士",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4924": {
+"name": "欣厚-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4931": {
+"name": "新盛力",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4933": {
+"name": "友輝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4939": {
+"name": "亞電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4946": {
+"name": "辣椒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4950": {
+"name": "金耘國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4951": {
+"name": "精拓科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4953": {
+"name": "緯致",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4966": {
+"name": "譜瑞-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4971": {
+"name": "IET-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4972": {
+"name": "湯石照明",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4973": {
+"name": "廣穎電通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4974": {
+"name": "亞泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4979": {
+"name": "華星光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4991": {
+"name": "環宇-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"4995": {
+"name": "晶達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5009": {
+"name": "榮剛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5011": {
+"name": "久陽",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5013": {
+"name": "強新",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5014": {
+"name": "建錩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5015": {
+"name": "華祺",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5016": {
+"name": "松和",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5201": {
+"name": "凱衛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5202": {
+"name": "力新",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5205": {
+"name": "中茂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5206": {
+"name": "坤悅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5209": {
+"name": "新鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5210": {
+"name": "寶碩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5211": {
+"name": "蒙恬",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5212": {
+"name": "凌網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5213": {
+"name": "亞昕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5220": {
+"name": "萬達光電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5223": {
+"name": "安力-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5227": {
+"name": "立凱-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5228": {
+"name": "鈺鎧",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5230": {
+"name": "雷笛克光學",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5245": {
+"name": "智晶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5251": {
+"name": "天鉞電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5263": {
+"name": "智崴",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5272": {
+"name": "笙科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5274": {
+"name": "信驊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5276": {
+"name": "達輝-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5278": {
+"name": "尚凡*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5287": {
+"name": "數字",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5289": {
+"name": "宜鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5291": {
+"name": "邑昇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5299": {
+"name": "杰力",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5301": {
+"name": "寶得利",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5302": {
+"name": "太欣",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5309": {
+"name": "系統電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5310": {
+"name": "天剛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5312": {
+"name": "寶島科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5314": {
+"name": "世紀*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5315": {
+"name": "光聯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5321": {
+"name": "美而快",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5324": {
+"name": "士開",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5328": {
+"name": "華容",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5340": {
+"name": "建榮",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5344": {
+"name": "立衛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5345": {
+"name": "馥鴻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5347": {
+"name": "世界",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5348": {
+"name": "正能量智能",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5351": {
+"name": "鈺創",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5353": {
+"name": "台林",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5355": {
+"name": "佳總",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5356": {
+"name": "協益",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5364": {
+"name": "力麗店",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5371": {
+"name": "中光電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5381": {
+"name": "光譜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5386": {
+"name": "青雲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5392": {
+"name": "能率",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5398": {
+"name": "慕康生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5403": {
+"name": "中菲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5410": {
+"name": "國眾",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5425": {
+"name": "台半",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5426": {
+"name": "振發",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5432": {
+"name": "新門",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5438": {
+"name": "東友",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5439": {
+"name": "高技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5443": {
+"name": "均豪",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5450": {
+"name": "南良",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5452": {
+"name": "佶優",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5455": {
+"name": "昇益",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5457": {
+"name": "宣德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5460": {
+"name": "同協",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5464": {
+"name": "霖宏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5465": {
+"name": "富驊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5468": {
+"name": "凱鈺",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5474": {
+"name": "聰泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5475": {
+"name": "德宏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5478": {
+"name": "智冠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5481": {
+"name": "新華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5483": {
+"name": "中美晶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5487": {
+"name": "通泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5488": {
+"name": "松普",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5489": {
+"name": "彩富",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5490": {
+"name": "同亨",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5493": {
+"name": "三聯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5498": {
+"name": "凱崴",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5508": {
+"name": "永信建",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5511": {
+"name": "德昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5512": {
+"name": "力麒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5514": {
+"name": "三豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5516": {
+"name": "雙喜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5520": {
+"name": "力泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5523": {
+"name": "豐謙",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5529": {
+"name": "鉅陞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5530": {
+"name": "龍巖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5536": {
+"name": "聖暉*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5543": {
+"name": "桓鼎-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5547": {
+"name": "久舜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5548": {
+"name": "安倉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5601": {
+"name": "台聯櫃",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5603": {
+"name": "陸海",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5604": {
+"name": "中連",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5609": {
+"name": "中菲行",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5701": {
+"name": "劍湖山",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5703": {
+"name": "亞都麗緻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5704": {
+"name": "老爺知",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5864": {
+"name": "致和證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5878": {
+"name": "台名",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5902": {
+"name": "德記",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5903": {
+"name": "全家",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5904": {
+"name": "寶雅*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"5905": {
+"name": "南仁湖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6015": {
+"name": "宏遠證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6016": {
+"name": "康和證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6020": {
+"name": "大展證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6021": {
+"name": "美好證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6023": {
+"name": "元大期貨",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6026": {
+"name": "福邦證",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6028": {
+"name": "公勝保經",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6101": {
+"name": "寬魚國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6103": {
+"name": "合邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6104": {
+"name": "創惟",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6109": {
+"name": "亞元",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6111": {
+"name": "光聚晶電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6113": {
+"name": "亞矽",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6114": {
+"name": "久威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6118": {
+"name": "建達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6121": {
+"name": "新普",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6122": {
+"name": "擎邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6123": {
+"name": "上奇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6124": {
+"name": "業強",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6125": {
+"name": "廣運",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6126": {
+"name": "信音",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6127": {
+"name": "九豪",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6129": {
+"name": "普誠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6130": {
+"name": "上亞科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6134": {
+"name": "萬旭",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6138": {
+"name": "茂達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6140": {
+"name": "訊達電腦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6143": {
+"name": "振曜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6144": {
+"name": "得利影",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6146": {
+"name": "耕興",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6147": {
+"name": "頎邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6148": {
+"name": "驊宏資",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6150": {
+"name": "撼訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6151": {
+"name": "晉倫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6154": {
+"name": "順發",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6156": {
+"name": "松上",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6158": {
+"name": "禾昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6160": {
+"name": "欣技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6161": {
+"name": "捷波",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6163": {
+"name": "華電網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6167": {
+"name": "久正",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6169": {
+"name": "昱泉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6170": {
+"name": "統振",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6171": {
+"name": "大城地產",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6173": {
+"name": "信昌電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6174": {
+"name": "安碁",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6175": {
+"name": "立敦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6179": {
+"name": "亞通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6180": {
+"name": "橘子",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6182": {
+"name": "合晶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6185": {
+"name": "幃翔",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6186": {
+"name": "新潤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6187": {
+"name": "萬潤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6188": {
+"name": "廣明",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6190": {
+"name": "萬泰科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6194": {
+"name": "育富",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6195": {
+"name": "詩肯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6198": {
+"name": "瑞築",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6199": {
+"name": "天品",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6203": {
+"name": "海韻電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6204": {
+"name": "艾華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6207": {
+"name": "雷科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6208": {
+"name": "日揚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6210": {
+"name": "慶生",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6212": {
+"name": "理銘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6217": {
+"name": "中探針",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6218": {
+"name": "豪勉",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6219": {
+"name": "富旺",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6220": {
+"name": "岳豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6221": {
+"name": "晉泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6222": {
+"name": "立軒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6223": {
+"name": "旺矽",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6227": {
+"name": "茂綸",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6228": {
+"name": "全譜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6229": {
+"name": "研通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6231": {
+"name": "系微",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6233": {
+"name": "旺玖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6234": {
+"name": "高僑",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6236": {
+"name": "中湛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6237": {
+"name": "驊訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6240": {
+"name": "松崗",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6241": {
+"name": "鑫永洋",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6242": {
+"name": "立康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6244": {
+"name": "茂迪",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6245": {
+"name": "立端",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6246": {
+"name": "臺龍",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6248": {
+"name": "沛波",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6259": {
+"name": "百徽",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6261": {
+"name": "久元",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6263": {
+"name": "普萊德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6264": {
+"name": "富裔",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6265": {
+"name": "方土昶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6266": {
+"name": "泰詠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6270": {
+"name": "倍微",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6274": {
+"name": "台燿",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6275": {
+"name": "元山",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6276": {
+"name": "安鈦克",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6279": {
+"name": "胡連",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6284": {
+"name": "佳邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6290": {
+"name": "良維",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6291": {
+"name": "沛亨",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6292": {
+"name": "迅德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6294": {
+"name": "智基",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6411": {
+"name": "晶焱",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6417": {
+"name": "韋僑",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6418": {
+"name": "詠昇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6419": {
+"name": "京晨科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6423": {
+"name": "億而得",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6425": {
+"name": "易發",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6432": {
+"name": "今展科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6435": {
+"name": "大中",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6441": {
+"name": "廣錠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6461": {
+"name": "益得",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6462": {
+"name": "神盾",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6465": {
+"name": "威潤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6469": {
+"name": "大樹",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6470": {
+"name": "宇智",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6474": {
+"name": "維夫拉克控股",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6482": {
+"name": "弘煜科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6485": {
+"name": "點序",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6486": {
+"name": "互動",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6488": {
+"name": "環球晶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6492": {
+"name": "生華科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6494": {
+"name": "九齊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6496": {
+"name": "科懋",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6498": {
+"name": "久禾光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6499": {
+"name": "益安",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6506": {
+"name": "雙邦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6508": {
+"name": "惠光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6509": {
+"name": "聚和",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6510": {
+"name": "精測",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6512": {
+"name": "啟發電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6516": {
+"name": "勤崴國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6517": {
+"name": "保勝光學",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6523": {
+"name": "達爾膚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6527": {
+"name": "明達醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6530": {
+"name": "創威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6532": {
+"name": "瑞耘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6535": {
+"name": "順藥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6538": {
+"name": "倉和",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6542": {
+"name": "隆中",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6546": {
+"name": "正基",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6547": {
+"name": "高端疫苗",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6548": {
+"name": "長科*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6556": {
+"name": "勝品",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6560": {
+"name": "欣普羅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6561": {
+"name": "是方",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6568": {
+"name": "宏觀",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6569": {
+"name": "醫揚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6570": {
+"name": "維田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6574": {
+"name": "霈方",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6576": {
+"name": "逸達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6577": {
+"name": "勁豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6578": {
+"name": "達邦蛋白",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6584": {
+"name": "南俊國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6588": {
+"name": "東典光電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6590": {
+"name": "普鴻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6593": {
+"name": "台灣銘板",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6596": {
+"name": "寬宏藝術",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6597": {
+"name": "立誠",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6603": {
+"name": "富強鑫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6604": {
+"name": "儒億",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6609": {
+"name": "瀧澤科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6612": {
+"name": "奈米醫材",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6613": {
+"name": "朋億*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6615": {
+"name": "慧智",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6616": {
+"name": "特昇-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6617": {
+"name": "共信-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6620": {
+"name": "漢達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6624": {
+"name": "萬年清",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6629": {
+"name": "泰金-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6637": {
+"name": "醫影",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6640": {
+"name": "均華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6642": {
+"name": "富致",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6643": {
+"name": "M31",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6649": {
+"name": "台生材",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6651": {
+"name": "全宇昕",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6654": {
+"name": "天正國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6661": {
+"name": "威健生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6662": {
+"name": "樂斯科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6664": {
+"name": "群翊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6667": {
+"name": "信紘科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6679": {
+"name": "鈺太",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6680": {
+"name": "鑫創電子",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6683": {
+"name": "雍智科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6684": {
+"name": "安格",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6690": {
+"name": "安碁資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6692": {
+"name": "進能服",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6693": {
+"name": "廣閎科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6697": {
+"name": "東捷資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6703": {
+"name": "軒郁",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6708": {
+"name": "天擎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6712": {
+"name": "長聖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6716": {
+"name": "應廣",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6720": {
+"name": "久昌",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6721": {
+"name": "信實",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6725": {
+"name": "矽科宏晟",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6727": {
+"name": "亞泰金屬",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6728": {
+"name": "上洋",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6730": {
+"name": "常廣",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6732": {
+"name": "昇佳電子",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6733": {
+"name": "博晟生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6735": {
+"name": "美達科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6739": {
+"name": "竹陞科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6741": {
+"name": "91APP*-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6751": {
+"name": "智聯服務",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6752": {
+"name": "叡揚",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6761": {
+"name": "穩得",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6762": {
+"name": "達亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6763": {
+"name": "綠界科技*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6767": {
+"name": "台微醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6785": {
+"name": "昱展新藥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6788": {
+"name": "華景電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6791": {
+"name": "虎門科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6803": {
+"name": "崑鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6804": {
+"name": "明係",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6811": {
+"name": "宏碁資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6821": {
+"name": "聯寶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6823": {
+"name": "濾能",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6825": {
+"name": "和暢科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6829": {
+"name": "千附精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6840": {
+"name": "東研信超",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6841": {
+"name": "長佳智能",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6843": {
+"name": "進典",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6844": {
+"name": "諾貝兒",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6846": {
+"name": "綠茵",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6855": {
+"name": "數泓科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6856": {
+"name": "鑫傳",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6859": {
+"name": "伯特光",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6865": {
+"name": "偉康科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6870": {
+"name": "騰雲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6872": {
+"name": "浩宇生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6874": {
+"name": "倍力",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6875": {
+"name": "國邑*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6877": {
+"name": "鏵友益",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6881": {
+"name": "潤德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6884": {
+"name": "海柏特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6894": {
+"name": "衛司特",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6895": {
+"name": "宏碩系統",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6898": {
+"name": "程曦資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6899": {
+"name": "創為精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6903": {
+"name": "巨漢",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6904": {
+"name": "伯鑫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6907": {
+"name": "雅特力-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6910": {
+"name": "德鴻",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6913": {
+"name": "鴻呈",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6922": {
+"name": "宸曜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6925": {
+"name": "意藍",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6929": {
+"name": "佑全",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6938": {
+"name": "藍新資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6945": {
+"name": "圓祥生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6953": {
+"name": "家碩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6961": {
+"name": "旅天下",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6967": {
+"name": "汎瑋材料",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6968": {
+"name": "萬達寵物",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6971": {
+"name": "惠民實業",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6982": {
+"name": "大井泵浦",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6983": {
+"name": "華洋精機",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6986": {
+"name": "和迅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6996": {
+"name": "力領科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"6997": {
+"name": "博弘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7402": {
+"name": "邑錡",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7547": {
+"name": "碩網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7556": {
+"name": "意德士科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7584": {
+"name": "樂意",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7642": {
+"name": "昶瑞機電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7703": {
+"name": "銳澤",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7704": {
+"name": "明遠精密",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7708": {
+"name": "全家餐飲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7709": {
+"name": "榮田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7712": {
+"name": "博盛半導體",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7713": {
+"name": "威力德生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7714": {
+"name": "創泓科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7715": {
+"name": "裕山",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7716": {
+"name": "昱臺國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7717": {
+"name": "萊德光電-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7718": {
+"name": "友鋮",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7723": {
+"name": "築間",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7728": {
+"name": "光焱科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7734": {
+"name": "印能科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7738": {
+"name": "東聯互動",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7743": {
+"name": "金利食安",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7744": {
+"name": "崴寶",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7747": {
+"name": "昕奇雲端",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7751": {
+"name": "竑騰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7753": {
+"name": "星亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7757": {
+"name": "金色三麥",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7767": {
+"name": "仁大資訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7770": {
+"name": "君曜",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7772": {
+"name": "耀穎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7777": {
+"name": "能率亞洲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7782": {
+"name": "光速火箭",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7792": {
+"name": "安葆",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7794": {
+"name": "宏碁智新",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7805": {
+"name": "威聯通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7806": {
+"name": "精華生醫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7810": {
+"name": "捷創科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7811": {
+"name": "民盛",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7814": {
+"name": "海昌生技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7819": {
+"name": "精誠金融",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7820": {
+"name": "立盈",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7825": {
+"name": "和亞智慧",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7828": {
+"name": "創新服務",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7839": {
+"name": "達人網",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7842": {
+"name": "天能綠電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7848": {
+"name": "騏億鑫",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7856": {
+"name": "漢測",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7869": {
+"name": "宏于電機",
+"market": "上櫃",
+"type": "STOCK"
+},
+"7889": {
+"name": "騰勢",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8024": {
+"name": "佑華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8027": {
+"name": "鈦昇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8032": {
+"name": "光菱",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8034": {
+"name": "榮群",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8038": {
+"name": "長園科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8040": {
+"name": "九暘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8042": {
+"name": "金山電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8043": {
+"name": "蜜望實",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8044": {
+"name": "網家",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8047": {
+"name": "星雲",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8048": {
+"name": "德勝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8049": {
+"name": "晶采",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8050": {
+"name": "廣積",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8054": {
+"name": "安國",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8059": {
+"name": "凱碩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8064": {
+"name": "東捷",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8066": {
+"name": "來思達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8067": {
+"name": "志旭",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8068": {
+"name": "全達",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8069": {
+"name": "元太",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8071": {
+"name": "能率網通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8074": {
+"name": "鉅橡",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8076": {
+"name": "伍豐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8077": {
+"name": "洛碁",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8080": {
+"name": "泰霖",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8083": {
+"name": "瑞穎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8084": {
+"name": "巨虹",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8085": {
+"name": "福華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8086": {
+"name": "宏捷科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8087": {
+"name": "麗升能源",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8088": {
+"name": "品安",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8089": {
+"name": "康全電訊",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8091": {
+"name": "翔名",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8092": {
+"name": "建暐",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8093": {
+"name": "保銳",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8096": {
+"name": "擎亞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8097": {
+"name": "常珵",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8099": {
+"name": "大世科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8102": {
+"name": "傑霖科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8107": {
+"name": "大億金茂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8109": {
+"name": "博大",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8111": {
+"name": "立碁",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8121": {
+"name": "越峰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8147": {
+"name": "正淩",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8155": {
+"name": "博智",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8171": {
+"name": "天宇",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8176": {
+"name": "智捷",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8182": {
+"name": "加高",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8183": {
+"name": "精星",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8227": {
+"name": "巨有科技",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8234": {
+"name": "新漢",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8240": {
+"name": "華宏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8255": {
+"name": "朋程",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8272": {
+"name": "全景軟體",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8277": {
+"name": "商丞",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8279": {
+"name": "生展",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8284": {
+"name": "三竹",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8289": {
+"name": "泰藝",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8291": {
+"name": "尚茂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8299": {
+"name": "群聯",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8342": {
+"name": "益張",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8349": {
+"name": "恒耀國際",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8349A": {
+"name": "恒耀甲特",
+"market": "上櫃",
+"type": "PREFERRED"
+},
+"8354": {
+"name": "冠好",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8358": {
+"name": "金居",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8383": {
+"name": "千附",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8390": {
+"name": "金益鼎",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8401": {
+"name": "白紗科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8403": {
+"name": "盛弘",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8409": {
+"name": "商之器",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8410": {
+"name": "森田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8415": {
+"name": "大國鋼",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8416": {
+"name": "實威",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8421": {
+"name": "旭源",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8423": {
+"name": "保綠-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8424": {
+"name": "惠普",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8426": {
+"name": "紅木-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8431": {
+"name": "匯鑽科",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8432": {
+"name": "東生華",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8433": {
+"name": "弘帆",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8435": {
+"name": "鉅邁",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8436": {
+"name": "大江",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8437": {
+"name": "大地-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8440": {
+"name": "綠電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8444": {
+"name": "綠河-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8446": {
+"name": "華研",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8450": {
+"name": "霹靂",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8455": {
+"name": "大拓-KY",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8472": {
+"name": "納維康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8477": {
+"name": "創業家",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8489": {
+"name": "三貝德",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8905": {
+"name": "裕國",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8906": {
+"name": "花王",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8908": {
+"name": "欣雄",
+"market": "上市",
+"type": "STOCK"
+},
+"8916": {
+"name": "光隆",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8917": {
+"name": "欣泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8921": {
+"name": "沈氏",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8923": {
+"name": "時報",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8924": {
+"name": "大田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8927": {
+"name": "北基",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8928": {
+"name": "鉅明",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8929": {
+"name": "富堡",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8930": {
+"name": "青鋼",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8931": {
+"name": "大汽電",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8932": {
+"name": "智通*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8933": {
+"name": "愛地雅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8935": {
+"name": "邦泰",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8936": {
+"name": "國統",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8937": {
+"name": "合騏*",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8938": {
+"name": "明安",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8941": {
+"name": "關中",
+"market": "上櫃",
+"type": "STOCK"
+},
+"8942": {
+"name": "森鉅",
+"market": "上櫃",
+"type": "STOCK"
+},
+"9949": {
+"name": "琉園",
+"market": "上櫃",
+"type": "STOCK"
+},
+"9950": {
+"name": "萬國通",
+"market": "上櫃",
+"type": "STOCK"
+},
+"9951": {
+"name": "皇田",
+"market": "上櫃",
+"type": "STOCK"
+},
+"9960": {
+"name": "邁達康",
+"market": "上櫃",
+"type": "STOCK"
+},
+"9962": {
+"name": "有益",
+"market": "上櫃",
+"type": "STOCK"
+},
+"00400A": {
+"name": "主動國泰動能高息",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00401A": {
+"name": "主動摩根台灣鑫收",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00402A": {
+"name": "主動安聯美國科技",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00403A": {
+"name": "主動統一升級50",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00404A": {
+"name": "主動聯博動能50",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00405A": {
+"name": "主動富邦台灣龍耀",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00406A": {
+"name": "主動中信台灣收益",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00407A": {
+"name": "主動凱基台灣",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00408A": {
+"name": "主動第一金優股息",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00410A": {
+"name": "主動永豐科技趨勢",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"0050": {
+"name": "元大台灣50",
+"market": "上市",
+"type": "ETF"
+},
+"0051": {
+"name": "元大中型100",
+"market": "上市",
+"type": "ETF"
+},
+"0052": {
+"name": "富邦科技",
+"market": "上市",
+"type": "ETF"
+},
+"0053": {
+"name": "元大電子",
+"market": "上市",
+"type": "ETF"
+},
+"0055": {
+"name": "元大MSCI金融",
+"market": "上市",
+"type": "ETF"
+},
+"0056": {
+"name": "元大高股息",
+"market": "上市",
+"type": "ETF"
+},
+"0057": {
+"name": "富邦摩台",
+"market": "上市",
+"type": "ETF"
+},
+"0061": {
+"name": "元大寶滬深",
+"market": "上市",
+"type": "ETF"
+},
+"006203": {
+"name": "元大MSCI台灣",
+"market": "上市",
+"type": "ETF"
+},
+"006204": {
+"name": "永豐臺灣加權",
+"market": "上市",
+"type": "ETF"
+},
+"006205": {
+"name": "富邦上証",
+"market": "上市",
+"type": "ETF"
+},
+"006206": {
+"name": "元大上證50",
+"market": "上市",
+"type": "ETF"
+},
+"006207": {
+"name": "復華滬深",
+"market": "上市",
+"type": "ETF"
+},
+"006208": {
+"name": "富邦台50",
+"market": "上市",
+"type": "ETF"
+},
+"00625K": {
+"name": "富邦上証+R",
+"market": "上市",
+"type": "ETF"
+},
+"00631L": {
+"name": "元大台灣50正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00632R": {
+"name": "元大台灣50反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00633L": {
+"name": "富邦上証正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00634R": {
+"name": "富邦上証反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00635U": {
+"name": "期元大S&P黃金",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00636": {
+"name": "國泰中國A50",
+"market": "上市",
+"type": "ETF"
+},
+"00636K": {
+"name": "國泰中國A50+U",
+"market": "上市",
+"type": "ETF"
+},
+"00637L": {
+"name": "元大滬深300正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00638R": {
+"name": "元大滬深300反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00639": {
+"name": "富邦深100",
+"market": "上市",
+"type": "ETF"
+},
+"00640L": {
+"name": "富邦日本正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00641R": {
+"name": "富邦日本反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00642U": {
+"name": "期元大S&P石油",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00643": {
+"name": "群益深証中小",
+"market": "上市",
+"type": "ETF"
+},
+"00643K": {
+"name": "群益深証中小+R",
+"market": "上市",
+"type": "ETF"
+},
+"00645": {
+"name": "富邦日本",
+"market": "上市",
+"type": "ETF"
+},
+"00646": {
+"name": "元大S&P500",
+"market": "上市",
+"type": "ETF"
+},
+"00647L": {
+"name": "元大S&P500正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00648R": {
+"name": "元大S&P500反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00650L": {
+"name": "復華香港正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00651R": {
+"name": "復華香港反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00652": {
+"name": "富邦印度",
+"market": "上市",
+"type": "ETF"
+},
+"00653L": {
+"name": "富邦印度正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00654R": {
+"name": "富邦印度反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00655L": {
+"name": "國泰中國A50正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00656R": {
+"name": "國泰中國A50反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00657": {
+"name": "國泰日經225",
+"market": "上市",
+"type": "ETF"
+},
+"00657K": {
+"name": "國泰日經225+U",
+"market": "上市",
+"type": "ETF"
+},
+"00660": {
+"name": "元大歐洲50",
+"market": "上市",
+"type": "ETF"
+},
+"00661": {
+"name": "元大日經225",
+"market": "上市",
+"type": "ETF"
+},
+"00662": {
+"name": "富邦NASDAQ",
+"market": "上市",
+"type": "ETF"
+},
+"00663L": {
+"name": "國泰臺灣加權正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00664R": {
+"name": "國泰臺灣加權反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00665L": {
+"name": "富邦恒生國企正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00666R": {
+"name": "富邦恒生國企反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00668": {
+"name": "國泰美國道瓊",
+"market": "上市",
+"type": "ETF"
+},
+"00668K": {
+"name": "國泰美國道瓊+U",
+"market": "上市",
+"type": "ETF"
+},
+"00669R": {
+"name": "國泰美國道瓊反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00670L": {
+"name": "富邦NASDAQ正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00671R": {
+"name": "富邦NASDAQ反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00673R": {
+"name": "期元大S&P原油反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00674R": {
+"name": "期元大S&P黃金反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00675L": {
+"name": "富邦臺灣加權正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00676R": {
+"name": "富邦臺灣加權反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00678": {
+"name": "群益那斯達克生技",
+"market": "上市",
+"type": "ETF"
+},
+"00680L": {
+"name": "元大美債20正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00681R": {
+"name": "元大美債20反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00682U": {
+"name": "期元大美元指數",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00683L": {
+"name": "期元大美元指正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00684R": {
+"name": "期元大美元指反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00685L": {
+"name": "群益臺灣加權正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00686R": {
+"name": "群益臺灣加權反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00688L": {
+"name": "國泰20年美債正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00689R": {
+"name": "國泰20年美債反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00690": {
+"name": "兆豐藍籌30",
+"market": "上市",
+"type": "ETF"
+},
+"00692": {
+"name": "富邦公司治理",
+"market": "上市",
+"type": "ETF"
+},
+"00693U": {
+"name": "期街口S&P黃豆",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00700": {
+"name": "富邦恒生國企",
+"market": "上市",
+"type": "ETF"
+},
+"00701": {
+"name": "國泰股利精選30",
+"market": "上市",
+"type": "ETF"
+},
+"00702": {
+"name": "國泰標普低波高息",
+"market": "上市",
+"type": "ETF"
+},
+"00703": {
+"name": "台新MSCI中國",
+"market": "上市",
+"type": "ETF"
+},
+"00706L": {
+"name": "期元大S&P日圓正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00707R": {
+"name": "期元大S&P日圓反1",
+"market": "上市",
+"type": "ETF_INVERSE"
+},
+"00708L": {
+"name": "期元大S&P黃金正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00709": {
+"name": "富邦歐洲",
+"market": "上市",
+"type": "ETF"
+},
+"00710B": {
+"name": "復華彭博非投等債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00711B": {
+"name": "復華彭博新興債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00712": {
+"name": "復華富時不動產",
+"market": "上市",
+"type": "ETF"
+},
+"00713": {
+"name": "元大台灣高息低波",
+"market": "上市",
+"type": "ETF"
+},
+"00714": {
+"name": "群益道瓊美國地產",
+"market": "上市",
+"type": "ETF"
+},
+"00715L": {
+"name": "期街口布蘭特正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00717": {
+"name": "富邦美國特別股",
+"market": "上市",
+"type": "ETF"
+},
+"00728": {
+"name": "第一金工業30",
+"market": "上市",
+"type": "ETF"
+},
+"00730": {
+"name": "富邦臺灣優質高息",
+"market": "上市",
+"type": "ETF"
+},
+"00731": {
+"name": "復華富時高息低波",
+"market": "上市",
+"type": "ETF"
+},
+"00733": {
+"name": "富邦臺灣中小",
+"market": "上市",
+"type": "ETF"
+},
+"00735": {
+"name": "國泰臺韓科技",
+"market": "上市",
+"type": "ETF"
+},
+"00736": {
+"name": "國泰新興市場",
+"market": "上市",
+"type": "ETF"
+},
+"00737": {
+"name": "國泰AI機器人",
+"market": "上市",
+"type": "ETF"
+},
+"00738U": {
+"name": "期元大道瓊白銀",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00739": {
+"name": "元大MSCI A股",
+"market": "上市",
+"type": "ETF"
+},
+"00752": {
+"name": "中信中國50",
+"market": "上市",
+"type": "ETF"
+},
+"00753L": {
+"name": "中信中國50正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00757": {
+"name": "統一FANG+",
+"market": "上市",
+"type": "ETF"
+},
+"00762": {
+"name": "元大全球AI",
+"market": "上市",
+"type": "ETF"
+},
+"00763U": {
+"name": "期街口道瓊銅",
+"market": "上市",
+"type": "ETF_FUTURES"
+},
+"00770": {
+"name": "國泰北美科技",
+"market": "上市",
+"type": "ETF"
+},
+"00771": {
+"name": "元大US高息特別股",
+"market": "上市",
+"type": "ETF"
+},
+"00775B": {
+"name": "台新投等債15+",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00783": {
+"name": "富邦中証500",
+"market": "上市",
+"type": "ETF"
+},
+"00830": {
+"name": "國泰費城半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00850": {
+"name": "元大臺灣ESG永續",
+"market": "上市",
+"type": "ETF"
+},
+"00851": {
+"name": "台新全球AI",
+"market": "上市",
+"type": "ETF"
+},
+"00852L": {
+"name": "國泰美國道瓊正2",
+"market": "上市",
+"type": "ETF_LEVERAGED"
+},
+"00861": {
+"name": "元大全球未來通訊",
+"market": "上市",
+"type": "ETF"
+},
+"00865B": {
+"name": "國泰US短期公債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00875": {
+"name": "國泰網路資安",
+"market": "上市",
+"type": "ETF"
+},
+"00876": {
+"name": "元大全球5G",
+"market": "上市",
+"type": "ETF"
+},
+"00878": {
+"name": "國泰永續高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00881": {
+"name": "國泰台灣科技龍頭",
+"market": "上市",
+"type": "ETF"
+},
+"00882": {
+"name": "中信中國高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00885": {
+"name": "富邦越南",
+"market": "上市",
+"type": "ETF"
+},
+"00891": {
+"name": "中信關鍵半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00892": {
+"name": "富邦台灣半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00893": {
+"name": "國泰智能電動車",
+"market": "上市",
+"type": "ETF"
+},
+"00894": {
+"name": "中信小資高價30",
+"market": "上市",
+"type": "ETF"
+},
+"00895": {
+"name": "富邦未來車",
+"market": "上市",
+"type": "ETF"
+},
+"00896": {
+"name": "中信綠能及電動車",
+"market": "上市",
+"type": "ETF"
+},
+"00897": {
+"name": "富邦基因免疫生技",
+"market": "上市",
+"type": "ETF"
+},
+"00898": {
+"name": "國泰基因免疫革命",
+"market": "上市",
+"type": "ETF"
+},
+"00899": {
+"name": "FT潔淨能源",
+"market": "上市",
+"type": "ETF"
+},
+"00900": {
+"name": "富邦特選高股息30",
+"market": "上市",
+"type": "ETF"
+},
+"00901": {
+"name": "永豐智能車供應鏈",
+"market": "上市",
+"type": "ETF"
+},
+"00902": {
+"name": "中信電池及儲能",
+"market": "上市",
+"type": "ETF"
+},
+"00903": {
+"name": "富邦元宇宙",
+"market": "上市",
+"type": "ETF"
+},
+"00904": {
+"name": "台新臺灣半導體30",
+"market": "上市",
+"type": "ETF"
+},
+"00905": {
+"name": "FT臺灣Smart",
+"market": "上市",
+"type": "ETF"
+},
+"00907": {
+"name": "永豐優息存股",
+"market": "上市",
+"type": "ETF"
+},
+"00908": {
+"name": "富邦入息REITs+",
+"market": "上市",
+"type": "ETF"
+},
+"00909": {
+"name": "國泰數位支付服務",
+"market": "上市",
+"type": "ETF"
+},
+"00910": {
+"name": "第一金太空衛星",
+"market": "上市",
+"type": "ETF"
+},
+"00911": {
+"name": "兆豐洲際半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00912": {
+"name": "中信臺灣智慧50",
+"market": "上市",
+"type": "ETF"
+},
+"00913": {
+"name": "兆豐台灣晶圓製造",
+"market": "上市",
+"type": "ETF"
+},
+"00915": {
+"name": "凱基優選高股息30",
+"market": "上市",
+"type": "ETF"
+},
+"00916": {
+"name": "國泰全球品牌50",
+"market": "上市",
+"type": "ETF"
+},
+"00917": {
+"name": "中信特選金融",
+"market": "上市",
+"type": "ETF"
+},
+"00918": {
+"name": "大華優利高填息30",
+"market": "上市",
+"type": "ETF"
+},
+"00919": {
+"name": "群益台灣精選高息",
+"market": "上市",
+"type": "ETF"
+},
+"00920": {
+"name": "富邦ESG綠色電力",
+"market": "上市",
+"type": "ETF"
+},
+"00921": {
+"name": "兆豐龍頭等權重",
+"market": "上市",
+"type": "ETF"
+},
+"00922": {
+"name": "國泰台灣領袖50",
+"market": "上市",
+"type": "ETF"
+},
+"00923": {
+"name": "群益台ESG低碳50",
+"market": "上市",
+"type": "ETF"
+},
+"00924": {
+"name": "復華S&P500成長",
+"market": "上市",
+"type": "ETF"
+},
+"00926": {
+"name": "凱基全球菁英55",
+"market": "上市",
+"type": "ETF"
+},
+"00927": {
+"name": "群益半導體收益",
+"market": "上市",
+"type": "ETF"
+},
+"00929": {
+"name": "復華台灣科技優息",
+"market": "上市",
+"type": "ETF"
+},
+"00930": {
+"name": "永豐ESG低碳高息",
+"market": "上市",
+"type": "ETF"
+},
+"00932": {
+"name": "兆豐永續高息等權",
+"market": "上市",
+"type": "ETF"
+},
+"00934": {
+"name": "中信成長高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00935": {
+"name": "野村臺灣新科技50",
+"market": "上市",
+"type": "ETF"
+},
+"00936": {
+"name": "台新永續高息中小",
+"market": "上市",
+"type": "ETF"
+},
+"00938": {
+"name": "凱基優選30",
+"market": "上市",
+"type": "ETF"
+},
+"00939": {
+"name": "統一台灣高息動能",
+"market": "上市",
+"type": "ETF"
+},
+"00940": {
+"name": "元大台灣價值高息",
+"market": "上市",
+"type": "ETF"
+},
+"00941": {
+"name": "中信上游半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00943": {
+"name": "兆豐電子高息等權",
+"market": "上市",
+"type": "ETF"
+},
+"00944": {
+"name": "野村趨勢動能高息",
+"market": "上市",
+"type": "ETF"
+},
+"00945B": {
+"name": "凱基美國非投等債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00946": {
+"name": "群益科技高息成長",
+"market": "上市",
+"type": "ETF"
+},
+"00947": {
+"name": "台新臺灣IC設計",
+"market": "上市",
+"type": "ETF"
+},
+"00949": {
+"name": "復華日本龍頭",
+"market": "上市",
+"type": "ETF"
+},
+"00951": {
+"name": "台新日本半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00952": {
+"name": "凱基台灣AI50",
+"market": "上市",
+"type": "ETF"
+},
+"00953B": {
+"name": "群益優選非投等債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00954": {
+"name": "中信日本半導體",
+"market": "上市",
+"type": "ETF"
+},
+"00956": {
+"name": "中信日經高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00960": {
+"name": "野村全球航運龍頭",
+"market": "上市",
+"type": "ETF"
+},
+"00961": {
+"name": "FT臺灣永續高息",
+"market": "上市",
+"type": "ETF"
+},
+"00962": {
+"name": "台新AI優息動能",
+"market": "上市",
+"type": "ETF"
+},
+"00963": {
+"name": "中信全球高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00964": {
+"name": "中信亞太高股息",
+"market": "上市",
+"type": "ETF"
+},
+"00965": {
+"name": "元大航太防衛科技",
+"market": "上市",
+"type": "ETF"
+},
+"00971": {
+"name": "野村美國研發龍頭",
+"market": "上市",
+"type": "ETF"
+},
+"00972": {
+"name": "野村日本動能高息",
+"market": "上市",
+"type": "ETF"
+},
+"009800": {
+"name": "中信NASDAQ",
+"market": "上市",
+"type": "ETF"
+},
+"009801": {
+"name": "中信美國創新科技",
+"market": "上市",
+"type": "ETF"
+},
+"009802": {
+"name": "富邦旗艦50",
+"market": "上市",
+"type": "ETF"
+},
+"009803": {
+"name": "玉山市值動能50",
+"market": "上市",
+"type": "ETF"
+},
+"009804": {
+"name": "聯邦台精彩50",
+"market": "上市",
+"type": "ETF"
+},
+"009805": {
+"name": "台新美國電力基建",
+"market": "上市",
+"type": "ETF"
+},
+"009808": {
+"name": "華南永昌優選50",
+"market": "上市",
+"type": "ETF"
+},
+"009809": {
+"name": "富邦淨零ESG50",
+"market": "上市",
+"type": "ETF"
+},
+"00980A": {
+"name": "主動野村臺灣優選",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"009810": {
+"name": "玉山全球藍籌100",
+"market": "上市",
+"type": "ETF"
+},
+"009811": {
+"name": "統一美國50",
+"market": "上市",
+"type": "ETF"
+},
+"009812": {
+"name": "野村日本東證",
+"market": "上市",
+"type": "ETF"
+},
+"009813": {
+"name": "貝萊德標普卓越50",
+"market": "上市",
+"type": "ETF"
+},
+"009816": {
+"name": "凱基台灣TOP50",
+"market": "上市",
+"type": "ETF"
+},
+"009817": {
+"name": "國泰日本不動產",
+"market": "上市",
+"type": "ETF"
+},
+"009818": {
+"name": "華南永昌NASDAQxT",
+"market": "上市",
+"type": "ETF"
+},
+"009819": {
+"name": "中信數據及電力",
+"market": "上市",
+"type": "ETF"
+},
+"00981A": {
+"name": "主動統一台股增長",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00981T": {
+"name": "平衡凱基雙核收息",
+"market": "上市",
+"type": "ETF_BALANCED"
+},
+"009820": {
+"name": "元大納斯達克精選",
+"market": "上市",
+"type": "ETF"
+},
+"009821": {
+"name": "野村稀土關鍵資源",
+"market": "上市",
+"type": "ETF"
+},
+"009824": {
+"name": "群益美國科技巨頭",
+"market": "上市",
+"type": "ETF"
+},
+"009826": {
+"name": "貝萊德世界股票",
+"market": "上市",
+"type": "ETF"
+},
+"00982A": {
+"name": "主動群益台灣強棒",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00982D": {
+"name": "主動富邦動態入息",
+"market": "上市",
+"type": "ETF_MULTI_ASSET"
+},
+"00982T": {
+"name": "平衡兆豐台美動能",
+"market": "上市",
+"type": "ETF_BALANCED"
+},
+"00983A": {
+"name": "主動中信ARK創新",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00983D": {
+"name": "主動富邦複合收益",
+"market": "上市",
+"type": "ETF_MULTI_ASSET"
+},
+"00984A": {
+"name": "主動安聯台灣高息",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00984D": {
+"name": "主動聯博全球非投",
+"market": "上市",
+"type": "ETF_MULTI_ASSET"
+},
+"00985A": {
+"name": "主動野村台灣50",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00985B": {
+"name": "群益ESG投等債0-5",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00986A": {
+"name": "主動台新龍頭成長",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00987A": {
+"name": "主動台新優勢成長",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00988A": {
+"name": "主動統一全球創新",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00989A": {
+"name": "主動摩根美國科技",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00990A": {
+"name": "主動元大AI新經濟",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00991A": {
+"name": "主動復華未來50",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00991B": {
+"name": "貝萊德A級公司債",
+"market": "上市",
+"type": "ETF_BOND"
+},
+"00992A": {
+"name": "主動群益科技創新",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00993A": {
+"name": "主動安聯台灣",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00994A": {
+"name": "主動第一金台股優",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00995A": {
+"name": "主動中信台灣卓越",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00996A": {
+"name": "主動兆豐台灣豐收",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00997A": {
+"name": "主動群益美國增長",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"00999A": {
+"name": "主動野村臺灣高息",
+"market": "上市",
+"type": "ETF_ACTIVE"
+},
+"1101": {
+"name": "台泥",
+"market": "上市",
+"type": "STOCK"
+},
+"1101B": {
+"name": "台泥乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"1102": {
+"name": "亞泥",
+"market": "上市",
+"type": "STOCK"
+},
+"1103": {
+"name": "嘉泥",
+"market": "上市",
+"type": "STOCK"
+},
+"1104": {
+"name": "環泥",
+"market": "上市",
+"type": "STOCK"
+},
+"1108": {
+"name": "幸福",
+"market": "上市",
+"type": "STOCK"
+},
+"1109": {
+"name": "信大",
+"market": "上市",
+"type": "STOCK"
+},
+"1110": {
+"name": "東泥",
+"market": "上市",
+"type": "STOCK"
+},
+"1201": {
+"name": "味全",
+"market": "上市",
+"type": "STOCK"
+},
+"1203": {
+"name": "味王",
+"market": "上市",
+"type": "STOCK"
+},
+"1210": {
+"name": "大成",
+"market": "上市",
+"type": "STOCK"
+},
+"1213": {
+"name": "大飲",
+"market": "上市",
+"type": "STOCK"
+},
+"1215": {
+"name": "卜蜂",
+"market": "上市",
+"type": "STOCK"
+},
+"1216": {
+"name": "統一",
+"market": "上市",
+"type": "STOCK"
+},
+"1217": {
+"name": "愛之味",
+"market": "上市",
+"type": "STOCK"
+},
+"1218": {
+"name": "泰山",
+"market": "上市",
+"type": "STOCK"
+},
+"1219": {
+"name": "福壽",
+"market": "上市",
+"type": "STOCK"
+},
+"1220": {
+"name": "台榮",
+"market": "上市",
+"type": "STOCK"
+},
+"1225": {
+"name": "福懋油",
+"market": "上市",
+"type": "STOCK"
+},
+"1227": {
+"name": "佳格",
+"market": "上市",
+"type": "STOCK"
+},
+"1229": {
+"name": "聯華",
+"market": "上市",
+"type": "STOCK"
+},
+"1231": {
+"name": "聯華食",
+"market": "上市",
+"type": "STOCK"
+},
+"1232": {
+"name": "大統益",
+"market": "上市",
+"type": "STOCK"
+},
+"1233": {
+"name": "天仁",
+"market": "上市",
+"type": "STOCK"
+},
+"1234": {
+"name": "黑松",
+"market": "上市",
+"type": "STOCK"
+},
+"1235": {
+"name": "興泰",
+"market": "上市",
+"type": "STOCK"
+},
+"1236": {
+"name": "宏亞",
+"market": "上市",
+"type": "STOCK"
+},
+"1256": {
+"name": "鮮活果汁-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1301": {
+"name": "台塑",
+"market": "上市",
+"type": "STOCK"
+},
+"1303": {
+"name": "南亞",
+"market": "上市",
+"type": "STOCK"
+},
+"1304": {
+"name": "台聚",
+"market": "上市",
+"type": "STOCK"
+},
+"1305": {
+"name": "華夏",
+"market": "上市",
+"type": "STOCK"
+},
+"1307": {
+"name": "三芳",
+"market": "上市",
+"type": "STOCK"
+},
+"1308": {
+"name": "亞聚",
+"market": "上市",
+"type": "STOCK"
+},
+"1309": {
+"name": "台達化",
+"market": "上市",
+"type": "STOCK"
+},
+"1310": {
+"name": "台苯",
+"market": "上市",
+"type": "STOCK"
+},
+"1312": {
+"name": "國喬",
+"market": "上市",
+"type": "STOCK"
+},
+"1312A": {
+"name": "國喬特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"1313": {
+"name": "聯成",
+"market": "上市",
+"type": "STOCK"
+},
+"1314": {
+"name": "中石化",
+"market": "上市",
+"type": "STOCK"
+},
+"1315": {
+"name": "達新",
+"market": "上市",
+"type": "STOCK"
+},
+"1316": {
+"name": "上曜",
+"market": "上市",
+"type": "STOCK"
+},
+"1319": {
+"name": "東陽",
+"market": "上市",
+"type": "STOCK"
+},
+"1321": {
+"name": "大洋",
+"market": "上市",
+"type": "STOCK"
+},
+"1323": {
+"name": "永裕",
+"market": "上市",
+"type": "STOCK"
+},
+"1324": {
+"name": "地球",
+"market": "上市",
+"type": "STOCK"
+},
+"1325": {
+"name": "恆大",
+"market": "上市",
+"type": "STOCK"
+},
+"1326": {
+"name": "台化",
+"market": "上市",
+"type": "STOCK"
+},
+"1337": {
+"name": "再生-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1338": {
+"name": "廣華-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1339": {
+"name": "昭輝",
+"market": "上市",
+"type": "STOCK"
+},
+"1340": {
+"name": "勝悅-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1341": {
+"name": "富林-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1342": {
+"name": "八貫",
+"market": "上市",
+"type": "STOCK"
+},
+"1402": {
+"name": "遠東新",
+"market": "上市",
+"type": "STOCK"
+},
+"1409": {
+"name": "新纖",
+"market": "上市",
+"type": "STOCK"
+},
+"1410": {
+"name": "南染",
+"market": "上市",
+"type": "STOCK"
+},
+"1413": {
+"name": "宏洲",
+"market": "上市",
+"type": "STOCK"
+},
+"1414": {
+"name": "東和",
+"market": "上市",
+"type": "STOCK"
+},
+"1416": {
+"name": "廣豐",
+"market": "上市",
+"type": "STOCK"
+},
+"1417": {
+"name": "嘉裕",
+"market": "上市",
+"type": "STOCK"
+},
+"1418": {
+"name": "東華",
+"market": "上市",
+"type": "STOCK"
+},
+"1419": {
+"name": "新紡",
+"market": "上市",
+"type": "STOCK"
+},
+"1423": {
+"name": "利華",
+"market": "上市",
+"type": "STOCK"
+},
+"1432": {
+"name": "大魯閣",
+"market": "上市",
+"type": "STOCK"
+},
+"1434": {
+"name": "福懋",
+"market": "上市",
+"type": "STOCK"
+},
+"1435": {
+"name": "中福",
+"market": "上市",
+"type": "STOCK"
+},
+"1436": {
+"name": "華友聯",
+"market": "上市",
+"type": "STOCK"
+},
+"1437": {
+"name": "勤益控",
+"market": "上市",
+"type": "STOCK"
+},
+"1438": {
+"name": "三地開發",
+"market": "上市",
+"type": "STOCK"
+},
+"1439": {
+"name": "雋揚",
+"market": "上市",
+"type": "STOCK"
+},
+"1440": {
+"name": "南紡",
+"market": "上市",
+"type": "STOCK"
+},
+"1441": {
+"name": "大東",
+"market": "上市",
+"type": "STOCK"
+},
+"1442": {
+"name": "名軒",
+"market": "上市",
+"type": "STOCK"
+},
+"1443": {
+"name": "立益物流",
+"market": "上市",
+"type": "STOCK"
+},
+"1444": {
+"name": "力麗",
+"market": "上市",
+"type": "STOCK"
+},
+"1445": {
+"name": "大宇",
+"market": "上市",
+"type": "STOCK"
+},
+"1446": {
+"name": "宏和",
+"market": "上市",
+"type": "STOCK"
+},
+"1447": {
+"name": "力鵬",
+"market": "上市",
+"type": "STOCK"
+},
+"1449": {
+"name": "佳和",
+"market": "上市",
+"type": "STOCK"
+},
+"1451": {
+"name": "年興",
+"market": "上市",
+"type": "STOCK"
+},
+"1452": {
+"name": "宏益",
+"market": "上市",
+"type": "STOCK"
+},
+"1453": {
+"name": "大將",
+"market": "上市",
+"type": "STOCK"
+},
+"1454": {
+"name": "台富",
+"market": "上市",
+"type": "STOCK"
+},
+"1455": {
+"name": "集盛",
+"market": "上市",
+"type": "STOCK"
+},
+"1456": {
+"name": "怡華",
+"market": "上市",
+"type": "STOCK"
+},
+"1457": {
+"name": "宜進",
+"market": "上市",
+"type": "STOCK"
+},
+"1459": {
+"name": "聯發",
+"market": "上市",
+"type": "STOCK"
+},
+"1460": {
+"name": "宏遠",
+"market": "上市",
+"type": "STOCK"
+},
+"1463": {
+"name": "強盛新",
+"market": "上市",
+"type": "STOCK"
+},
+"1464": {
+"name": "得力",
+"market": "上市",
+"type": "STOCK"
+},
+"1465": {
+"name": "偉全",
+"market": "上市",
+"type": "STOCK"
+},
+"1466": {
+"name": "聚隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1467": {
+"name": "南緯",
+"market": "上市",
+"type": "STOCK"
+},
+"1468": {
+"name": "昶和",
+"market": "上市",
+"type": "STOCK"
+},
+"1470": {
+"name": "大統新創",
+"market": "上市",
+"type": "STOCK"
+},
+"1471": {
+"name": "首利",
+"market": "上市",
+"type": "STOCK"
+},
+"1472": {
+"name": "三洋實業",
+"market": "上市",
+"type": "STOCK"
+},
+"1473": {
+"name": "台南",
+"market": "上市",
+"type": "STOCK"
+},
+"1474": {
+"name": "弘裕",
+"market": "上市",
+"type": "STOCK"
+},
+"1475": {
+"name": "業旺",
+"market": "上市",
+"type": "STOCK"
+},
+"1476": {
+"name": "儒鴻",
+"market": "上市",
+"type": "STOCK"
+},
+"1477": {
+"name": "聚陽",
+"market": "上市",
+"type": "STOCK"
+},
+"1503": {
+"name": "士電",
+"market": "上市",
+"type": "STOCK"
+},
+"1504": {
+"name": "東元",
+"market": "上市",
+"type": "STOCK"
+},
+"1506": {
+"name": "正道",
+"market": "上市",
+"type": "STOCK"
+},
+"1512": {
+"name": "瑞利",
+"market": "上市",
+"type": "STOCK"
+},
+"1513": {
+"name": "中興電",
+"market": "上市",
+"type": "STOCK"
+},
+"1514": {
+"name": "亞力",
+"market": "上市",
+"type": "STOCK"
+},
+"1515": {
+"name": "力山",
+"market": "上市",
+"type": "STOCK"
+},
+"1516": {
+"name": "川飛",
+"market": "上市",
+"type": "STOCK"
+},
+"1517": {
+"name": "利奇",
+"market": "上市",
+"type": "STOCK"
+},
+"1519": {
+"name": "華城",
+"market": "上市",
+"type": "STOCK"
+},
+"1521": {
+"name": "大億",
+"market": "上市",
+"type": "STOCK"
+},
+"1522": {
+"name": "堤維西",
+"market": "上市",
+"type": "STOCK"
+},
+"1522A": {
+"name": "堤維西甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"1524": {
+"name": "耿鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"1525": {
+"name": "江申",
+"market": "上市",
+"type": "STOCK"
+},
+"1526": {
+"name": "日馳",
+"market": "上市",
+"type": "STOCK"
+},
+"1527": {
+"name": "鑽全",
+"market": "上市",
+"type": "STOCK"
+},
+"1528": {
+"name": "恩德",
+"market": "上市",
+"type": "STOCK"
+},
+"1529": {
+"name": "樂事綠能",
+"market": "上市",
+"type": "STOCK"
+},
+"1530": {
+"name": "亞崴",
+"market": "上市",
+"type": "STOCK"
+},
+"1531": {
+"name": "高林股",
+"market": "上市",
+"type": "STOCK"
+},
+"1532": {
+"name": "勤美",
+"market": "上市",
+"type": "STOCK"
+},
+"1533": {
+"name": "車王電",
+"market": "上市",
+"type": "STOCK"
+},
+"1535": {
+"name": "中宇",
+"market": "上市",
+"type": "STOCK"
+},
+"1536": {
+"name": "和大",
+"market": "上市",
+"type": "STOCK"
+},
+"1537": {
+"name": "廣隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1538": {
+"name": "正峰",
+"market": "上市",
+"type": "STOCK"
+},
+"1539": {
+"name": "巨庭",
+"market": "上市",
+"type": "STOCK"
+},
+"1540": {
+"name": "喬福",
+"market": "上市",
+"type": "STOCK"
+},
+"1541": {
+"name": "錩泰",
+"market": "上市",
+"type": "STOCK"
+},
+"1558": {
+"name": "伸興",
+"market": "上市",
+"type": "STOCK"
+},
+"1560": {
+"name": "中砂",
+"market": "上市",
+"type": "STOCK"
+},
+"1563": {
+"name": "巧新",
+"market": "上市",
+"type": "STOCK"
+},
+"1568": {
+"name": "倉佑",
+"market": "上市",
+"type": "STOCK"
+},
+"1582": {
+"name": "信錦",
+"market": "上市",
+"type": "STOCK"
+},
+"1583": {
+"name": "程泰",
+"market": "上市",
+"type": "STOCK"
+},
+"1587": {
+"name": "吉茂",
+"market": "上市",
+"type": "STOCK"
+},
+"1589": {
+"name": "永冠-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1590": {
+"name": "亞德客-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1597": {
+"name": "直得",
+"market": "上市",
+"type": "STOCK"
+},
+"1598": {
+"name": "岱宇",
+"market": "上市",
+"type": "STOCK"
+},
+"1603": {
+"name": "華電",
+"market": "上市",
+"type": "STOCK"
+},
+"1604": {
+"name": "聲寶",
+"market": "上市",
+"type": "STOCK"
+},
+"1605": {
+"name": "華新",
+"market": "上市",
+"type": "STOCK"
+},
+"1608": {
+"name": "華榮",
+"market": "上市",
+"type": "STOCK"
+},
+"1609": {
+"name": "大亞",
+"market": "上市",
+"type": "STOCK"
+},
+"1611": {
+"name": "中電",
+"market": "上市",
+"type": "STOCK"
+},
+"1612": {
+"name": "宏泰",
+"market": "上市",
+"type": "STOCK"
+},
+"1614": {
+"name": "三洋電",
+"market": "上市",
+"type": "STOCK"
+},
+"1615": {
+"name": "大山",
+"market": "上市",
+"type": "STOCK"
+},
+"1616": {
+"name": "億泰",
+"market": "上市",
+"type": "STOCK"
+},
+"1617": {
+"name": "榮星",
+"market": "上市",
+"type": "STOCK"
+},
+"1618": {
+"name": "合機",
+"market": "上市",
+"type": "STOCK"
+},
+"1623": {
+"name": "大東電",
+"market": "上市",
+"type": "STOCK"
+},
+"1626": {
+"name": "艾美特-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"1702": {
+"name": "南僑",
+"market": "上市",
+"type": "STOCK"
+},
+"1707": {
+"name": "葡萄王",
+"market": "上市",
+"type": "STOCK"
+},
+"1708": {
+"name": "東鹼",
+"market": "上市",
+"type": "STOCK"
+},
+"1709": {
+"name": "和益",
+"market": "上市",
+"type": "STOCK"
+},
+"1710": {
+"name": "東聯",
+"market": "上市",
+"type": "STOCK"
+},
+"1711": {
+"name": "永光",
+"market": "上市",
+"type": "STOCK"
+},
+"1712": {
+"name": "興農",
+"market": "上市",
+"type": "STOCK"
+},
+"1713": {
+"name": "國化",
+"market": "上市",
+"type": "STOCK"
+},
+"1714": {
+"name": "和桐",
+"market": "上市",
+"type": "STOCK"
+},
+"1717": {
+"name": "長興",
+"market": "上市",
+"type": "STOCK"
+},
+"1718": {
+"name": "中纖",
+"market": "上市",
+"type": "STOCK"
+},
+"1720": {
+"name": "生達",
+"market": "上市",
+"type": "STOCK"
+},
+"1721": {
+"name": "國慶科技",
+"market": "上市",
+"type": "STOCK"
+},
+"1722": {
+"name": "台肥",
+"market": "上市",
+"type": "STOCK"
+},
+"1723": {
+"name": "中碳",
+"market": "上市",
+"type": "STOCK"
+},
+"1725": {
+"name": "元禎",
+"market": "上市",
+"type": "STOCK"
+},
+"1726": {
+"name": "永記",
+"market": "上市",
+"type": "STOCK"
+},
+"1727": {
+"name": "中華化",
+"market": "上市",
+"type": "STOCK"
+},
+"1730": {
+"name": "花仙子",
+"market": "上市",
+"type": "STOCK"
+},
+"1731": {
+"name": "美吾華",
+"market": "上市",
+"type": "STOCK"
+},
+"1732": {
+"name": "毛寶",
+"market": "上市",
+"type": "STOCK"
+},
+"1733": {
+"name": "五鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"1734": {
+"name": "杏輝",
+"market": "上市",
+"type": "STOCK"
+},
+"1735": {
+"name": "日勝化",
+"market": "上市",
+"type": "STOCK"
+},
+"1736": {
+"name": "喬山",
+"market": "上市",
+"type": "STOCK"
+},
+"1737": {
+"name": "臺鹽",
+"market": "上市",
+"type": "STOCK"
+},
+"1752": {
+"name": "南光",
+"market": "上市",
+"type": "STOCK"
+},
+"1760": {
+"name": "寶齡富錦",
+"market": "上市",
+"type": "STOCK"
+},
+"1762": {
+"name": "中化生",
+"market": "上市",
+"type": "STOCK"
+},
+"1773": {
+"name": "勝一",
+"market": "上市",
+"type": "STOCK"
+},
+"1776": {
+"name": "展宇",
+"market": "上市",
+"type": "STOCK"
+},
+"1783": {
+"name": "和康生",
+"market": "上市",
+"type": "STOCK"
+},
+"1786": {
+"name": "科妍",
+"market": "上市",
+"type": "STOCK"
+},
+"1789": {
+"name": "神隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1795": {
+"name": "美時",
+"market": "上市",
+"type": "STOCK"
+},
+"1802": {
+"name": "台玻",
+"market": "上市",
+"type": "STOCK"
+},
+"1805": {
+"name": "寶徠",
+"market": "上市",
+"type": "STOCK"
+},
+"1806": {
+"name": "冠軍",
+"market": "上市",
+"type": "STOCK"
+},
+"1808": {
+"name": "潤隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1809": {
+"name": "中釉",
+"market": "上市",
+"type": "STOCK"
+},
+"1810": {
+"name": "和成",
+"market": "上市",
+"type": "STOCK"
+},
+"1817": {
+"name": "凱撒衛",
+"market": "上市",
+"type": "STOCK"
+},
+"1903": {
+"name": "士紙",
+"market": "上市",
+"type": "STOCK"
+},
+"1904": {
+"name": "正隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1905": {
+"name": "華紙",
+"market": "上市",
+"type": "STOCK"
+},
+"1906": {
+"name": "寶隆",
+"market": "上市",
+"type": "STOCK"
+},
+"1907": {
+"name": "永豐餘",
+"market": "上市",
+"type": "STOCK"
+},
+"1909": {
+"name": "榮成",
+"market": "上市",
+"type": "STOCK"
+},
+"2002": {
+"name": "中鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2002A": {
+"name": "中鋼特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2006": {
+"name": "東和鋼鐵",
+"market": "上市",
+"type": "STOCK"
+},
+"2007": {
+"name": "燁興",
+"market": "上市",
+"type": "STOCK"
+},
+"2008": {
+"name": "高興昌",
+"market": "上市",
+"type": "STOCK"
+},
+"2009": {
+"name": "第一銅",
+"market": "上市",
+"type": "STOCK"
+},
+"2010": {
+"name": "春源",
+"market": "上市",
+"type": "STOCK"
+},
+"2012": {
+"name": "春雨",
+"market": "上市",
+"type": "STOCK"
+},
+"2013": {
+"name": "中鋼構",
+"market": "上市",
+"type": "STOCK"
+},
+"2014": {
+"name": "中鴻",
+"market": "上市",
+"type": "STOCK"
+},
+"2015": {
+"name": "豐興",
+"market": "上市",
+"type": "STOCK"
+},
+"2017": {
+"name": "官田鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2020": {
+"name": "美亞",
+"market": "上市",
+"type": "STOCK"
+},
+"2022": {
+"name": "聚亨",
+"market": "上市",
+"type": "STOCK"
+},
+"2023": {
+"name": "燁輝",
+"market": "上市",
+"type": "STOCK"
+},
+"2024": {
+"name": "志聯",
+"market": "上市",
+"type": "STOCK"
+},
+"2025": {
+"name": "千興",
+"market": "上市",
+"type": "STOCK"
+},
+"2027": {
+"name": "大成鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2028": {
+"name": "威致",
+"market": "上市",
+"type": "STOCK"
+},
+"2029": {
+"name": "盛餘",
+"market": "上市",
+"type": "STOCK"
+},
+"2030": {
+"name": "彰源",
+"market": "上市",
+"type": "STOCK"
+},
+"2031": {
+"name": "新光鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2032": {
+"name": "新鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2033": {
+"name": "佳大",
+"market": "上市",
+"type": "STOCK"
+},
+"2034": {
+"name": "允強",
+"market": "上市",
+"type": "STOCK"
+},
+"2038": {
+"name": "海光",
+"market": "上市",
+"type": "STOCK"
+},
+"2049": {
+"name": "上銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2059": {
+"name": "川湖",
+"market": "上市",
+"type": "STOCK"
+},
+"2062": {
+"name": "橋椿",
+"market": "上市",
+"type": "STOCK"
+},
+"2069": {
+"name": "運錩",
+"market": "上市",
+"type": "STOCK"
+},
+"2072": {
+"name": "世紀能源",
+"market": "上市",
+"type": "STOCK"
+},
+"2101": {
+"name": "南港",
+"market": "上市",
+"type": "STOCK"
+},
+"2102": {
+"name": "泰豐",
+"market": "上市",
+"type": "STOCK"
+},
+"2103": {
+"name": "台橡",
+"market": "上市",
+"type": "STOCK"
+},
+"2104": {
+"name": "國際中橡",
+"market": "上市",
+"type": "STOCK"
+},
+"2105": {
+"name": "正新",
+"market": "上市",
+"type": "STOCK"
+},
+"2106": {
+"name": "建大",
+"market": "上市",
+"type": "STOCK"
+},
+"2107": {
+"name": "厚生",
+"market": "上市",
+"type": "STOCK"
+},
+"2108": {
+"name": "南帝",
+"market": "上市",
+"type": "STOCK"
+},
+"2109": {
+"name": "華豐",
+"market": "上市",
+"type": "STOCK"
+},
+"2114": {
+"name": "鑫永銓",
+"market": "上市",
+"type": "STOCK"
+},
+"2115": {
+"name": "六暉-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2201": {
+"name": "裕隆",
+"market": "上市",
+"type": "STOCK"
+},
+"2204": {
+"name": "中華",
+"market": "上市",
+"type": "STOCK"
+},
+"2206": {
+"name": "三陽工業",
+"market": "上市",
+"type": "STOCK"
+},
+"2207": {
+"name": "和泰車",
+"market": "上市",
+"type": "STOCK"
+},
+"2208": {
+"name": "台船",
+"market": "上市",
+"type": "STOCK"
+},
+"2211": {
+"name": "長榮鋼",
+"market": "上市",
+"type": "STOCK"
+},
+"2227": {
+"name": "裕日車",
+"market": "上市",
+"type": "STOCK"
+},
+"2228": {
+"name": "劍麟",
+"market": "上市",
+"type": "STOCK"
+},
+"2231": {
+"name": "為升",
+"market": "上市",
+"type": "STOCK"
+},
+"2233": {
+"name": "宇隆",
+"market": "上市",
+"type": "STOCK"
+},
+"2236": {
+"name": "百達-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2237": {
+"name": "華德動能-創",
+"market": "上市",
+"type": "STOCK"
+},
+"2239": {
+"name": "英利-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2241": {
+"name": "艾姆勒",
+"market": "上市",
+"type": "STOCK"
+},
+"2243": {
+"name": "宏旭-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2247": {
+"name": "汎德永業",
+"market": "上市",
+"type": "STOCK"
+},
+"2248": {
+"name": "華勝-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2250": {
+"name": "IKKA-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2254": {
+"name": "巨鎧精密-創",
+"market": "上市",
+"type": "STOCK"
+},
+"2258": {
+"name": "鴻華先進-創",
+"market": "上市",
+"type": "STOCK"
+},
+"2301": {
+"name": "光寶科",
+"market": "上市",
+"type": "STOCK"
+},
+"2302": {
+"name": "麗正",
+"market": "上市",
+"type": "STOCK"
+},
+"2303": {
+"name": "聯電",
+"market": "上市",
+"type": "STOCK"
+},
+"2305": {
+"name": "全友",
+"market": "上市",
+"type": "STOCK"
+},
+"2308": {
+"name": "台達電",
+"market": "上市",
+"type": "STOCK"
+},
+"2312": {
+"name": "金寶",
+"market": "上市",
+"type": "STOCK"
+},
+"2313": {
+"name": "華通",
+"market": "上市",
+"type": "STOCK"
+},
+"2314": {
+"name": "台揚",
+"market": "上市",
+"type": "STOCK"
+},
+"2316": {
+"name": "楠梓電",
+"market": "上市",
+"type": "STOCK"
+},
+"2317": {
+"name": "鴻海",
+"market": "上市",
+"type": "STOCK"
+},
+"2321": {
+"name": "東訊",
+"market": "上市",
+"type": "STOCK"
+},
+"2323": {
+"name": "中環",
+"market": "上市",
+"type": "STOCK"
+},
+"2324": {
+"name": "仁寶",
+"market": "上市",
+"type": "STOCK"
+},
+"2327": {
+"name": "國巨*",
+"market": "上市",
+"type": "STOCK"
+},
+"2328": {
+"name": "廣宇",
+"market": "上市",
+"type": "STOCK"
+},
+"2329": {
+"name": "華泰",
+"market": "上市",
+"type": "STOCK"
+},
+"2330": {
+"name": "台積電",
+"market": "上市",
+"type": "STOCK"
+},
+"2331": {
+"name": "精英",
+"market": "上市",
+"type": "STOCK"
+},
+"2332": {
+"name": "友訊",
+"market": "上市",
+"type": "STOCK"
+},
+"2337": {
+"name": "旺宏",
+"market": "上市",
+"type": "STOCK"
+},
+"2338": {
+"name": "光罩",
+"market": "上市",
+"type": "STOCK"
+},
+"2340": {
+"name": "台亞",
+"market": "上市",
+"type": "STOCK"
+},
+"2342": {
+"name": "茂矽",
+"market": "上市",
+"type": "STOCK"
+},
+"2344": {
+"name": "華邦電",
+"market": "上市",
+"type": "STOCK"
+},
+"2345": {
+"name": "智邦",
+"market": "上市",
+"type": "STOCK"
+},
+"2347": {
+"name": "聯強",
+"market": "上市",
+"type": "STOCK"
+},
+"2348": {
+"name": "海悅",
+"market": "上市",
+"type": "STOCK"
+},
+"2348A": {
+"name": "海悅甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2349": {
+"name": "錸德",
+"market": "上市",
+"type": "STOCK"
+},
+"2351": {
+"name": "順德",
+"market": "上市",
+"type": "STOCK"
+},
+"2352": {
+"name": "佳世達",
+"market": "上市",
+"type": "STOCK"
+},
+"2353": {
+"name": "宏碁",
+"market": "上市",
+"type": "STOCK"
+},
+"2354": {
+"name": "鴻準",
+"market": "上市",
+"type": "STOCK"
+},
+"2355": {
+"name": "敬鵬",
+"market": "上市",
+"type": "STOCK"
+},
+"2356": {
+"name": "英業達",
+"market": "上市",
+"type": "STOCK"
+},
+"2357": {
+"name": "華碩",
+"market": "上市",
+"type": "STOCK"
+},
+"2359": {
+"name": "所羅門",
+"market": "上市",
+"type": "STOCK"
+},
+"2360": {
+"name": "致茂",
+"market": "上市",
+"type": "STOCK"
+},
+"2362": {
+"name": "藍天",
+"market": "上市",
+"type": "STOCK"
+},
+"2363": {
+"name": "矽統",
+"market": "上市",
+"type": "STOCK"
+},
+"2364": {
+"name": "倫飛",
+"market": "上市",
+"type": "STOCK"
+},
+"2365": {
+"name": "昆盈",
+"market": "上市",
+"type": "STOCK"
+},
+"2367": {
+"name": "燿華",
+"market": "上市",
+"type": "STOCK"
+},
+"2368": {
+"name": "金像電",
+"market": "上市",
+"type": "STOCK"
+},
+"2369": {
+"name": "菱生",
+"market": "上市",
+"type": "STOCK"
+},
+"2371": {
+"name": "大同",
+"market": "上市",
+"type": "STOCK"
+},
+"2373": {
+"name": "震旦行",
+"market": "上市",
+"type": "STOCK"
+},
+"2374": {
+"name": "佳能",
+"market": "上市",
+"type": "STOCK"
+},
+"2375": {
+"name": "凱美",
+"market": "上市",
+"type": "STOCK"
+},
+"2376": {
+"name": "技嘉",
+"market": "上市",
+"type": "STOCK"
+},
+"2377": {
+"name": "微星",
+"market": "上市",
+"type": "STOCK"
+},
+"2379": {
+"name": "瑞昱",
+"market": "上市",
+"type": "STOCK"
+},
+"2380": {
+"name": "虹光",
+"market": "上市",
+"type": "STOCK"
+},
+"2382": {
+"name": "廣達",
+"market": "上市",
+"type": "STOCK"
+},
+"2383": {
+"name": "台光電",
+"market": "上市",
+"type": "STOCK"
+},
+"2385": {
+"name": "群光",
+"market": "上市",
+"type": "STOCK"
+},
+"2387": {
+"name": "精元",
+"market": "上市",
+"type": "STOCK"
+},
+"2388": {
+"name": "威盛",
+"market": "上市",
+"type": "STOCK"
+},
+"2390": {
+"name": "云辰",
+"market": "上市",
+"type": "STOCK"
+},
+"2392": {
+"name": "正崴",
+"market": "上市",
+"type": "STOCK"
+},
+"2393": {
+"name": "億光",
+"market": "上市",
+"type": "STOCK"
+},
+"2395": {
+"name": "研華",
+"market": "上市",
+"type": "STOCK"
+},
+"2397": {
+"name": "友通",
+"market": "上市",
+"type": "STOCK"
+},
+"2399": {
+"name": "映泰",
+"market": "上市",
+"type": "STOCK"
+},
+"2401": {
+"name": "凌陽",
+"market": "上市",
+"type": "STOCK"
+},
+"2402": {
+"name": "毅嘉",
+"market": "上市",
+"type": "STOCK"
+},
+"2404": {
+"name": "漢唐",
+"market": "上市",
+"type": "STOCK"
+},
+"2405": {
+"name": "輔信",
+"market": "上市",
+"type": "STOCK"
+},
+"2406": {
+"name": "國碩",
+"market": "上市",
+"type": "STOCK"
+},
+"2408": {
+"name": "南亞科",
+"market": "上市",
+"type": "STOCK"
+},
+"2409": {
+"name": "友達",
+"market": "上市",
+"type": "STOCK"
+},
+"2412": {
+"name": "中華電",
+"market": "上市",
+"type": "STOCK"
+},
+"2413": {
+"name": "環科",
+"market": "上市",
+"type": "STOCK"
+},
+"2414": {
+"name": "精技",
+"market": "上市",
+"type": "STOCK"
+},
+"2415": {
+"name": "錩新",
+"market": "上市",
+"type": "STOCK"
+},
+"2417": {
+"name": "圓剛",
+"market": "上市",
+"type": "STOCK"
+},
+"2419": {
+"name": "仲琦",
+"market": "上市",
+"type": "STOCK"
+},
+"2420": {
+"name": "新巨",
+"market": "上市",
+"type": "STOCK"
+},
+"2421": {
+"name": "建準",
+"market": "上市",
+"type": "STOCK"
+},
+"2423": {
+"name": "固緯",
+"market": "上市",
+"type": "STOCK"
+},
+"2424": {
+"name": "隴華",
+"market": "上市",
+"type": "STOCK"
+},
+"2425": {
+"name": "承啟",
+"market": "上市",
+"type": "STOCK"
+},
+"2426": {
+"name": "鼎元",
+"market": "上市",
+"type": "STOCK"
+},
+"2427": {
+"name": "三商電",
+"market": "上市",
+"type": "STOCK"
+},
+"2428": {
+"name": "興勤",
+"market": "上市",
+"type": "STOCK"
+},
+"2429": {
+"name": "銘旺科",
+"market": "上市",
+"type": "STOCK"
+},
+"2430": {
+"name": "燦坤",
+"market": "上市",
+"type": "STOCK"
+},
+"2431": {
+"name": "聯昌",
+"market": "上市",
+"type": "STOCK"
+},
+"2432": {
+"name": "倚天酷碁-創",
+"market": "上市",
+"type": "STOCK"
+},
+"2433": {
+"name": "互盛電",
+"market": "上市",
+"type": "STOCK"
+},
+"2434": {
+"name": "統懋",
+"market": "上市",
+"type": "STOCK"
+},
+"2436": {
+"name": "偉詮電",
+"market": "上市",
+"type": "STOCK"
+},
+"2438": {
+"name": "翔耀",
+"market": "上市",
+"type": "STOCK"
+},
+"2439": {
+"name": "美律",
+"market": "上市",
+"type": "STOCK"
+},
+"2440": {
+"name": "太空梭",
+"market": "上市",
+"type": "STOCK"
+},
+"2441": {
+"name": "超豐",
+"market": "上市",
+"type": "STOCK"
+},
+"2442": {
+"name": "新美齊",
+"market": "上市",
+"type": "STOCK"
+},
+"2444": {
+"name": "兆勁",
+"market": "上市",
+"type": "STOCK"
+},
+"2449": {
+"name": "京元電子",
+"market": "上市",
+"type": "STOCK"
+},
+"2450": {
+"name": "神腦",
+"market": "上市",
+"type": "STOCK"
+},
+"2451": {
+"name": "創見",
+"market": "上市",
+"type": "STOCK"
+},
+"2453": {
+"name": "凌群",
+"market": "上市",
+"type": "STOCK"
+},
+"2454": {
+"name": "聯發科",
+"market": "上市",
+"type": "STOCK"
+},
+"2455": {
+"name": "全新",
+"market": "上市",
+"type": "STOCK"
+},
+"2457": {
+"name": "飛宏",
+"market": "上市",
+"type": "STOCK"
+},
+"2458": {
+"name": "義隆",
+"market": "上市",
+"type": "STOCK"
+},
+"2459": {
+"name": "敦吉",
+"market": "上市",
+"type": "STOCK"
+},
+"2460": {
+"name": "建通",
+"market": "上市",
+"type": "STOCK"
+},
+"2461": {
+"name": "光群雷",
+"market": "上市",
+"type": "STOCK"
+},
+"2462": {
+"name": "良得電",
+"market": "上市",
+"type": "STOCK"
+},
+"2464": {
+"name": "盟立",
+"market": "上市",
+"type": "STOCK"
+},
+"2465": {
+"name": "麗臺",
+"market": "上市",
+"type": "STOCK"
+},
+"2466": {
+"name": "冠西電",
+"market": "上市",
+"type": "STOCK"
+},
+"2467": {
+"name": "志聖",
+"market": "上市",
+"type": "STOCK"
+},
+"2468": {
+"name": "華經",
+"market": "上市",
+"type": "STOCK"
+},
+"2471": {
+"name": "資通",
+"market": "上市",
+"type": "STOCK"
+},
+"2472": {
+"name": "立隆電",
+"market": "上市",
+"type": "STOCK"
+},
+"2474": {
+"name": "可成",
+"market": "上市",
+"type": "STOCK"
+},
+"2476": {
+"name": "鉅祥",
+"market": "上市",
+"type": "STOCK"
+},
+"2477": {
+"name": "美隆電",
+"market": "上市",
+"type": "STOCK"
+},
+"2478": {
+"name": "大毅",
+"market": "上市",
+"type": "STOCK"
+},
+"2480": {
+"name": "敦陽科",
+"market": "上市",
+"type": "STOCK"
+},
+"2481": {
+"name": "強茂",
+"market": "上市",
+"type": "STOCK"
+},
+"2482": {
+"name": "連宇",
+"market": "上市",
+"type": "STOCK"
+},
+"2483": {
+"name": "百容",
+"market": "上市",
+"type": "STOCK"
+},
+"2484": {
+"name": "希華",
+"market": "上市",
+"type": "STOCK"
+},
+"2485": {
+"name": "兆赫",
+"market": "上市",
+"type": "STOCK"
+},
+"2486": {
+"name": "一詮",
+"market": "上市",
+"type": "STOCK"
+},
+"2488": {
+"name": "漢平",
+"market": "上市",
+"type": "STOCK"
+},
+"2489": {
+"name": "瑞軒",
+"market": "上市",
+"type": "STOCK"
+},
+"2491": {
+"name": "吉祥全",
+"market": "上市",
+"type": "STOCK"
+},
+"2492": {
+"name": "華新科",
+"market": "上市",
+"type": "STOCK"
+},
+"2493": {
+"name": "揚博",
+"market": "上市",
+"type": "STOCK"
+},
+"2495": {
+"name": "普安",
+"market": "上市",
+"type": "STOCK"
+},
+"2496": {
+"name": "卓越",
+"market": "上市",
+"type": "STOCK"
+},
+"2497": {
+"name": "怡利電",
+"market": "上市",
+"type": "STOCK"
+},
+"2498": {
+"name": "宏達電",
+"market": "上市",
+"type": "STOCK"
+},
+"2501": {
+"name": "國建",
+"market": "上市",
+"type": "STOCK"
+},
+"2504": {
+"name": "國產",
+"market": "上市",
+"type": "STOCK"
+},
+"2505": {
+"name": "國揚",
+"market": "上市",
+"type": "STOCK"
+},
+"2506": {
+"name": "太設",
+"market": "上市",
+"type": "STOCK"
+},
+"2509": {
+"name": "全坤建",
+"market": "上市",
+"type": "STOCK"
+},
+"2511": {
+"name": "太子",
+"market": "上市",
+"type": "STOCK"
+},
+"2514": {
+"name": "龍邦",
+"market": "上市",
+"type": "STOCK"
+},
+"2515": {
+"name": "中工",
+"market": "上市",
+"type": "STOCK"
+},
+"2516": {
+"name": "新建",
+"market": "上市",
+"type": "STOCK"
+},
+"2520": {
+"name": "冠德",
+"market": "上市",
+"type": "STOCK"
+},
+"2524": {
+"name": "京城",
+"market": "上市",
+"type": "STOCK"
+},
+"2527": {
+"name": "宏璟",
+"market": "上市",
+"type": "STOCK"
+},
+"2528": {
+"name": "皇普",
+"market": "上市",
+"type": "STOCK"
+},
+"2530": {
+"name": "華建",
+"market": "上市",
+"type": "STOCK"
+},
+"2534": {
+"name": "宏盛",
+"market": "上市",
+"type": "STOCK"
+},
+"2535": {
+"name": "達欣工",
+"market": "上市",
+"type": "STOCK"
+},
+"2536": {
+"name": "宏普",
+"market": "上市",
+"type": "STOCK"
+},
+"2537": {
+"name": "聯上發",
+"market": "上市",
+"type": "STOCK"
+},
+"2538": {
+"name": "基泰",
+"market": "上市",
+"type": "STOCK"
+},
+"2539": {
+"name": "櫻花建",
+"market": "上市",
+"type": "STOCK"
+},
+"2540": {
+"name": "愛山林",
+"market": "上市",
+"type": "STOCK"
+},
+"2542": {
+"name": "興富發",
+"market": "上市",
+"type": "STOCK"
+},
+"2543": {
+"name": "皇昌",
+"market": "上市",
+"type": "STOCK"
+},
+"2545": {
+"name": "皇翔",
+"market": "上市",
+"type": "STOCK"
+},
+"2546": {
+"name": "根基",
+"market": "上市",
+"type": "STOCK"
+},
+"2547": {
+"name": "日勝生",
+"market": "上市",
+"type": "STOCK"
+},
+"2548": {
+"name": "華固",
+"market": "上市",
+"type": "STOCK"
+},
+"2597": {
+"name": "潤弘",
+"market": "上市",
+"type": "STOCK"
+},
+"2601": {
+"name": "益航",
+"market": "上市",
+"type": "STOCK"
+},
+"2603": {
+"name": "長榮",
+"market": "上市",
+"type": "STOCK"
+},
+"2605": {
+"name": "新興",
+"market": "上市",
+"type": "STOCK"
+},
+"2606": {
+"name": "裕民",
+"market": "上市",
+"type": "STOCK"
+},
+"2607": {
+"name": "榮運",
+"market": "上市",
+"type": "STOCK"
+},
+"2608": {
+"name": "嘉里大榮",
+"market": "上市",
+"type": "STOCK"
+},
+"2609": {
+"name": "陽明",
+"market": "上市",
+"type": "STOCK"
+},
+"2610": {
+"name": "華航",
+"market": "上市",
+"type": "STOCK"
+},
+"2611": {
+"name": "志信",
+"market": "上市",
+"type": "STOCK"
+},
+"2612": {
+"name": "中航",
+"market": "上市",
+"type": "STOCK"
+},
+"2613": {
+"name": "中櫃",
+"market": "上市",
+"type": "STOCK"
+},
+"2614": {
+"name": "東森",
+"market": "上市",
+"type": "STOCK"
+},
+"2615": {
+"name": "萬海",
+"market": "上市",
+"type": "STOCK"
+},
+"2616": {
+"name": "山隆",
+"market": "上市",
+"type": "STOCK"
+},
+"2617": {
+"name": "台航",
+"market": "上市",
+"type": "STOCK"
+},
+"2618": {
+"name": "長榮航",
+"market": "上市",
+"type": "STOCK"
+},
+"2630": {
+"name": "亞航",
+"market": "上市",
+"type": "STOCK"
+},
+"2633": {
+"name": "台灣高鐵",
+"market": "上市",
+"type": "STOCK"
+},
+"2634": {
+"name": "漢翔",
+"market": "上市",
+"type": "STOCK"
+},
+"2636": {
+"name": "台驊控股",
+"market": "上市",
+"type": "STOCK"
+},
+"2637": {
+"name": "慧洋-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2642": {
+"name": "宅配通",
+"market": "上市",
+"type": "STOCK"
+},
+"2645": {
+"name": "長榮航太",
+"market": "上市",
+"type": "STOCK"
+},
+"2646": {
+"name": "星宇航空",
+"market": "上市",
+"type": "STOCK"
+},
+"2701": {
+"name": "萬企",
+"market": "上市",
+"type": "STOCK"
+},
+"2702": {
+"name": "華園",
+"market": "上市",
+"type": "STOCK"
+},
+"2704": {
+"name": "國賓",
+"market": "上市",
+"type": "STOCK"
+},
+"2705": {
+"name": "六福",
+"market": "上市",
+"type": "STOCK"
+},
+"2706": {
+"name": "第一店",
+"market": "上市",
+"type": "STOCK"
+},
+"2707": {
+"name": "晶華",
+"market": "上市",
+"type": "STOCK"
+},
+"2712": {
+"name": "遠雄來",
+"market": "上市",
+"type": "STOCK"
+},
+"2722": {
+"name": "夏都",
+"market": "上市",
+"type": "STOCK"
+},
+"2723": {
+"name": "美食-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2727": {
+"name": "王品",
+"market": "上市",
+"type": "STOCK"
+},
+"2731": {
+"name": "雄獅",
+"market": "上市",
+"type": "STOCK"
+},
+"2739": {
+"name": "寒舍",
+"market": "上市",
+"type": "STOCK"
+},
+"2748": {
+"name": "雲品",
+"market": "上市",
+"type": "STOCK"
+},
+"2753": {
+"name": "八方雲集",
+"market": "上市",
+"type": "STOCK"
+},
+"2762": {
+"name": "世界健身-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2801": {
+"name": "彰銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2812": {
+"name": "台中銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2816": {
+"name": "旺旺保",
+"market": "上市",
+"type": "STOCK"
+},
+"2820": {
+"name": "華票",
+"market": "上市",
+"type": "STOCK"
+},
+"2832": {
+"name": "台產",
+"market": "上市",
+"type": "STOCK"
+},
+"2834": {
+"name": "臺企銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2836": {
+"name": "高雄銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2836A": {
+"name": "高雄銀甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2838": {
+"name": "聯邦銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2838A": {
+"name": "聯邦銀甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2845": {
+"name": "遠東銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2849": {
+"name": "安泰銀",
+"market": "上市",
+"type": "STOCK"
+},
+"2850": {
+"name": "新產",
+"market": "上市",
+"type": "STOCK"
+},
+"2851": {
+"name": "中再保",
+"market": "上市",
+"type": "STOCK"
+},
+"2852": {
+"name": "第一保",
+"market": "上市",
+"type": "STOCK"
+},
+"2855": {
+"name": "統一證",
+"market": "上市",
+"type": "STOCK"
+},
+"2867": {
+"name": "三商壽",
+"market": "上市",
+"type": "STOCK"
+},
+"2880": {
+"name": "華南金",
+"market": "上市",
+"type": "STOCK"
+},
+"2881": {
+"name": "富邦金",
+"market": "上市",
+"type": "STOCK"
+},
+"2881A": {
+"name": "富邦特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2881B": {
+"name": "富邦金乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2881C": {
+"name": "富邦金丙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2882": {
+"name": "國泰金",
+"market": "上市",
+"type": "STOCK"
+},
+"2882A": {
+"name": "國泰特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2882B": {
+"name": "國泰金乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2883": {
+"name": "凱基金",
+"market": "上市",
+"type": "STOCK"
+},
+"2883B": {
+"name": "凱基金乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2884": {
+"name": "玉山金",
+"market": "上市",
+"type": "STOCK"
+},
+"2885": {
+"name": "元大金",
+"market": "上市",
+"type": "STOCK"
+},
+"2886": {
+"name": "兆豐金",
+"market": "上市",
+"type": "STOCK"
+},
+"2887": {
+"name": "台新新光金",
+"market": "上市",
+"type": "STOCK"
+},
+"2887E": {
+"name": "台新新光戊特一",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2887F": {
+"name": "台新新光戊特二",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2887G": {
+"name": "台新新光庚特一",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2887H": {
+"name": "台新新光庚特二",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2887I": {
+"name": "台新新光辛特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2889": {
+"name": "國票金",
+"market": "上市",
+"type": "STOCK"
+},
+"2890": {
+"name": "永豐金",
+"market": "上市",
+"type": "STOCK"
+},
+"2891": {
+"name": "中信金",
+"market": "上市",
+"type": "STOCK"
+},
+"2891B": {
+"name": "中信金乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2891C": {
+"name": "中信金丙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2892": {
+"name": "第一金",
+"market": "上市",
+"type": "STOCK"
+},
+"2897": {
+"name": "王道銀行",
+"market": "上市",
+"type": "STOCK"
+},
+"2897B": {
+"name": "王道銀乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"2901": {
+"name": "欣欣",
+"market": "上市",
+"type": "STOCK"
+},
+"2903": {
+"name": "遠百",
+"market": "上市",
+"type": "STOCK"
+},
+"2904": {
+"name": "匯僑",
+"market": "上市",
+"type": "STOCK"
+},
+"2905": {
+"name": "三商",
+"market": "上市",
+"type": "STOCK"
+},
+"2906": {
+"name": "高林",
+"market": "上市",
+"type": "STOCK"
+},
+"2908": {
+"name": "特力",
+"market": "上市",
+"type": "STOCK"
+},
+"2910": {
+"name": "統領",
+"market": "上市",
+"type": "STOCK"
+},
+"2911": {
+"name": "麗嬰房",
+"market": "上市",
+"type": "STOCK"
+},
+"2912": {
+"name": "統一超",
+"market": "上市",
+"type": "STOCK"
+},
+"2913": {
+"name": "農林",
+"market": "上市",
+"type": "STOCK"
+},
+"2915": {
+"name": "潤泰全",
+"market": "上市",
+"type": "STOCK"
+},
+"2923": {
+"name": "鼎固-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2929": {
+"name": "淘帝-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2939": {
+"name": "永邑-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"2945": {
+"name": "三商家購",
+"market": "上市",
+"type": "STOCK"
+},
+"3002": {
+"name": "歐格",
+"market": "上市",
+"type": "STOCK"
+},
+"3003": {
+"name": "健和興",
+"market": "上市",
+"type": "STOCK"
+},
+"3004": {
+"name": "豐達科",
+"market": "上市",
+"type": "STOCK"
+},
+"3005": {
+"name": "神基",
+"market": "上市",
+"type": "STOCK"
+},
+"3006": {
+"name": "晶豪科",
+"market": "上市",
+"type": "STOCK"
+},
+"3008": {
+"name": "大立光",
+"market": "上市",
+"type": "STOCK"
+},
+"3010": {
+"name": "華立",
+"market": "上市",
+"type": "STOCK"
+},
+"3011": {
+"name": "今皓",
+"market": "上市",
+"type": "STOCK"
+},
+"3013": {
+"name": "晟銘電",
+"market": "上市",
+"type": "STOCK"
+},
+"3014": {
+"name": "聯陽",
+"market": "上市",
+"type": "STOCK"
+},
+"3015": {
+"name": "全漢",
+"market": "上市",
+"type": "STOCK"
+},
+"3016": {
+"name": "嘉晶",
+"market": "上市",
+"type": "STOCK"
+},
+"3017": {
+"name": "奇鋐",
+"market": "上市",
+"type": "STOCK"
+},
+"3018": {
+"name": "隆銘綠能",
+"market": "上市",
+"type": "STOCK"
+},
+"3019": {
+"name": "亞光",
+"market": "上市",
+"type": "STOCK"
+},
+"3021": {
+"name": "鴻名",
+"market": "上市",
+"type": "STOCK"
+},
+"3022": {
+"name": "威強電",
+"market": "上市",
+"type": "STOCK"
+},
+"3023": {
+"name": "信邦",
+"market": "上市",
+"type": "STOCK"
+},
+"3024": {
+"name": "憶聲",
+"market": "上市",
+"type": "STOCK"
+},
+"3025": {
+"name": "星通",
+"market": "上市",
+"type": "STOCK"
+},
+"3026": {
+"name": "禾伸堂",
+"market": "上市",
+"type": "STOCK"
+},
+"3027": {
+"name": "盛達",
+"market": "上市",
+"type": "STOCK"
+},
+"3028": {
+"name": "增你強",
+"market": "上市",
+"type": "STOCK"
+},
+"3029": {
+"name": "零壹",
+"market": "上市",
+"type": "STOCK"
+},
+"3030": {
+"name": "德律",
+"market": "上市",
+"type": "STOCK"
+},
+"3031": {
+"name": "佰鴻",
+"market": "上市",
+"type": "STOCK"
+},
+"3032": {
+"name": "偉訓",
+"market": "上市",
+"type": "STOCK"
+},
+"3033": {
+"name": "威健",
+"market": "上市",
+"type": "STOCK"
+},
+"3034": {
+"name": "聯詠",
+"market": "上市",
+"type": "STOCK"
+},
+"3035": {
+"name": "智原",
+"market": "上市",
+"type": "STOCK"
+},
+"3036": {
+"name": "文曄",
+"market": "上市",
+"type": "STOCK"
+},
+"3037": {
+"name": "欣興",
+"market": "上市",
+"type": "STOCK"
+},
+"3038": {
+"name": "全台",
+"market": "上市",
+"type": "STOCK"
+},
+"3040": {
+"name": "遠見",
+"market": "上市",
+"type": "STOCK"
+},
+"3041": {
+"name": "揚智",
+"market": "上市",
+"type": "STOCK"
+},
+"3042": {
+"name": "晶技",
+"market": "上市",
+"type": "STOCK"
+},
+"3043": {
+"name": "科風",
+"market": "上市",
+"type": "STOCK"
+},
+"3044": {
+"name": "健鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"3045": {
+"name": "台灣大",
+"market": "上市",
+"type": "STOCK"
+},
+"3046": {
+"name": "建碁",
+"market": "上市",
+"type": "STOCK"
+},
+"3047": {
+"name": "訊舟",
+"market": "上市",
+"type": "STOCK"
+},
+"3048": {
+"name": "益登",
+"market": "上市",
+"type": "STOCK"
+},
+"3049": {
+"name": "精金",
+"market": "上市",
+"type": "STOCK"
+},
+"3050": {
+"name": "鈺德",
+"market": "上市",
+"type": "STOCK"
+},
+"3051": {
+"name": "力特",
+"market": "上市",
+"type": "STOCK"
+},
+"3052": {
+"name": "夆典",
+"market": "上市",
+"type": "STOCK"
+},
+"3054": {
+"name": "立萬利",
+"market": "上市",
+"type": "STOCK"
+},
+"3055": {
+"name": "蔚華科",
+"market": "上市",
+"type": "STOCK"
+},
+"3056": {
+"name": "富華新",
+"market": "上市",
+"type": "STOCK"
+},
+"3057": {
+"name": "喬鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"3058": {
+"name": "立德",
+"market": "上市",
+"type": "STOCK"
+},
+"3059": {
+"name": "華晶科",
+"market": "上市",
+"type": "STOCK"
+},
+"3060": {
+"name": "銘異",
+"market": "上市",
+"type": "STOCK"
+},
+"3062": {
+"name": "建漢",
+"market": "上市",
+"type": "STOCK"
+},
+"3090": {
+"name": "日電貿",
+"market": "上市",
+"type": "STOCK"
+},
+"3092": {
+"name": "鴻碩",
+"market": "上市",
+"type": "STOCK"
+},
+"3094": {
+"name": "聯傑",
+"market": "上市",
+"type": "STOCK"
+},
+"3130": {
+"name": "一零四",
+"market": "上市",
+"type": "STOCK"
+},
+"3135": {
+"name": "凌航",
+"market": "上市",
+"type": "STOCK"
+},
+"3138": {
+"name": "耀登",
+"market": "上市",
+"type": "STOCK"
+},
+"3149": {
+"name": "正達",
+"market": "上市",
+"type": "STOCK"
+},
+"3150": {
+"name": "鈺寶-創",
+"market": "上市",
+"type": "STOCK"
+},
+"3164": {
+"name": "景岳",
+"market": "上市",
+"type": "STOCK"
+},
+"3167": {
+"name": "大量",
+"market": "上市",
+"type": "STOCK"
+},
+"3168": {
+"name": "眾福科",
+"market": "上市",
+"type": "STOCK"
+},
+"3189": {
+"name": "景碩",
+"market": "上市",
+"type": "STOCK"
+},
+"3209": {
+"name": "全科",
+"market": "上市",
+"type": "STOCK"
+},
+"3229": {
+"name": "晟鈦",
+"market": "上市",
+"type": "STOCK"
+},
+"3231": {
+"name": "緯創",
+"market": "上市",
+"type": "STOCK"
+},
+"3257": {
+"name": "虹冠電",
+"market": "上市",
+"type": "STOCK"
+},
+"3266": {
+"name": "昇陽",
+"market": "上市",
+"type": "STOCK"
+},
+"3296": {
+"name": "勝德",
+"market": "上市",
+"type": "STOCK"
+},
+"3305": {
+"name": "昇貿",
+"market": "上市",
+"type": "STOCK"
+},
+"3308": {
+"name": "聯德",
+"market": "上市",
+"type": "STOCK"
+},
+"3311": {
+"name": "閎暉",
+"market": "上市",
+"type": "STOCK"
+},
+"3312": {
+"name": "弘憶股",
+"market": "上市",
+"type": "STOCK"
+},
+"3321": {
+"name": "同泰",
+"market": "上市",
+"type": "STOCK"
+},
+"3338": {
+"name": "泰碩",
+"market": "上市",
+"type": "STOCK"
+},
+"3346": {
+"name": "麗清",
+"market": "上市",
+"type": "STOCK"
+},
+"3356": {
+"name": "奇偶",
+"market": "上市",
+"type": "STOCK"
+},
+"3376": {
+"name": "新日興",
+"market": "上市",
+"type": "STOCK"
+},
+"3380": {
+"name": "明泰",
+"market": "上市",
+"type": "STOCK"
+},
+"3406": {
+"name": "玉晶光",
+"market": "上市",
+"type": "STOCK"
+},
+"3413": {
+"name": "京鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"3416": {
+"name": "融程電",
+"market": "上市",
+"type": "STOCK"
+},
+"3419": {
+"name": "譁裕",
+"market": "上市",
+"type": "STOCK"
+},
+"3432": {
+"name": "台端",
+"market": "上市",
+"type": "STOCK"
+},
+"3437": {
+"name": "榮創",
+"market": "上市",
+"type": "STOCK"
+},
+"3443": {
+"name": "創意",
+"market": "上市",
+"type": "STOCK"
+},
+"3447": {
+"name": "展達",
+"market": "上市",
+"type": "STOCK"
+},
+"3450": {
+"name": "聯鈞",
+"market": "上市",
+"type": "STOCK"
+},
+"3481": {
+"name": "群創",
+"market": "上市",
+"type": "STOCK"
+},
+"3494": {
+"name": "誠研",
+"market": "上市",
+"type": "STOCK"
+},
+"3501": {
+"name": "維熹",
+"market": "上市",
+"type": "STOCK"
+},
+"3504": {
+"name": "揚明光",
+"market": "上市",
+"type": "STOCK"
+},
+"3515": {
+"name": "華擎",
+"market": "上市",
+"type": "STOCK"
+},
+"3518": {
+"name": "柏騰",
+"market": "上市",
+"type": "STOCK"
+},
+"3528": {
+"name": "安馳",
+"market": "上市",
+"type": "STOCK"
+},
+"3530": {
+"name": "晶相光",
+"market": "上市",
+"type": "STOCK"
+},
+"3532": {
+"name": "台勝科",
+"market": "上市",
+"type": "STOCK"
+},
+"3533": {
+"name": "嘉澤",
+"market": "上市",
+"type": "STOCK"
+},
+"3535": {
+"name": "晶彩科",
+"market": "上市",
+"type": "STOCK"
+},
+"3543": {
+"name": "州巧",
+"market": "上市",
+"type": "STOCK"
+},
+"3545": {
+"name": "敦泰",
+"market": "上市",
+"type": "STOCK"
+},
+"3550": {
+"name": "聯穎",
+"market": "上市",
+"type": "STOCK"
+},
+"3557": {
+"name": "嘉威",
+"market": "上市",
+"type": "STOCK"
+},
+"3563": {
+"name": "牧德",
+"market": "上市",
+"type": "STOCK"
+},
+"3576": {
+"name": "聯合再生",
+"market": "上市",
+"type": "STOCK"
+},
+"3583": {
+"name": "辛耘",
+"market": "上市",
+"type": "STOCK"
+},
+"3588": {
+"name": "通嘉",
+"market": "上市",
+"type": "STOCK"
+},
+"3591": {
+"name": "艾笛森",
+"market": "上市",
+"type": "STOCK"
+},
+"3592": {
+"name": "瑞鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"3593": {
+"name": "力銘",
+"market": "上市",
+"type": "STOCK"
+},
+"3596": {
+"name": "智易",
+"market": "上市",
+"type": "STOCK"
+},
+"3605": {
+"name": "宏致",
+"market": "上市",
+"type": "STOCK"
+},
+"3607": {
+"name": "谷崧",
+"market": "上市",
+"type": "STOCK"
+},
+"3617": {
+"name": "碩天",
+"market": "上市",
+"type": "STOCK"
+},
+"3622": {
+"name": "洋華",
+"market": "上市",
+"type": "STOCK"
+},
+"3645": {
+"name": "達邁",
+"market": "上市",
+"type": "STOCK"
+},
+"3652": {
+"name": "精聯",
+"market": "上市",
+"type": "STOCK"
+},
+"3653": {
+"name": "健策",
+"market": "上市",
+"type": "STOCK"
+},
+"3661": {
+"name": "世芯-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"3665": {
+"name": "貿聯-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"3669": {
+"name": "圓展",
+"market": "上市",
+"type": "STOCK"
+},
+"3673": {
+"name": "TPK-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"3679": {
+"name": "新至陞",
+"market": "上市",
+"type": "STOCK"
+},
+"3686": {
+"name": "達能",
+"market": "上市",
+"type": "STOCK"
+},
+"3694": {
+"name": "海華",
+"market": "上市",
+"type": "STOCK"
+},
+"3701": {
+"name": "大眾控",
+"market": "上市",
+"type": "STOCK"
+},
+"3702": {
+"name": "大聯大",
+"market": "上市",
+"type": "STOCK"
+},
+"3703": {
+"name": "欣陸",
+"market": "上市",
+"type": "STOCK"
+},
+"3704": {
+"name": "合勤控",
+"market": "上市",
+"type": "STOCK"
+},
+"3705": {
+"name": "永信",
+"market": "上市",
+"type": "STOCK"
+},
+"3706": {
+"name": "神達",
+"market": "上市",
+"type": "STOCK"
+},
+"3708": {
+"name": "上緯投控",
+"market": "上市",
+"type": "STOCK"
+},
+"3711": {
+"name": "日月光投控",
+"market": "上市",
+"type": "STOCK"
+},
+"3712": {
+"name": "永崴投控",
+"market": "上市",
+"type": "STOCK"
+},
+"3714": {
+"name": "富采",
+"market": "上市",
+"type": "STOCK"
+},
+"3715": {
+"name": "定穎投控",
+"market": "上市",
+"type": "STOCK"
+},
+"3716": {
+"name": "中化控股",
+"market": "上市",
+"type": "STOCK"
+},
+"3717": {
+"name": "聯嘉投控",
+"market": "上市",
+"type": "STOCK"
+},
+"4104": {
+"name": "佳醫",
+"market": "上市",
+"type": "STOCK"
+},
+"4106": {
+"name": "雃博",
+"market": "上市",
+"type": "STOCK"
+},
+"4108": {
+"name": "懷特",
+"market": "上市",
+"type": "STOCK"
+},
+"4119": {
+"name": "旭富",
+"market": "上市",
+"type": "STOCK"
+},
+"4133": {
+"name": "亞諾法",
+"market": "上市",
+"type": "STOCK"
+},
+"4137": {
+"name": "麗豐-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4142": {
+"name": "國光生",
+"market": "上市",
+"type": "STOCK"
+},
+"4148": {
+"name": "全宇生技-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4155": {
+"name": "訊映",
+"market": "上市",
+"type": "STOCK"
+},
+"4164": {
+"name": "承業醫",
+"market": "上市",
+"type": "STOCK"
+},
+"4169": {
+"name": "泰宗",
+"market": "上市",
+"type": "STOCK"
+},
+"4178": {
+"name": "永笙-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4190": {
+"name": "佐登-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4195": {
+"name": "基米-創",
+"market": "上市",
+"type": "STOCK"
+},
+"4306": {
+"name": "炎洲",
+"market": "上市",
+"type": "STOCK"
+},
+"4414": {
+"name": "如興",
+"market": "上市",
+"type": "STOCK"
+},
+"4426": {
+"name": "利勤",
+"market": "上市",
+"type": "STOCK"
+},
+"4438": {
+"name": "廣越",
+"market": "上市",
+"type": "STOCK"
+},
+"4439": {
+"name": "冠星-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4440": {
+"name": "宜新實業",
+"market": "上市",
+"type": "STOCK"
+},
+"4441": {
+"name": "振大環球",
+"market": "上市",
+"type": "STOCK"
+},
+"4526": {
+"name": "東台",
+"market": "上市",
+"type": "STOCK"
+},
+"4532": {
+"name": "瑞智",
+"market": "上市",
+"type": "STOCK"
+},
+"4536": {
+"name": "拓凱",
+"market": "上市",
+"type": "STOCK"
+},
+"4540": {
+"name": "全球傳動",
+"market": "上市",
+"type": "STOCK"
+},
+"4545": {
+"name": "銘鈺",
+"market": "上市",
+"type": "STOCK"
+},
+"4551": {
+"name": "智伸科",
+"market": "上市",
+"type": "STOCK"
+},
+"4552": {
+"name": "力達-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4555": {
+"name": "氣立",
+"market": "上市",
+"type": "STOCK"
+},
+"4557": {
+"name": "永新-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4560": {
+"name": "強信-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4562": {
+"name": "穎漢",
+"market": "上市",
+"type": "STOCK"
+},
+"4564": {
+"name": "元翎",
+"market": "上市",
+"type": "STOCK"
+},
+"4566": {
+"name": "時碩工業",
+"market": "上市",
+"type": "STOCK"
+},
+"4569": {
+"name": "六方科-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4571": {
+"name": "鈞興-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4572": {
+"name": "駐龍",
+"market": "上市",
+"type": "STOCK"
+},
+"4576": {
+"name": "大銀微系統",
+"market": "上市",
+"type": "STOCK"
+},
+"4581": {
+"name": "光隆精密-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4582": {
+"name": "聚恆-創",
+"market": "上市",
+"type": "STOCK"
+},
+"4583": {
+"name": "台灣精銳",
+"market": "上市",
+"type": "STOCK"
+},
+"4585": {
+"name": "達明",
+"market": "上市",
+"type": "STOCK"
+},
+"4588": {
+"name": "玖鼎電力",
+"market": "上市",
+"type": "STOCK"
+},
+"4590": {
+"name": "富田-創",
+"market": "上市",
+"type": "STOCK"
+},
+"4720": {
+"name": "德淵",
+"market": "上市",
+"type": "STOCK"
+},
+"4722": {
+"name": "國精化",
+"market": "上市",
+"type": "STOCK"
+},
+"4736": {
+"name": "泰博",
+"market": "上市",
+"type": "STOCK"
+},
+"4737": {
+"name": "華廣",
+"market": "上市",
+"type": "STOCK"
+},
+"4739": {
+"name": "康普",
+"market": "上市",
+"type": "STOCK"
+},
+"4746": {
+"name": "台耀",
+"market": "上市",
+"type": "STOCK"
+},
+"4755": {
+"name": "三福化",
+"market": "上市",
+"type": "STOCK"
+},
+"4763": {
+"name": "材料*-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4764": {
+"name": "雙鍵",
+"market": "上市",
+"type": "STOCK"
+},
+"4766": {
+"name": "南寶",
+"market": "上市",
+"type": "STOCK"
+},
+"4770": {
+"name": "上品",
+"market": "上市",
+"type": "STOCK"
+},
+"4771": {
+"name": "望隼",
+"market": "上市",
+"type": "STOCK"
+},
+"4807": {
+"name": "日成-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4904": {
+"name": "遠傳",
+"market": "上市",
+"type": "STOCK"
+},
+"4906": {
+"name": "正文",
+"market": "上市",
+"type": "STOCK"
+},
+"4912": {
+"name": "聯德控股-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4915": {
+"name": "致伸",
+"market": "上市",
+"type": "STOCK"
+},
+"4916": {
+"name": "事欣科",
+"market": "上市",
+"type": "STOCK"
+},
+"4919": {
+"name": "新唐",
+"market": "上市",
+"type": "STOCK"
+},
+"4927": {
+"name": "泰鼎-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4930": {
+"name": "燦星網",
+"market": "上市",
+"type": "STOCK"
+},
+"4934": {
+"name": "太極",
+"market": "上市",
+"type": "STOCK"
+},
+"4935": {
+"name": "茂林-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4938": {
+"name": "和碩",
+"market": "上市",
+"type": "STOCK"
+},
+"4942": {
+"name": "嘉彰",
+"market": "上市",
+"type": "STOCK"
+},
+"4943": {
+"name": "康控-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4949": {
+"name": "有成精密",
+"market": "上市",
+"type": "STOCK"
+},
+"4952": {
+"name": "凌通",
+"market": "上市",
+"type": "STOCK"
+},
+"4956": {
+"name": "光鋐",
+"market": "上市",
+"type": "STOCK"
+},
+"4958": {
+"name": "臻鼎-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4960": {
+"name": "誠美材",
+"market": "上市",
+"type": "STOCK"
+},
+"4961": {
+"name": "天鈺",
+"market": "上市",
+"type": "STOCK"
+},
+"4967": {
+"name": "十銓",
+"market": "上市",
+"type": "STOCK"
+},
+"4968": {
+"name": "立積",
+"market": "上市",
+"type": "STOCK"
+},
+"4976": {
+"name": "佳凌",
+"market": "上市",
+"type": "STOCK"
+},
+"4977": {
+"name": "眾達-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"4989": {
+"name": "榮科",
+"market": "上市",
+"type": "STOCK"
+},
+"4994": {
+"name": "傳奇",
+"market": "上市",
+"type": "STOCK"
+},
+"4999": {
+"name": "鑫禾",
+"market": "上市",
+"type": "STOCK"
+},
+"5007": {
+"name": "三星",
+"market": "上市",
+"type": "STOCK"
+},
+"5203": {
+"name": "訊連",
+"market": "上市",
+"type": "STOCK"
+},
+"5215": {
+"name": "科嘉-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5222": {
+"name": "全訊",
+"market": "上市",
+"type": "STOCK"
+},
+"5225": {
+"name": "東科-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5234": {
+"name": "達興材料",
+"market": "上市",
+"type": "STOCK"
+},
+"5236": {
+"name": "凌陽創新",
+"market": "上市",
+"type": "STOCK"
+},
+"5243": {
+"name": "乙盛-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5244": {
+"name": "弘凱",
+"market": "上市",
+"type": "STOCK"
+},
+"5258": {
+"name": "虹堡",
+"market": "上市",
+"type": "STOCK"
+},
+"5269": {
+"name": "祥碩",
+"market": "上市",
+"type": "STOCK"
+},
+"5283": {
+"name": "禾聯碩",
+"market": "上市",
+"type": "STOCK"
+},
+"5284": {
+"name": "jpp-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5285": {
+"name": "界霖",
+"market": "上市",
+"type": "STOCK"
+},
+"5288": {
+"name": "豐祥-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5292": {
+"name": "華懋",
+"market": "上市",
+"type": "STOCK"
+},
+"5306": {
+"name": "桂盟",
+"market": "上市",
+"type": "STOCK"
+},
+"5388": {
+"name": "中磊",
+"market": "上市",
+"type": "STOCK"
+},
+"5434": {
+"name": "崇越",
+"market": "上市",
+"type": "STOCK"
+},
+"5469": {
+"name": "瀚宇博",
+"market": "上市",
+"type": "STOCK"
+},
+"5471": {
+"name": "松翰",
+"market": "上市",
+"type": "STOCK"
+},
+"5484": {
+"name": "慧友",
+"market": "上市",
+"type": "STOCK"
+},
+"5515": {
+"name": "建國",
+"market": "上市",
+"type": "STOCK"
+},
+"5519": {
+"name": "隆大",
+"market": "上市",
+"type": "STOCK"
+},
+"5521": {
+"name": "工信",
+"market": "上市",
+"type": "STOCK"
+},
+"5522": {
+"name": "遠雄",
+"market": "上市",
+"type": "STOCK"
+},
+"5525": {
+"name": "順天",
+"market": "上市",
+"type": "STOCK"
+},
+"5531": {
+"name": "鄉林",
+"market": "上市",
+"type": "STOCK"
+},
+"5533": {
+"name": "皇鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"5534": {
+"name": "長虹",
+"market": "上市",
+"type": "STOCK"
+},
+"5538": {
+"name": "東明-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5546": {
+"name": "永固-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5607": {
+"name": "遠雄港",
+"market": "上市",
+"type": "STOCK"
+},
+"5608": {
+"name": "四維航",
+"market": "上市",
+"type": "STOCK"
+},
+"5706": {
+"name": "鳳凰",
+"market": "上市",
+"type": "STOCK"
+},
+"5871": {
+"name": "中租-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5871A": {
+"name": "中租-KY甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"5876": {
+"name": "上海商銀",
+"market": "上市",
+"type": "STOCK"
+},
+"5880": {
+"name": "合庫金",
+"market": "上市",
+"type": "STOCK"
+},
+"5906": {
+"name": "台南-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"5907": {
+"name": "大洋-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6005": {
+"name": "群益證",
+"market": "上市",
+"type": "STOCK"
+},
+"6024": {
+"name": "群益期",
+"market": "上市",
+"type": "STOCK"
+},
+"6108": {
+"name": "競國",
+"market": "上市",
+"type": "STOCK"
+},
+"6112": {
+"name": "邁達特",
+"market": "上市",
+"type": "STOCK"
+},
+"6115": {
+"name": "鎰勝",
+"market": "上市",
+"type": "STOCK"
+},
+"6116": {
+"name": "彩晶",
+"market": "上市",
+"type": "STOCK"
+},
+"6117": {
+"name": "迎廣",
+"market": "上市",
+"type": "STOCK"
+},
+"6120": {
+"name": "達運",
+"market": "上市",
+"type": "STOCK"
+},
+"6128": {
+"name": "上福",
+"market": "上市",
+"type": "STOCK"
+},
+"6133": {
+"name": "金橋",
+"market": "上市",
+"type": "STOCK"
+},
+"6136": {
+"name": "富爾特",
+"market": "上市",
+"type": "STOCK"
+},
+"6139": {
+"name": "亞翔",
+"market": "上市",
+"type": "STOCK"
+},
+"6141": {
+"name": "柏承",
+"market": "上市",
+"type": "STOCK"
+},
+"6142": {
+"name": "友勁",
+"market": "上市",
+"type": "STOCK"
+},
+"6152": {
+"name": "百一",
+"market": "上市",
+"type": "STOCK"
+},
+"6153": {
+"name": "嘉聯益",
+"market": "上市",
+"type": "STOCK"
+},
+"6155": {
+"name": "鈞寶",
+"market": "上市",
+"type": "STOCK"
+},
+"6164": {
+"name": "華興",
+"market": "上市",
+"type": "STOCK"
+},
+"6165": {
+"name": "浪凡",
+"market": "上市",
+"type": "STOCK"
+},
+"6166": {
+"name": "凌華",
+"market": "上市",
+"type": "STOCK"
+},
+"6168": {
+"name": "宏齊",
+"market": "上市",
+"type": "STOCK"
+},
+"6176": {
+"name": "瑞儀",
+"market": "上市",
+"type": "STOCK"
+},
+"6177": {
+"name": "達麗",
+"market": "上市",
+"type": "STOCK"
+},
+"6183": {
+"name": "關貿",
+"market": "上市",
+"type": "STOCK"
+},
+"6184": {
+"name": "大豐電",
+"market": "上市",
+"type": "STOCK"
+},
+"6189": {
+"name": "豐藝",
+"market": "上市",
+"type": "STOCK"
+},
+"6191": {
+"name": "精成科",
+"market": "上市",
+"type": "STOCK"
+},
+"6192": {
+"name": "巨路",
+"market": "上市",
+"type": "STOCK"
+},
+"6196": {
+"name": "帆宣",
+"market": "上市",
+"type": "STOCK"
+},
+"6197": {
+"name": "佳必琪",
+"market": "上市",
+"type": "STOCK"
+},
+"6201": {
+"name": "亞弘電",
+"market": "上市",
+"type": "STOCK"
+},
+"6202": {
+"name": "盛群",
+"market": "上市",
+"type": "STOCK"
+},
+"6205": {
+"name": "詮欣",
+"market": "上市",
+"type": "STOCK"
+},
+"6206": {
+"name": "飛捷",
+"market": "上市",
+"type": "STOCK"
+},
+"6209": {
+"name": "今國光",
+"market": "上市",
+"type": "STOCK"
+},
+"6213": {
+"name": "聯茂",
+"market": "上市",
+"type": "STOCK"
+},
+"6214": {
+"name": "精誠",
+"market": "上市",
+"type": "STOCK"
+},
+"6215": {
+"name": "和椿",
+"market": "上市",
+"type": "STOCK"
+},
+"6216": {
+"name": "居易",
+"market": "上市",
+"type": "STOCK"
+},
+"6224": {
+"name": "聚鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"6225": {
+"name": "天瀚",
+"market": "上市",
+"type": "STOCK"
+},
+"6226": {
+"name": "光鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"6230": {
+"name": "尼得科超眾",
+"market": "上市",
+"type": "STOCK"
+},
+"6235": {
+"name": "華孚",
+"market": "上市",
+"type": "STOCK"
+},
+"6239": {
+"name": "力成",
+"market": "上市",
+"type": "STOCK"
+},
+"6243": {
+"name": "迅杰",
+"market": "上市",
+"type": "STOCK"
+},
+"6257": {
+"name": "矽格",
+"market": "上市",
+"type": "STOCK"
+},
+"6269": {
+"name": "台郡",
+"market": "上市",
+"type": "STOCK"
+},
+"6271": {
+"name": "同欣電",
+"market": "上市",
+"type": "STOCK"
+},
+"6272": {
+"name": "驊陞",
+"market": "上市",
+"type": "STOCK"
+},
+"6277": {
+"name": "宏正",
+"market": "上市",
+"type": "STOCK"
+},
+"6278": {
+"name": "台表科",
+"market": "上市",
+"type": "STOCK"
+},
+"6281": {
+"name": "全國電",
+"market": "上市",
+"type": "STOCK"
+},
+"6282": {
+"name": "康舒",
+"market": "上市",
+"type": "STOCK"
+},
+"6283": {
+"name": "淳安",
+"market": "上市",
+"type": "STOCK"
+},
+"6285": {
+"name": "啟碁",
+"market": "上市",
+"type": "STOCK"
+},
+"6405": {
+"name": "悅城",
+"market": "上市",
+"type": "STOCK"
+},
+"6409": {
+"name": "旭隼",
+"market": "上市",
+"type": "STOCK"
+},
+"6412": {
+"name": "群電",
+"market": "上市",
+"type": "STOCK"
+},
+"6414": {
+"name": "樺漢",
+"market": "上市",
+"type": "STOCK"
+},
+"6415": {
+"name": "矽力*-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6416": {
+"name": "瑞祺電通",
+"market": "上市",
+"type": "STOCK"
+},
+"6426": {
+"name": "統新",
+"market": "上市",
+"type": "STOCK"
+},
+"6431": {
+"name": "光麗-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6438": {
+"name": "迅得",
+"market": "上市",
+"type": "STOCK"
+},
+"6442": {
+"name": "光聖",
+"market": "上市",
+"type": "STOCK"
+},
+"6443": {
+"name": "元晶",
+"market": "上市",
+"type": "STOCK"
+},
+"6446": {
+"name": "藥華藥",
+"market": "上市",
+"type": "STOCK"
+},
+"6449": {
+"name": "鈺邦",
+"market": "上市",
+"type": "STOCK"
+},
+"6451": {
+"name": "訊芯-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6456": {
+"name": "GIS-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6464": {
+"name": "台數科",
+"market": "上市",
+"type": "STOCK"
+},
+"6467": {
+"name": "泰合",
+"market": "上市",
+"type": "STOCK"
+},
+"6472": {
+"name": "保瑞",
+"market": "上市",
+"type": "STOCK"
+},
+"6477": {
+"name": "安集",
+"market": "上市",
+"type": "STOCK"
+},
+"6491": {
+"name": "晶碩",
+"market": "上市",
+"type": "STOCK"
+},
+"6504": {
+"name": "南六",
+"market": "上市",
+"type": "STOCK"
+},
+"6505": {
+"name": "台塑化",
+"market": "上市",
+"type": "STOCK"
+},
+"6515": {
+"name": "穎崴",
+"market": "上市",
+"type": "STOCK"
+},
+"6525": {
+"name": "捷敏-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6526": {
+"name": "達發",
+"market": "上市",
+"type": "STOCK"
+},
+"6531": {
+"name": "愛普*",
+"market": "上市",
+"type": "STOCK"
+},
+"6533": {
+"name": "晶心科",
+"market": "上市",
+"type": "STOCK"
+},
+"6534": {
+"name": "正瀚-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6541": {
+"name": "泰福-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6550": {
+"name": "北極星藥業-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6552": {
+"name": "易華電",
+"market": "上市",
+"type": "STOCK"
+},
+"6558": {
+"name": "興能高",
+"market": "上市",
+"type": "STOCK"
+},
+"6573": {
+"name": "虹揚-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6579": {
+"name": "研揚",
+"market": "上市",
+"type": "STOCK"
+},
+"6581": {
+"name": "鋼聯",
+"market": "上市",
+"type": "STOCK"
+},
+"6582": {
+"name": "申豐",
+"market": "上市",
+"type": "STOCK"
+},
+"6585": {
+"name": "鼎基",
+"market": "上市",
+"type": "STOCK"
+},
+"6589": {
+"name": "台康生技",
+"market": "上市",
+"type": "STOCK"
+},
+"6591": {
+"name": "動力-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6592": {
+"name": "和潤企業",
+"market": "上市",
+"type": "STOCK"
+},
+"6592A": {
+"name": "和潤企業甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"6592B": {
+"name": "和潤企業乙特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"6598": {
+"name": "ABC-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6605": {
+"name": "帝寶",
+"market": "上市",
+"type": "STOCK"
+},
+"6606": {
+"name": "建德工業",
+"market": "上市",
+"type": "STOCK"
+},
+"6614": {
+"name": "資拓宏宇",
+"market": "上市",
+"type": "STOCK"
+},
+"6625": {
+"name": "必應",
+"market": "上市",
+"type": "STOCK"
+},
+"6641": {
+"name": "基士德-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6645": {
+"name": "金萬林-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6655": {
+"name": "科定",
+"market": "上市",
+"type": "STOCK"
+},
+"6657": {
+"name": "華安",
+"market": "上市",
+"type": "STOCK"
+},
+"6658": {
+"name": "聯策",
+"market": "上市",
+"type": "STOCK"
+},
+"6666": {
+"name": "羅麗芬-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6668": {
+"name": "中揚光",
+"market": "上市",
+"type": "STOCK"
+},
+"6669": {
+"name": "緯穎",
+"market": "上市",
+"type": "STOCK"
+},
+"6670": {
+"name": "復盛應用",
+"market": "上市",
+"type": "STOCK"
+},
+"6671": {
+"name": "三能-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6672": {
+"name": "騰輝電子-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6674": {
+"name": "鋐寶科技",
+"market": "上市",
+"type": "STOCK"
+},
+"6689": {
+"name": "伊雲谷",
+"market": "上市",
+"type": "STOCK"
+},
+"6691": {
+"name": "洋基工程",
+"market": "上市",
+"type": "STOCK"
+},
+"6695": {
+"name": "芯鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"6698": {
+"name": "旭暉應材",
+"market": "上市",
+"type": "STOCK"
+},
+"6706": {
+"name": "惠特",
+"market": "上市",
+"type": "STOCK"
+},
+"6715": {
+"name": "嘉基",
+"market": "上市",
+"type": "STOCK"
+},
+"6719": {
+"name": "力智",
+"market": "上市",
+"type": "STOCK"
+},
+"6722": {
+"name": "輝創",
+"market": "上市",
+"type": "STOCK"
+},
+"6742": {
+"name": "澤米",
+"market": "上市",
+"type": "STOCK"
+},
+"6743": {
+"name": "安普新",
+"market": "上市",
+"type": "STOCK"
+},
+"6753": {
+"name": "龍德造船",
+"market": "上市",
+"type": "STOCK"
+},
+"6754": {
+"name": "匯僑設計",
+"market": "上市",
+"type": "STOCK"
+},
+"6756": {
+"name": "威鋒電子",
+"market": "上市",
+"type": "STOCK"
+},
+"6757": {
+"name": "台灣虎航",
+"market": "上市",
+"type": "STOCK"
+},
+"6768": {
+"name": "志強-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6770": {
+"name": "力積電",
+"market": "上市",
+"type": "STOCK"
+},
+"6771": {
+"name": "平和環保-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6776": {
+"name": "展碁國際",
+"market": "上市",
+"type": "STOCK"
+},
+"6781": {
+"name": "AES-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6782": {
+"name": "視陽",
+"market": "上市",
+"type": "STOCK"
+},
+"6789": {
+"name": "采鈺",
+"market": "上市",
+"type": "STOCK"
+},
+"6790": {
+"name": "永豐實",
+"market": "上市",
+"type": "STOCK"
+},
+"6792": {
+"name": "詠業",
+"market": "上市",
+"type": "STOCK"
+},
+"6794": {
+"name": "向榮生技",
+"market": "上市",
+"type": "STOCK"
+},
+"6796": {
+"name": "晉弘",
+"market": "上市",
+"type": "STOCK"
+},
+"6799": {
+"name": "來頡",
+"market": "上市",
+"type": "STOCK"
+},
+"6805": {
+"name": "富世達",
+"market": "上市",
+"type": "STOCK"
+},
+"6807": {
+"name": "峰源-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6830": {
+"name": "汎銓",
+"market": "上市",
+"type": "STOCK"
+},
+"6831": {
+"name": "邁科",
+"market": "上市",
+"type": "STOCK"
+},
+"6834": {
+"name": "天二科技",
+"market": "上市",
+"type": "STOCK"
+},
+"6835": {
+"name": "圓裕",
+"market": "上市",
+"type": "STOCK"
+},
+"6838": {
+"name": "台新藥",
+"market": "上市",
+"type": "STOCK"
+},
+"6854": {
+"name": "錼創科技-KY創",
+"market": "上市",
+"type": "STOCK"
+},
+"6861": {
+"name": "睿生光電",
+"market": "上市",
+"type": "STOCK"
+},
+"6862": {
+"name": "三集瑞-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6863": {
+"name": "永道-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6869": {
+"name": "雲豹能源",
+"market": "上市",
+"type": "STOCK"
+},
+"6873": {
+"name": "泓德能源",
+"market": "上市",
+"type": "STOCK"
+},
+"6885": {
+"name": "全福生技",
+"market": "上市",
+"type": "STOCK"
+},
+"6887": {
+"name": "寶綠特-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6890": {
+"name": "來億-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6901": {
+"name": "鑽石投資",
+"market": "上市",
+"type": "STOCK"
+},
+"6902": {
+"name": "GOGOLOOK",
+"market": "上市",
+"type": "STOCK"
+},
+"6906": {
+"name": "現觀科",
+"market": "上市",
+"type": "STOCK"
+},
+"6908": {
+"name": "宏碁遊戲-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6909": {
+"name": "創控",
+"market": "上市",
+"type": "STOCK"
+},
+"6914": {
+"name": "阜爾運通",
+"market": "上市",
+"type": "STOCK"
+},
+"6916": {
+"name": "華凌",
+"market": "上市",
+"type": "STOCK"
+},
+"6918": {
+"name": "愛派司",
+"market": "上市",
+"type": "STOCK"
+},
+"6919": {
+"name": "康霈*",
+"market": "上市",
+"type": "STOCK"
+},
+"6921": {
+"name": "嘉雨思-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6923": {
+"name": "中台",
+"market": "上市",
+"type": "STOCK"
+},
+"6924": {
+"name": "榮惠-KY創",
+"market": "上市",
+"type": "STOCK"
+},
+"6928": {
+"name": "攸泰科技",
+"market": "上市",
+"type": "STOCK"
+},
+"6931": {
+"name": "青松健康",
+"market": "上市",
+"type": "STOCK"
+},
+"6933": {
+"name": "AMAX-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6934": {
+"name": "心誠鎂",
+"market": "上市",
+"type": "STOCK"
+},
+"6936": {
+"name": "永鴻生技",
+"market": "上市",
+"type": "STOCK"
+},
+"6937": {
+"name": "天虹",
+"market": "上市",
+"type": "STOCK"
+},
+"6944": {
+"name": "兆聯實業",
+"market": "上市",
+"type": "STOCK"
+},
+"6947": {
+"name": "台鎔科技",
+"market": "上市",
+"type": "STOCK"
+},
+"6949": {
+"name": "沛爾*-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6951": {
+"name": "青新-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6952": {
+"name": "大武山",
+"market": "上市",
+"type": "STOCK"
+},
+"6955": {
+"name": "邦睿生技-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6957": {
+"name": "裕慶-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6958": {
+"name": "日盛台駿",
+"market": "上市",
+"type": "STOCK"
+},
+"6958A": {
+"name": "日盛台駿甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"6962": {
+"name": "奕力-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6965": {
+"name": "中傑-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"6969": {
+"name": "成信實業*-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6988": {
+"name": "威力暘-創",
+"market": "上市",
+"type": "STOCK"
+},
+"6994": {
+"name": "富威電力",
+"market": "上市",
+"type": "STOCK"
+},
+"7610": {
+"name": "聯友金屬-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7631": {
+"name": "聚賢研發-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7689": {
+"name": "大鵬科CLMX",
+"market": "上市",
+"type": "STOCK"
+},
+"7705": {
+"name": "三商餐飲",
+"market": "上市",
+"type": "STOCK"
+},
+"7710": {
+"name": "東擎科技",
+"market": "上市",
+"type": "STOCK"
+},
+"7711": {
+"name": "永擎",
+"market": "上市",
+"type": "STOCK"
+},
+"7721": {
+"name": "微程式",
+"market": "上市",
+"type": "STOCK"
+},
+"7722": {
+"name": "LINEPAY",
+"market": "上市",
+"type": "STOCK"
+},
+"7730": {
+"name": "暉盛-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7732": {
+"name": "金興精密",
+"market": "上市",
+"type": "STOCK"
+},
+"7736": {
+"name": "虎山",
+"market": "上市",
+"type": "STOCK"
+},
+"7740": {
+"name": "熙特爾-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7749": {
+"name": "意騰-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"7750": {
+"name": "新代",
+"market": "上市",
+"type": "STOCK"
+},
+"7760": {
+"name": "享溫馨",
+"market": "上市",
+"type": "STOCK"
+},
+"7765": {
+"name": "中華資安",
+"market": "上市",
+"type": "STOCK"
+},
+"7768": {
+"name": "頌勝科技",
+"market": "上市",
+"type": "STOCK"
+},
+"7769": {
+"name": "鴻勁",
+"market": "上市",
+"type": "STOCK"
+},
+"7780": {
+"name": "大研生醫*",
+"market": "上市",
+"type": "STOCK"
+},
+"7786": {
+"name": "東方風能",
+"market": "上市",
+"type": "STOCK"
+},
+"7788": {
+"name": "松川精密",
+"market": "上市",
+"type": "STOCK"
+},
+"7791": {
+"name": "皇家可口",
+"market": "上市",
+"type": "STOCK"
+},
+"7795": {
+"name": "長廣",
+"market": "上市",
+"type": "STOCK"
+},
+"7799": {
+"name": "禾榮科",
+"market": "上市",
+"type": "STOCK"
+},
+"7803": {
+"name": "雲象科技-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7812": {
+"name": "稜研科技*-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7818": {
+"name": "溢泰實業",
+"market": "上市",
+"type": "STOCK"
+},
+"7821": {
+"name": "神數",
+"market": "上市",
+"type": "STOCK"
+},
+"7822": {
+"name": "倍利科",
+"market": "上市",
+"type": "STOCK"
+},
+"7823": {
+"name": "奧義賽博-KY創",
+"market": "上市",
+"type": "STOCK"
+},
+"7827": {
+"name": "漢康-KY創",
+"market": "上市",
+"type": "STOCK"
+},
+"7835": {
+"name": "永悅健康-創",
+"market": "上市",
+"type": "STOCK"
+},
+"7855": {
+"name": "和運租車",
+"market": "上市",
+"type": "STOCK"
+},
+"7867": {
+"name": "特力屋",
+"market": "上市",
+"type": "STOCK"
+},
+"8011": {
+"name": "台通",
+"market": "上市",
+"type": "STOCK"
+},
+"8016": {
+"name": "矽創",
+"market": "上市",
+"type": "STOCK"
+},
+"8021": {
+"name": "尖點",
+"market": "上市",
+"type": "STOCK"
+},
+"8028": {
+"name": "昇陽半導體",
+"market": "上市",
+"type": "STOCK"
+},
+"8033": {
+"name": "雷虎",
+"market": "上市",
+"type": "STOCK"
+},
+"8039": {
+"name": "台虹",
+"market": "上市",
+"type": "STOCK"
+},
+"8045": {
+"name": "達運光電",
+"market": "上市",
+"type": "STOCK"
+},
+"8046": {
+"name": "南電",
+"market": "上市",
+"type": "STOCK"
+},
+"8070": {
+"name": "長華*",
+"market": "上市",
+"type": "STOCK"
+},
+"8072": {
+"name": "陞泰",
+"market": "上市",
+"type": "STOCK"
+},
+"8081": {
+"name": "致新",
+"market": "上市",
+"type": "STOCK"
+},
+"8101": {
+"name": "華冠",
+"market": "上市",
+"type": "STOCK"
+},
+"8103": {
+"name": "瀚荃",
+"market": "上市",
+"type": "STOCK"
+},
+"8104": {
+"name": "錸寶",
+"market": "上市",
+"type": "STOCK"
+},
+"8105": {
+"name": "凌巨",
+"market": "上市",
+"type": "STOCK"
+},
+"8110": {
+"name": "華東",
+"market": "上市",
+"type": "STOCK"
+},
+"8112": {
+"name": "至上",
+"market": "上市",
+"type": "STOCK"
+},
+"8112A": {
+"name": "至上甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"8114": {
+"name": "振樺電",
+"market": "上市",
+"type": "STOCK"
+},
+"8131": {
+"name": "福懋科",
+"market": "上市",
+"type": "STOCK"
+},
+"8150": {
+"name": "南茂",
+"market": "上市",
+"type": "STOCK"
+},
+"8162": {
+"name": "微矽電子-創",
+"market": "上市",
+"type": "STOCK"
+},
+"8163": {
+"name": "達方",
+"market": "上市",
+"type": "STOCK"
+},
+"8201": {
+"name": "無敵",
+"market": "上市",
+"type": "STOCK"
+},
+"8210": {
+"name": "勤誠",
+"market": "上市",
+"type": "STOCK"
+},
+"8213": {
+"name": "志超",
+"market": "上市",
+"type": "STOCK"
+},
+"8215": {
+"name": "明基材",
+"market": "上市",
+"type": "STOCK"
+},
+"8222": {
+"name": "寶一",
+"market": "上市",
+"type": "STOCK"
+},
+"8249": {
+"name": "菱光",
+"market": "上市",
+"type": "STOCK"
+},
+"8261": {
+"name": "富鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"8271": {
+"name": "宇瞻",
+"market": "上市",
+"type": "STOCK"
+},
+"8341": {
+"name": "日友",
+"market": "上市",
+"type": "STOCK"
+},
+"8367": {
+"name": "建新國際",
+"market": "上市",
+"type": "STOCK"
+},
+"8374": {
+"name": "羅昇",
+"market": "上市",
+"type": "STOCK"
+},
+"8404": {
+"name": "百和興業-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8411": {
+"name": "福貞-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8422": {
+"name": "可寧衛*",
+"market": "上市",
+"type": "STOCK"
+},
+"8429": {
+"name": "金麗-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8438": {
+"name": "昶昕",
+"market": "上市",
+"type": "STOCK"
+},
+"8442": {
+"name": "威宏-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8443": {
+"name": "阿瘦",
+"market": "上市",
+"type": "STOCK"
+},
+"8454": {
+"name": "富邦媒",
+"market": "上市",
+"type": "STOCK"
+},
+"8462": {
+"name": "柏文",
+"market": "上市",
+"type": "STOCK"
+},
+"8463": {
+"name": "潤泰材",
+"market": "上市",
+"type": "STOCK"
+},
+"8464": {
+"name": "億豐",
+"market": "上市",
+"type": "STOCK"
+},
+"8466": {
+"name": "美吉吉-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8467": {
+"name": "波力-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8473": {
+"name": "山林水",
+"market": "上市",
+"type": "STOCK"
+},
+"8476": {
+"name": "台境*",
+"market": "上市",
+"type": "STOCK"
+},
+"8478": {
+"name": "東哥遊艇",
+"market": "上市",
+"type": "STOCK"
+},
+"8481": {
+"name": "政伸",
+"market": "上市",
+"type": "STOCK"
+},
+"8482": {
+"name": "商億-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8487": {
+"name": "愛爾達-創",
+"market": "上市",
+"type": "STOCK"
+},
+"8488": {
+"name": "吉源-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8499": {
+"name": "鼎炫-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"8926": {
+"name": "台汽電",
+"market": "上市",
+"type": "STOCK"
+},
+"8940": {
+"name": "新天地",
+"market": "上市",
+"type": "STOCK"
+},
+"8996": {
+"name": "高力",
+"market": "上市",
+"type": "STOCK"
+},
+"9103": {
+"name": "美德醫療-DR",
+"market": "上市",
+"type": "STOCK"
+},
+"9105": {
+"name": "泰金寶-DR",
+"market": "上市",
+"type": "STOCK"
+},
+"9110": {
+"name": "越南控-DR",
+"market": "上市",
+"type": "STOCK"
+},
+"9136": {
+"name": "巨騰-DR",
+"market": "上市",
+"type": "STOCK"
+},
+"9802": {
+"name": "鈺齊-KY",
+"market": "上市",
+"type": "STOCK"
+},
+"9902": {
+"name": "台火",
+"market": "上市",
+"type": "STOCK"
+},
+"9904": {
+"name": "寶成",
+"market": "上市",
+"type": "STOCK"
+},
+"9905": {
+"name": "大華",
+"market": "上市",
+"type": "STOCK"
+},
+"9906": {
+"name": "欣巴巴",
+"market": "上市",
+"type": "STOCK"
+},
+"9907": {
+"name": "統一實",
+"market": "上市",
+"type": "STOCK"
+},
+"9908": {
+"name": "大台北",
+"market": "上市",
+"type": "STOCK"
+},
+"9910": {
+"name": "豐泰",
+"market": "上市",
+"type": "STOCK"
+},
+"9911": {
+"name": "櫻花",
+"market": "上市",
+"type": "STOCK"
+},
+"9912": {
+"name": "偉聯",
+"market": "上市",
+"type": "STOCK"
+},
+"9914": {
+"name": "美利達",
+"market": "上市",
+"type": "STOCK"
+},
+"9917": {
+"name": "中保科",
+"market": "上市",
+"type": "STOCK"
+},
+"9918": {
+"name": "欣天然",
+"market": "上市",
+"type": "STOCK"
+},
+"9919": {
+"name": "康那香",
+"market": "上市",
+"type": "STOCK"
+},
+"9921": {
+"name": "巨大",
+"market": "上市",
+"type": "STOCK"
+},
+"9924": {
+"name": "福興",
+"market": "上市",
+"type": "STOCK"
+},
+"9925": {
+"name": "新保",
+"market": "上市",
+"type": "STOCK"
+},
+"9926": {
+"name": "新海",
+"market": "上市",
+"type": "STOCK"
+},
+"9927": {
+"name": "泰銘",
+"market": "上市",
+"type": "STOCK"
+},
+"9928": {
+"name": "中視",
+"market": "上市",
+"type": "STOCK"
+},
+"9929": {
+"name": "秋雨",
+"market": "上市",
+"type": "STOCK"
+},
+"9930": {
+"name": "中聯資源",
+"market": "上市",
+"type": "STOCK"
+},
+"9931": {
+"name": "欣高",
+"market": "上市",
+"type": "STOCK"
+},
+"9933": {
+"name": "中鼎",
+"market": "上市",
+"type": "STOCK"
+},
+"9934": {
+"name": "成霖",
+"market": "上市",
+"type": "STOCK"
+},
+"9935": {
+"name": "慶豐富",
+"market": "上市",
+"type": "STOCK"
+},
+"9937": {
+"name": "全國",
+"market": "上市",
+"type": "STOCK"
+},
+"9938": {
+"name": "百和",
+"market": "上市",
+"type": "STOCK"
+},
+"9939": {
+"name": "宏全",
+"market": "上市",
+"type": "STOCK"
+},
+"9940": {
+"name": "信義",
+"market": "上市",
+"type": "STOCK"
+},
+"9941": {
+"name": "裕融",
+"market": "上市",
+"type": "STOCK"
+},
+"9941A": {
+"name": "裕融甲特",
+"market": "上市",
+"type": "PREFERRED"
+},
+"9942": {
+"name": "茂順",
+"market": "上市",
+"type": "STOCK"
+},
+"9943": {
+"name": "好樂迪",
+"market": "上市",
+"type": "STOCK"
+},
+"9944": {
+"name": "新麗",
+"market": "上市",
+"type": "STOCK"
+},
+"9945": {
+"name": "潤泰新",
+"market": "上市",
+"type": "STOCK"
+},
+"9946": {
+"name": "三發地產",
+"market": "上市",
+"type": "STOCK"
+},
+"9955": {
+"name": "佳龍",
+"market": "上市",
+"type": "STOCK"
+},
+"9958": {
+"name": "世紀鋼",
+"market": "上市",
+"type": "STOCK"
+}
+}
+}

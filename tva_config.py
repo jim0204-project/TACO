@@ -1,0 +1,82 @@
+"""這台電腦自己的設定（config.json，不上傳）：埠號、要不要開遠端連線、資料庫備份、GitHub 程式碼備份。
+
+安裝腳本會寫這個檔；網頁「設定」也可以改。沒有檔案就用預設值。
+這個模組不依賴其他 tva_ 模組，守護程式（taco_watchdog.pyw）也能直接讀 config.json。
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import threading
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FILE = HERE / "config.json"
+LOCK = threading.RLock()
+DEFAULT = {
+    "port": 8765,                 # 網頁介面的埠號（改了要重新啟動 TACO）
+    "remote_enabled": True,       # 啟動時用 Tailscale 開遠端連線（沒裝 Tailscale 就不會開）
+    "db_backup": {"folder": "", "skip_frames": False, "auto": False, "time": "03:30", "last": "", "last_result": "", "last_auto_day": ""},
+    "code_backup": {"repo": "", "auto": False, "time": "03:00", "last": "", "last_result": "", "last_auto_day": "",
+                    "check": []},
+    # 個人專屬設定：預設全部關閉。只有在自己電腦的 config.json 寫了才會生效，不會跟著程式碼到別人的電腦。
+    "personal": {
+        "quiet": {"enabled": False, "from": "05:50", "to": "07:50", "reason": ""},  # 每天暫停佇列、讓出本機模型的時段
+        "backfill": {"field": "", "from": "", "to": "", "started": "", "range_note": "", "note": ""},  # 要統計進度的回補範圍
+        "outbox": False,          # 頻道完成、每 100 集時寫「通知待送.json」給其他程式讀
+        "hosts": {},              # 頻道名稱 → 主持人名單（點名紀錄判斷說話者用）
+    },
+}
+_GOOD: dict = {}                  # 最近一次成功讀到的內容；讀檔瞬間失敗時用它，不會誤退回預設值
+
+
+def _merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in (over or {}).items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+def load() -> dict:
+    with LOCK:
+        if FILE.exists() or _GOOD:
+            for _ in range(5):
+                try:
+                    data = json.loads(FILE.read_text(encoding="utf-8-sig"))
+                    _GOOD.clear()
+                    _GOOD.update(data)
+                    break
+                except Exception:
+                    time.sleep(0.05)
+        return _merge(DEFAULT, copy.deepcopy(_GOOD))
+
+
+def personal(key: str):
+    return load()["personal"][key]
+
+
+def save(patch: dict) -> dict:
+    with LOCK:
+        cfg = _merge(load(), patch)
+        tmp = FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, FILE)
+        return cfg
+
+
+def port() -> int:
+    try:
+        p = int(load().get("port") or 8765)
+        return p if 1024 <= p <= 65535 else 8765
+    except Exception:
+        return 8765
+
+
+def valid_time(s: str, default: str) -> str:
+    import re
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})", str(s or "").strip())
+    if m and int(m.group(1)) < 24 and int(m.group(2)) < 60:
+        return f"{int(m.group(1)):02d}:{m.group(2)}"
+    return default

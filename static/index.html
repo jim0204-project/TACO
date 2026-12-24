@@ -1,0 +1,1810 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TACO</title>
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="TACO">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="/static/favicon-256.png">
+<style>
+:root{
+  --bg:#f5f6f8;--panel:#fff;--ink:#14171c;--muted:#626a78;--faint:#8a92a0;--line:#e4e7ec;--soft:#eff1f5;
+  --accent:#2563eb;--accent-ink:#fff;--accent-soft:#e8effe;--ok:#15803d;--ok-soft:#e6f4ea;--err:#b42318;--err-soft:#fdecea;--warn:#b45309;--warn-soft:#fdf1e3;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 2px 6px rgba(16,24,40,.05);--r:12px;--rail:232px;--top:56px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1014;--panel:#161920;--ink:#e8eaef;--muted:#9aa3b2;--faint:#727b8a;--line:#262b35;--soft:#1d222c;
+  --accent:#5b8cff;--accent-ink:#0b1020;--accent-soft:#1a2440;--ok:#4ade80;--ok-soft:#13261b;--err:#f87171;--err-soft:#2a1515;--warn:#fbbf24;--warn-soft:#2a2112;
+  --shadow:none;}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft JhengHei UI","Noto Sans TC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}
+.muted{color:var(--muted)}.faint{color:var(--faint)}.err{color:var(--err)}
+.sm{font-size:12.5px}
+
+/* ---------- 外框 ---------- */
+.shell{display:grid;grid-template-columns:var(--rail) 1fr;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;gap:2px;overflow:auto}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 6px 14px}
+.logo{width:36px;height:36px;border-radius:10px;display:block;flex:none;object-fit:cover}
+.brand b{font-size:16px;display:block;line-height:1.2;letter-spacing:.06em}.brand small{color:var(--muted);font-size:10px;white-space:nowrap;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--ink);cursor:pointer;border:0;background:none;width:100%;text-align:left;font-size:14px}
+.nav:hover{background:var(--soft)}.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .ic{width:20px;text-align:center;font-size:16px}
+.badge{margin-left:auto;background:var(--accent);color:var(--accent-ink);font-size:11px;border-radius:99px;padding:0 7px;font-weight:700}
+.soon{margin-left:auto;font-size:10.5px;color:var(--faint);border:1px solid var(--line);border-radius:99px;padding:0 6px}
+.navgroup{font-size:11px;color:var(--faint);padding:12px 10px 4px;letter-spacing:.04em}
+.rail .spacer{flex:1}
+.mini{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;margin-top:8px;cursor:pointer}
+.status{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);padding:8px 10px;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;flex:none}.dot.on{background:var(--ok)}
+.topbar{display:none}
+main{min-width:0}
+.page{max-width:1180px;margin:0 auto;padding:26px 30px 60px}
+.phead{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.phead h1{font-size:24px;margin:0;line-height:1.3;word-break:break-word}
+.phead .sub{color:var(--muted);font-size:13.5px}
+.phead .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- 元件 ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .more{margin-left:auto;font-size:12.5px;font-weight:400;cursor:pointer}
+.mb{margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.side2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 13px;cursor:pointer;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--soft)}.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.s{padding:4px 10px;font-size:12.5px}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent)}
+.btn.danger{color:var(--err)}
+.link{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font-size:inherit}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.src{background:transparent;border:1px solid var(--line);font-weight:500;margin-left:4px}.chip.s-yt,.cal .s-yt{color:#d93025}.chip.s-yt{background:rgba(217,48,37,.10)}.chip.s-pod,.cal .s-pod{color:#8b5cf6}.chip.s-pod{background:rgba(139,92,246,.12)}.chip.s-local{background:var(--soft)}.cal .d .cnt{font-weight:600;color:var(--accent)}.cal .d .srcs{white-space:nowrap;overflow:hidden}.chip.acc{background:var(--accent-soft);color:var(--accent)}.chip.bad{background:var(--err-soft);color:var(--err)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:default}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-size:14px;white-space:nowrap}
+.tabs button.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+input[type=text],input[type=time],input[type=date],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+textarea{resize:vertical}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0;cursor:pointer}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}
+.list .it{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.list .it.click{cursor:pointer}.list .it.click:hover{background:var(--soft);border-radius:8px}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.t2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pbar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.kpi{cursor:pointer}.kpi .n{font-size:26px;font-weight:700;line-height:1.15}.kpi .l{font-size:12.5px;color:var(--muted)}.kpi .s{font-size:12px;color:var(--faint);margin-top:4px}
+.thumb{width:72px;height:41px;border-radius:7px;flex:none;object-fit:cover;background:linear-gradient(135deg,var(--c,#64748b),#1f2937);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;overflow:hidden}
+.av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.note{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:9px;padding:9px 12px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--accent);border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* 首頁 */
+.quick{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:var(--shadow);margin-bottom:18px}
+.quick input{border:0;background:none;padding:8px 0;outline:none;flex:1;min-width:0}
+.quick select{width:auto;border-radius:99px;padding:5px 10px;font-size:12.5px;background:var(--soft);border:0}
+
+/* 新增分析 */
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:12.5px;background:var(--panel);cursor:pointer;color:var(--muted);text-align:left}
+.pcard b{font-size:14px;color:var(--ink);display:block;margin-bottom:2px}
+.pcard.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.hover{border-color:var(--accent);background:var(--accent-soft)}
+details>summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+details.fold>summary{list-style:none;color:inherit;font-size:inherit}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0;display:flex;align-items:center;gap:8px}details.fold>summary h2::after{content:'展開 ▾';margin-left:auto;font-size:12.5px;font-weight:500;color:var(--accent)}
+details.fold[open]>summary h2{margin-bottom:12px}details.fold[open]>summary h2::after{content:'收起 ▴'}
+
+/* 內容庫 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters select{width:auto}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.vcard:hover{border-color:var(--accent)}
+.vcard .cover{aspect-ratio:16/9;background:linear-gradient(135deg,var(--c,#64748b),#1f2937);position:relative;color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:13px}
+.vcard .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard .cover.pod img{object-fit:contain;background:#111}
+.vcard .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);font-size:11px;padding:1px 6px;border-radius:5px;font-weight:600;color:#fff}
+.vcard .x{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;opacity:0;font-size:13px}
+.vcard:hover .x{opacity:1}
+.vcard .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.vcard .ti{font-weight:600;font-size:14px;line-height:1.4}
+.vcard .snip{font-size:12px;background:var(--warn-soft);border-radius:6px;padding:4px 7px}
+
+/* 影片 / 報告內容 */
+.oneliner{font-size:17px;font-weight:600;line-height:1.55}
+.kp{margin:0;padding-left:20px}.kp li{margin:4px 0}
+.chap{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}.chap:first-of-type{border-top:0}
+.chap .d{color:var(--muted);font-size:13.5px}
+.ts{font-variant-numeric:tabular-nums;color:var(--accent);cursor:pointer;font-weight:600;background:none;border:0;padding:0;font-size:13.5px;text-align:left;white-space:nowrap}
+.md h1,.md h2{font-size:18px;margin:18px 0 8px}.md h3{font-size:16px;margin:16px 0 6px}.md h4{font-size:15px;margin:12px 0 4px}
+.md ul,.md ol{padding-left:22px;margin:6px 0}.md li{margin:3px 0}.md p{margin:8px 0}
+.md code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.md>:first-child{margin-top:0}
+.upd{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 16px;font-size:14px;margin-bottom:14px}
+.upd h3{margin:0 0 4px;font-size:15px;color:var(--accent)}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tools input{max-width:320px}
+.tr{display:grid;grid-template-columns:64px 1fr 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr.one{grid-template-columns:64px 1fr}.tr .orig{color:var(--muted)}
+mark{background:#fde68a;color:#000;border-radius:2px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.frame img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000;cursor:pointer}
+.frame div{padding:8px 10px;font-size:13px}
+.side .card{margin-bottom:14px}
+.oldbar{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+
+/* 追蹤 */
+.cathead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cathead .nm{font-size:16px;font-weight:700}
+.chtable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.chtable td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.chtable tr.off{opacity:.55}
+.chtable .nm{font-weight:600}
+.kebab{border:0;background:none;cursor:pointer;font-size:18px;color:var(--muted);padding:2px 8px;border-radius:6px;line-height:1}.kebab:hover{background:var(--soft)}
+.menu{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:5px;min-width:170px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 11px;border-radius:7px;cursor:pointer;font-size:14px}
+.menu button:hover{background:var(--soft)}.menu button.danger{color:var(--err)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+
+/* 報告日曆 */
+.mpick{position:relative;cursor:pointer;display:inline-flex;align-items:center;padding:2px 6px;border-radius:8px}.mpick:hover{background:var(--soft)}
+.mpick input{position:absolute;left:0;top:100%;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
+.cal .d .n.big{font-size:18px;line-height:1.1;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:4px}
+.cal .d.has .n.big{color:var(--accent)}
+.cal .d .srcs2{display:flex;flex-direction:column;gap:1px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden}
+.cal .d .rp{font-size:11px;color:var(--accent);font-weight:600;white-space:nowrap}
+.vt{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.vm{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;font-size:11.5px;color:var(--muted);margin-top:4px}
+.vm .chip{font-size:11px;padding:0 7px;line-height:19px}
+.vline{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dayhead{display:flex;align-items:baseline;gap:8px;padding:12px 4px 6px;border-bottom:2px solid var(--accent-soft);cursor:pointer;position:sticky;top:0;background:var(--panel);z-index:1}
+.dayhead:first-child{padding-top:2px}.dayhead span{margin-left:auto}.dayhead:hover b{color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:12px;color:var(--faint);text-align:center}
+.cal .d{min-height:78px;border:1px solid var(--line);border-radius:9px;padding:6px 7px;font-size:12px;background:var(--panel);cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+.cal .d:hover{border-color:var(--accent)}
+.cal .d.out{visibility:hidden}
+.cal .d.fut{opacity:.4;cursor:default}
+.cal .d.today{border-color:var(--accent);border-width:2px}
+.cal .d .n{font-weight:600;color:var(--muted)}
+.cal .d.has{background:var(--accent-soft);border-color:transparent}.cal .d.has .n{color:var(--accent)}
+.cal .d .x{font-size:11px;line-height:1.3;color:var(--ink)}
+.qa{margin-bottom:14px}.qa .q{background:var(--accent);color:#fff;border-radius:14px 14px 4px 14px;padding:9px 14px;margin:0 0 8px auto;max-width:80%;width:fit-content;white-space:pre-wrap}
+.ans.err{border-color:var(--err)}
+.cite{display:inline-block;min-width:17px;padding:0 4px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;text-align:center;cursor:pointer;vertical-align:1px;text-decoration:none}
+.srcs{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.srcs summary{cursor:pointer;font-weight:600;font-size:13px}
+.src{display:flex;gap:10px;align-items:center;padding:7px 4px;border-radius:8px;font-size:13px}.src a{cursor:pointer;color:inherit}.src .cn{min-width:22px;height:22px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:700}
+.src.flash{background:var(--accent-soft);transition:background .3s}
+.askbox{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:8px}.askbox textarea{flex:1;resize:vertical;min-height:44px}
+.list .it.on{background:var(--accent-soft)}
+.tblw{overflow-x:auto;margin:8px 0}.md table{border-collapse:collapse;font-size:13px;min-width:100%}.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.md th{background:var(--soft)}
+.cal .d .wk{font-size:10px;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--accent);border-radius:6px;padding:0 4px;cursor:pointer;white-space:nowrap}
+.cal .d.miss{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+.vers .v{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.vers .v:first-of-type{border-top:0}
+
+/* 設定 */
+.setgrid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start}
+.setnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:20px}
+.srow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.srow:first-of-type{border-top:0}
+.srow .grow b{display:block;font-size:14px}.srow .grow span{font-size:12.5px;color:var(--muted);word-break:break-all}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.mod .ic{font-size:22px}.mod b{font-size:14.5px}.mod p{margin:0;font-size:12.5px;color:var(--muted);flex:1}
+
+/* 對話框 / 提示 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50;padding:16px}
+.modal.show{display:grid}
+.modal .box{background:var(--panel);border-radius:14px;padding:22px;max-width:480px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+.modal .box h3{margin:0 0 6px;font-size:18px}
+.modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:10px;margin:12px auto;display:block}
+.url{font-family:Consolas,monospace;font-size:13px;word-break:break-all;background:var(--soft);padding:8px;border-radius:8px;margin:8px 0}
+.dbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.dbtns button{padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-size:14px;cursor:pointer;text-align:left}
+.dbtns button b{display:block}.dbtns button span{font-size:12px;color:var(--muted)}
+.dbtns button.danger b{color:var(--err)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:70;max-width:90vw}
+.toast.show{opacity:1}
+.scrim{display:none}
+.tabbar,.minibar,.moresheet{display:none}
+pre.log{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto;margin:6px 0 0}
+
+/* ---------- 手機 ---------- */
+@media (max-width:900px){
+  .shell{display:block}
+  html,body{overflow-x:hidden;max-width:100%}
+  main{padding-top:calc(var(--top) + env(safe-area-inset-top))}
+  .topbar .tacts{display:flex;gap:6px;align-items:center;flex:none}
+  .topbar .tacts .btn{padding:5px 10px;font-size:13px}.topbar .tacts .seg button{padding:5px 10px;font-size:13px}
+  .mtop{display:none !important}
+  .hm{display:none !important}
+  .topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:30;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;align-items:center;gap:6px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar .ttl{font-weight:700;font-size:16px;flex:1;min-width:0}
+  .topbar .ib{border:0;background:none;font-size:20px;width:40px;height:40px;border-radius:9px;cursor:pointer;position:relative}
+  .topbar .ib .badge{position:absolute;top:2px;right:0;font-size:10px;padding:0 5px}
+  .rail{display:none}
+  .topbar .tlogo{width:30px;height:30px;border-radius:8px;margin-left:6px;flex:none}
+  .topbar .plus{border:0;width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:22px;line-height:1;cursor:pointer;margin-right:4px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:43;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative;padding:0}
+  .tabbar .ic{width:52px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:18px}
+  .tabbar .on{color:var(--accent)}.tabbar .on .ic{background:var(--accent-soft)}
+  .tabbar .tb{position:absolute;top:-3px;left:50%;margin-left:8px;background:var(--err);color:#fff;font-size:10px;border-radius:99px;padding:0 5px;line-height:16px}
+  .minibar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:39;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 4px 14px rgba(16,24,40,.14);align-items:center;gap:10px;cursor:pointer}
+  .minibar:empty{display:none}
+  .minibar .ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .minibar .ring i{width:29px;height:29px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+  .minibar .t{flex:1;min-width:0}.minibar .t b{font-size:13px;display:block}.minibar .t span{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .minibar .q{font-size:12px;font-weight:700;background:var(--soft);border-radius:8px;padding:5px 8px;white-space:nowrap}
+  body.more .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:41}
+  .moresheet{display:block;position:fixed;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom));z-index:42;background:var(--panel);border-radius:22px 22px 0 0;padding:10px 16px 14px;transform:translateY(105%);transition:transform .2s}
+  body.more .moresheet{transform:none}
+  .moresheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+  .moresheet h4{font-size:12.5px;color:var(--faint);margin:6px 2px 8px;font-weight:700}
+  .moresheet .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .moresheet .g button{border:1px solid var(--line);border-radius:14px;padding:13px 12px;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);cursor:pointer;text-align:left}
+  .moresheet .g button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .moresheet .g .badge{background:var(--err);color:#fff}
+  .moresheet .st{display:flex;align-items:center;gap:8px;font-size:13px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-weight:700;cursor:pointer}
+  .page{padding:16px 14px calc(170px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(130px + env(safe-area-inset-bottom))}
+  .phead h1{font-size:20px}
+  .g2,.g4,.side2,.setgrid{grid-template-columns:minmax(0,1fr)}
+  .g4.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .setnav{flex-direction:row;overflow-x:auto;position:static}.setnav .nav{white-space:nowrap;width:auto}
+  .cal{gap:3px}.cal .d{min-height:54px;padding:3px 4px;gap:1px}.cal .d .x{display:none}
+  .cal .lbl{display:none}
+  .cal .d .n.big{font-size:14px;gap:2px}
+  .cal .d .wk{font-size:10px;padding:0 1px;border:0;background:none}
+  .cal .d .srcs2,.cal .d .rp{font-size:10px;line-height:1.25}
+  .vline{display:none}
+  .list .it{gap:10px}.list .it .thumb{width:64px;height:40px}
+  .chtable .hm{display:none}
+  .vcards{grid-template-columns:minmax(0,1fr)}
+  .vcard .x{opacity:1}
+  .tr{grid-template-columns:52px 1fr}.tr .zh{grid-column:2}
+  .tools input{max-width:none}
+  .quick{flex-wrap:wrap;padding:10px}.quick input{flex-basis:calc(100% - 40px);border-bottom:1px solid var(--line)}.quick select{margin-left:auto}
+  .cal-m{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="scrim" onclick="document.body.classList.remove('more')"></div>
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+  <main>
+    <div class="topbar">
+      <img class="tlogo" src="/static/logo.png" alt="TACO" onclick="go('home')">
+      <div class="ttl ell" id="topTitle"></div>
+      <div class="tacts" id="topActs"></div>
+      <button class="plus" onclick="go('new')" title="新增分析">＋</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="minibar" id="minibar" onclick="go('queue')"></div>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="moresheet" id="moresheet"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   Take Video Apart 介面
+   每個功能是一個「模組」{id, name, icon, group, render}，用 register() 登記。
+   以後加新功能（Facebook、Podcast、問答…）只要多登記一個模組，
+   左側導覽、手機選單、網址（#id）都會自動出現。
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = sec => { sec = Math.floor(sec||0); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
+  return (h? h+':'+String(m).padStart(2,'0') : String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0'); };
+const toSec = t => t.split(':').reduce((a,b)=>a*60+(+b),0);
+const store = { get(k,d){ try{ const v=localStorage.getItem('tva.'+k); return v==null?d:JSON.parse(v);}catch{return d} },
+  set(k,v){ try{ localStorage.setItem('tva.'+k, JSON.stringify(v)); }catch{} } };
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const dayOf = ts => ts ? ymd(new Date(ts*1000)) : '';
+const ago = t => { if(!t) return '尚未檢查'; const m = Math.round((Date.now()/1000 - t)/60);
+  return m < 1 ? '剛剛' : m < 60 ? `${m} 分鐘前` : m < 1440 ? `${Math.round(m/60)} 小時前` : `${Math.round(m/1440)} 天前`; };
+const hm = t => new Date(t*1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+const mdhm = t => new Date(t*1000).toLocaleString([], {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2800); }
+async function api(path, opt={}){ const r = await fetch(path, opt); const j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.statusText); return j; }
+const post = (path, body) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+function modal(html){ $('#mbox').innerHTML = html; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeModal(); closeMenu(); } });
+
+// 顏色：同一個頻道永遠同一個顏色
+const COLORS = ['#ef4444','#f59e0b','#10b981','#8b5cf6','#0ea5e9','#ec4899','#14b8a6','#6366f1','#84cc16','#f97316'];
+const colorOf = s => { let h=0; for(const c of String(s||'')) h=(h*31+c.charCodeAt(0))>>>0; return COLORS[h%COLORS.length]; };
+const av = (name, img) => img ? `<img class="av" src="${esc(img)}" alt="" style="object-fit:cover;border-radius:8px">`
+  : `<span class="av" style="background:${colorOf(name)}">${esc((name||'?').trim()[0]||'?')}</span>`;
+const ytId = u => (String(u||'').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/)||[])[1];
+const thumbUrl = v => { if(v.thumb) return v.thumb; const id = ytId(v.url); return id ? `https://i.ytimg.com/vi/${id}/mqdefault.jpg` : ''; };
+const thumb = v => { const u = thumbUrl(v); return u ? `<img class="thumb" loading="lazy" src="${u}" alt="">`
+  : `<span class="thumb" style="--c:${colorOf(v.channel)}">${esc((v.channel||'本機').slice(0,2))}</span>`; };
+
+// ---------------------------------------------------------------- 狀態
+const S = { opts:null, presets:{default:'std', presets:[]}, jobs:[], videos:[], watch:{channels:[], categories:[], interval_min:30},
+  reps:[], status:{paused:false}, rem:null,
+  q:{queued:0, running:0, by_id:{}, by_name:{}, failed:0}, jobLimit:50, videosLoaded:false, failed:[], bf:null };
+// 佇列總數（進行中＋排隊）：S.jobs 只載入前幾十筆，數量要看 S.q
+const qCount = () => (S.q.queued||0) + (S.q.running||0);
+const active = () => S.jobs.filter(j => ['queued','running'].includes(j.status));
+const running = () => S.jobs.find(j => j.status==='running');
+const jobName = j => { if(j.title || j.settings.label || j.settings.display_name) return j.title || j.settings.label || j.settings.display_name;
+  const src = j.settings.source||'', m = src.match(/^report:(.*)\|(.*)$/);
+  if(m){ const c = S.watch.categories.find(x=>x.id===m[1]);
+    return m[2].startsWith('週報_') ? `📅 ${c?c.name:''} 週報（${weekStart(m[2].slice(3))}～${m[2].slice(3)}）` : `📊 ${c?c.name:''} ${m[2]} 報告`; }
+  const id = ytId(src);
+  if(id) for(const c of S.watch.channels) for(const l of (c.log||[])) if(l.vid===id) return `${c.name}｜${l.title}`;
+  return src; };
+const isReport = j => (j.settings.source||'').startsWith('report:');
+const WDAY = '一二三四五六日';  // 週報的 weekly_day：0=週一 … 6=週日
+const isWeek = r => r && r.kind==='week';
+const repLabel = r => isWeek(r) ? `週報 ${(r.start||'').slice(5).replace('-','/')}～${(r.date||'').slice(5).replace('-','/')}` : (r.date||'');
+const weekStart = end => { const d = new Date(end+'T12:00:00'); d.setDate(d.getDate()-6); return ymd(d); };
+const catOfChannel = cid => { const ch = S.watch.channels.find(c=>c.id===cid); return ch && S.watch.categories.find(c=>c.id===ch.category); };
+const catOfVideo = v => catOfChannel(v.channel_id);
+const presetById = id => S.presets.presets.find(p=>p.id===id);
+const defPreset = () => presetById(S.presets.default) || S.presets.presets[0];
+
+function settingsText(st){
+  if(!st) return '';
+  const be = {ollama:'本地', claude:'Claude', codex:'Codex'}[st.backend]||st.backend;
+  const eff = {fast:'快速', normal:'標準', deep:'深入思考'}[st.effort]||st.effort||'';
+  const lang = {auto:'自動語言', zh:'中文', en:'英文', ja:'日文', ko:'韓文'}[st.lang]||st.lang;
+  return [`${be} ${st.model||''}`.trim(), eff, lang, `Whisper ${st.whisper}`,
+    st.audio_only?'只抓聲音':st.vision_model?`畫面 ${st.vision_model}×${st.vision_frames}`:'不分析畫面',
+    st.cookies_browser?`cookies：${st.cookies_browser}`:''].filter(Boolean).join('・');
+}
+const aiText = st => st && st.backend ? `${({ollama:'本地', claude:'Claude', codex:'Codex'})[st.backend]||st.backend} ${st.model||''}・${({fast:'快速', normal:'標準', deep:'深入思考'})[st.effort]||''}` : '';
+
+// ---------------------------------------------------------------- 模組與路由
+const MODULES = [];
+const register = m => MODULES.push(m);
+let ROUTE = 'home', PARAM = '';
+function go(id, param=''){
+  const h = param ? `${id}/${encodeURIComponent(param)}` : id;
+  document.body.classList.remove('more');
+  if(id==='library' && !param && ROUTE!=='library' && typeof LIB!=='undefined') LIB.view = 'cal';  // 點進資料庫預設月曆
+  if(location.hash.slice(1) === h){ render(); return; }
+  location.hash = h;   // hashchange → render
+}
+function parseHash(){ const h = location.hash.slice(1); const i = h.indexOf('/');
+  ROUTE = (i<0 ? h : h.slice(0,i)) || 'home'; PARAM = i<0 ? '' : decodeURIComponent(h.slice(i+1)); }
+window.addEventListener('hashchange', () => { parseHash(); render(); window.scrollTo(0,0); });
+function curModule(){ return MODULES.find(x=>x.id===ROUTE) || MODULES[0]; }
+function render(){
+  const m = curModule();
+  renderRail(); $('#topTitle').textContent = m.title || m.name;
+  const html = m.render(PARAM);
+  setH($('#topActs'), m.topActs ? m.topActs(PARAM) : '');  // 手機頂端列：這一頁的常用按鈕
+  if(html !== undefined) $('#view').innerHTML = `<div class="page">${html}</div>`;
+  m.after && m.after(PARAM);
+}
+// 資料更新時只重畫「會變動」的頁面，避免打斷正在輸入的表單
+function refresh(kind){
+  renderRail();
+  const m = curModule();
+  const ae = document.activeElement;
+  const busy = ae && $('#view').contains(ae) && ['INPUT','SELECT','TEXTAREA'].includes(ae.tagName);
+  if(m.live && m.live.includes(kind) && !busy && !(m.keepInput && m.keepInput())) render();
+}
+const TABS = [['home','🏠','總覽'],['library','🗂','資料庫'],['ask','💬','問答']];
+const MORE = [['工作',[['new','＋','新增分析'],['queue','⏳','佇列']]],['自動化',[['watch','📡','追蹤']]]];
+const setH = (el, h) => { if(el._h !== h){ el.innerHTML = h; el._h = h; } };
+function renderTabbar(cur, n, r){
+  const at = cur.parent || cur.id, inTab = TABS.some(t=>t[0]===at) || at==='settings';
+  setH($('#tabbar'), TABS.map(([id,ic,name])=>`<button class="${at===id?'on':''}" onclick="go('${id}')"><span class="ic">${ic}</span>${name}</button>`).join('')
+    + `<button class="${inTab?'':'on'}" onclick="document.body.classList.toggle('more')"><span class="ic">⋯</span>更多${n?`<span class="tb">${n}</span>`:''}</button>`
+    + `<button class="${at==='settings'?'on':''}" onclick="go('settings')"><span class="ic">⚙</span>設定</button>`);
+  setH($('#moresheet'), `<div class="grab"></div>` + MORE.map(([g,items])=>`<h4>${g}</h4><div class="g">${items.map(([id,ic,name])=>
+      `<button class="${at===id?'on':''}" onclick="go('${id}')">${ic} ${name}${id==='queue'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('')}</div>`).join('')
+    + `<div class="st" onclick="document.body.classList.remove('more');showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`);
+  const pct = r ? Math.round((r.progress||0)*100) : 0;
+  setH($('#minibar'), (r || n) && at !== 'queue' ? `<div class="ring" style="background:conic-gradient(var(--accent) 0 ${pct}%,var(--line) ${pct}% 100%)"><i>${r?pct+'%':'⏸'}</i></div>
+    <div class="t"><b>${S.status.paused?'⏸ 已暫停':r?'分析中':'準備中'}</b><span>${r?esc(jobName(r)):'排隊中'}</span></div>${n>1||!r?`<div class="q">排隊 ${r?n-1:n}</div>`:''}` : '');
+}
+function renderRail(){
+  const groups = {};
+  MODULES.filter(m=>!m.hidden).forEach(m => (groups[m.group] ||= []).push(m));
+  const n = qCount(), r = running();
+  const cur = curModule();
+  renderTabbar(cur, n, r);
+  $('#rail').innerHTML = `
+    <div class="brand"><img class="logo" src="/static/logo.png" alt="TACO" title="TACO"><div><b>TACO</b><small>Track · Analyze · Condense · Organize</small></div></div>
+    ${Object.entries(groups).map(([g, ms]) => `${g!=='main'?`<div class="navgroup">${g}</div>`:''}
+      ${ms.map(m=>{ const bd = m.badge && m.badge(); return `<button class="nav ${cur.id===m.id||cur.parent===m.id?'on':''}" onclick="go('${m.id}')">
+        <span class="ic">${m.icon}</span>${m.name}${bd?`<span class="badge">${bd}</span>`:''}${m.soon?'<span class="soon">規劃中</span>':''}</button>`; }).join('')}`).join('')}
+    <div class="spacer"></div>
+    ${r ? `<div class="mini" onclick="go('queue')"><div class="row"><b>${S.status.paused?'⏸ 已暫停（做完這支就停）':'分析中'}</b><span class="faint" style="margin-left:auto">${n>1?`還有 ${n-1} 支`:''}</span></div>
+      <div class="pbar" style="margin:6px 0 4px"><i style="width:${Math.round(r.progress*100)}%"></i></div>
+      <div class="ell muted">${esc(jobName(r))}</div><div class="ell faint">${esc(r.stage)}</div></div>`
+      : n ? `<div class="mini" onclick="go('queue')"><b>${S.status.paused?'⏸ 佇列已暫停':'準備中'}</b><div class="faint">排隊 ${n} 支</div></div>` : ''}
+    <div class="status" onclick="showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`;
+}
+
+// ---------------------------------------------------------------- 資料載入
+let pollTimer = null;
+const notified = new Set();
+async function loadJobs(){
+  clearTimeout(pollTimer);
+  try{ const r = await api('/api/jobs?limit=' + S.jobLimit); S.jobs = r.jobs; S.q = r; }catch{ pollTimer = setTimeout(loadJobs, 5000); return; }
+  let vids = false, reps = false;
+  for(const j of S.jobs){
+    if(j.status==='done' && !notified.has(j.id)){ notified.add(j.id);
+      if(isReport(j)){ reps = true; if(j.video_id) toast('報告完成：'+j.title); }
+      else { vids = true; toast('分析完成：'+jobName(j)); }
+    }
+  }
+  if(vids) await loadVideos();
+  if(reps) await loadReports();
+  refresh('jobs');
+  // 分頁在背景時慢慢更新就好，省流量
+  pollTimer = setTimeout(loadJobs, !qCount() ? 8000 : document.hidden ? 20000 : 2000);
+}
+async function loadVideos(){ try{ const all = await api('/api/videos'); S.videos = all.filter(v=>!v.off_topic); S.offVideos = all.filter(v=>v.off_topic); S.videosLoaded = true; }catch{} refresh('videos'); }
+async function loadBackfill(){ try{ S.bf = await api('/api/backfill/status'); }catch{} refresh('jobs'); }
+async function loadFailed(){ try{ S.failed = await api('/api/failed'); }catch{ S.failed = []; } refresh('jobs'); }
+async function loadExcluded(){ try{ S.excluded = await api('/api/excluded'); }catch{ S.excluded = []; } refresh('videos'); }
+// 已排除（跟交易市場無關）的集數：仍要分析／取消排除
+window.exAnalyze = async key => { try{ await post('/api/excluded/analyze', {key}); }catch(e){ return toast(e.message); }
+  toast('已排回佇列，這次不再過濾'); loadExcluded(); setTimeout(loadJobs, 1000); };
+window.exKeep = async id => { try{ await post(`/api/videos/${encodeURIComponent(id)}/ontopic`); }catch(e){ return toast(e.message); }
+  toast('已取消排除，會重新出現在資料庫與之後的報告'); loadVideos(); };
+async function loadReports(){ try{ S.reps = await api('/api/reports'); }catch{} refresh('reports'); }
+let watchTimer = null;
+async function loadWatch(){
+  clearTimeout(watchTimer);
+  try{ S.watch = await api('/api/watch'); }catch{}
+  refresh('watch');
+  watchTimer = setTimeout(loadWatch, S.watch.channels.some(c=>c.checking) ? 3000 : 30000);
+}
+async function loadStatus(){ try{ S.status = await api('/api/status'); }catch{} }
+async function loadPresets(){ try{ S.presets = await api('/api/presets'); }catch{} try{ S.gloss = await api('/api/glossary'); }catch{} try{ S.push = await api('/api/push'); }catch{} try{ S.wd = await api('/api/autorestart'); }catch{} try{ S.cfg = await api('/api/config'); }catch{} }
+async function loadRemote(){ try{ S.rem = await api('/api/remote'); }catch{ S.rem = {ok:false, error:'讀取失敗'}; } return S.rem; }
+
+// ---------------------------------------------------------------- 加入佇列
+async function enqueue(sources, settings, extra={}){
+  const st = {...settings}; if(st.backend==='ollama' && !st.model) st.model = S.opts?.recommend?.text?.ollama || 'qwen3:14b';
+  const r = await post('/api/jobs', {sources, ...st, ...extra});
+  toast(`已加入佇列：${sources.length} 支`);
+  loadJobs();
+  return r;
+}
+function parseUrls(text){
+  const lines = text.split(/\s+/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length) throw new Error('請貼上影片網址');
+  const bad = lines.filter(x=>!/^https?:\/\//.test(x));
+  if(bad.length) throw new Error('這些不是完整網址（https://…）：'+bad.slice(0,2).join('、'));
+  return [...new Set(lines)].map(u=>({source:u}));
+}
+async function uploadFiles(files, onStep){
+  const out = [];
+  for(let i=0;i<files.length;i++){
+    const f = files[i]; onStep && onStep(i, files.length);
+    const r = await fetch('/api/upload?name='+encodeURIComponent(f.name), {method:'PUT', body:f});
+    const j = await r.json(); if(!r.ok) throw new Error(j.error||'上傳失敗');
+    out.push({source:j.path, display_name:f.name});
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- markdown
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (_,t)=>`<button class="ts" onclick="seek(${toSec(t)})">[${t}]</button>`);
+}
+function md(src){
+  const out=[]; let list=null, tbl=null;
+  const closeT=()=>{ if(tbl){ out.push(`<div class="tblw"><table>${tbl.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inline(c)}</td>`:`<th>${inline(c)}</th>`).join('')}</tr>`).join('')}</table></div>`); tbl=null; } };
+  const close=()=>{ if(list){ out.push(`</${list}>`); list=null; } closeT(); };
+  for(const raw of String(src||'').split('\n')){
+    const l = raw.trimEnd(); let m;
+    if(/^\s*\|.*\|\s*$/.test(l)){ if(list){ out.push(`</${list}>`); list=null; }
+      if(/^\s*\|?[\s:|-]+\|?\s*$/.test(l) && l.includes('-')) continue;
+      (tbl = tbl || []).push(l.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim())); continue; }
+    closeT();
+    if(!l.trim()){ close(); continue; }
+    if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)){ close(); out.push('<hr>'); continue; }
+    if(m = l.match(/^(#{1,4})\s+(.*)/)){ close(); const n=Math.min(4,m[1].length+1); out.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+    if(m = l.match(/^\s*[-*•]\s+(.*)/)){ if(list!=='ul'){ close(); out.push('<ul>'); list='ul'; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    if(m = l.match(/^\s*\d+[.)]\s+(.*)/)){ if(list!=='ol'){ close(); out.push('<ol>'); list='ol'; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    close(); out.push(`<p>${inline(l)}</p>`);
+  }
+  close(); return out.join('');
+}
+
+// ---------------------------------------------------------------- 浮動選單（⋯）
+function menu(ev, items){
+  ev.stopPropagation(); closeMenu();
+  const el = document.createElement('div'); el.className = 'menu'; el.id = 'menu';
+  el.innerHTML = items.map((it,i) => it==='-' ? '<hr>' : `<button data-i="${i}" class="${it.danger?'danger':''}">${esc(it.label)}</button>`).join('');
+  document.body.appendChild(el);
+  const r = ev.currentTarget.getBoundingClientRect();
+  el.style.top = Math.min(r.bottom + 4, innerHeight - el.offsetHeight - 8) + 'px';
+  el.style.left = Math.max(8, Math.min(r.right - el.offsetWidth, innerWidth - el.offsetWidth - 8)) + 'px';
+  el.onclick = e => { const b = e.target.closest('button'); if(!b) return; closeMenu(); items[+b.dataset.i].fn(); };
+}
+function closeMenu(){ const m = $('#menu'); if(m) m.remove(); }
+document.addEventListener('click', closeMenu);
+window.addEventListener('scroll', closeMenu, true);
+
+// ---------------------------------------------------------------- 分析設定欄位（新增分析、設定檔編輯共用）
+function modelOptions(be, cur){
+  if(be==='ollama'){
+    const ms = (S.opts?.ollama_models||[]).filter(m=>!m.embed && !m.vision), rec = S.opts?.recommend?.text?.ollama;
+    if(!ms.length) return {html:'<option value="">（找不到 Ollama 模型，請先啟動 Ollama）</option>', val:''};
+    const val = ms.some(m=>m.name===cur) ? cur : (ms.some(m=>m.name===rec) ? rec : ms[0].name);
+    return {html: ms.map(m=>`<option value="${esc(m.name)}">${esc(m.name)}（${m.size_gb} GB）${m.name===rec?' ★推薦':''}</option>`).join(''), val};
+  }
+  if(be==='claude') return {html:'<option value="sonnet">Sonnet ★推薦（快又好）</option><option value="opus">Opus（最強、較慢）</option><option value="haiku">Haiku（最快、最省）</option>',
+    val: ['sonnet','opus','haiku'].includes(cur) ? cur : 'sonnet'};
+  const cm = S.opts?.codex_models || [];
+  return {html: cm.map((m,i)=>`<option value="${esc(m)}">${esc(m)}${i===0?' ★推薦':''}</option>`).join('') + '<option value="">Codex 設定檔的預設模型</option>',
+    val: cur!=null && (cm.includes(cur) || cur==='') ? cur : (cm[0]||'')};
+}
+function fieldsHtml(st, opts={}){
+  const vs = (S.opts?.ollama_models||[]).filter(m=>m.vision), vrec = S.opts?.recommend?.vision;
+  const langs = {auto:'自動辨識', zh:'中文', en:'英文', ja:'日文', ko:'韓文'};
+  const isOther = st.lang && !langs[st.lang];
+  return `<div class="grid g2" style="gap:0 14px">
+    <div><label class="f">影片語言（語音 / 字幕）</label><div class="row"><select id="fLang" onchange="$('#fLangO').style.display=this.value==='other'?'':'none'">
+      ${Object.entries(langs).map(([k,v])=>`<option value="${k}" ${st.lang===k?'selected':''}>${v}</option>`).join('')}<option value="other" ${isOther?'selected':''}>其他…</option></select>
+      <input type="text" id="fLangO" placeholder="如 fr" value="${isOther?esc(st.lang):''}" style="${isOther?'':'display:none;'}width:90px"></div></div>
+    <div><label class="f">語音辨識強度（Whisper）</label><select id="fWhisper">
+      ${[['tiny','極速（tiny）— 最快，錯字多'],['base','快速（base）'],['small','平衡（small）'],['medium','精準（medium）— 較慢'],['turbo','高精準＋快（turbo）★推薦'],['large','最精準（large-v3）— 最慢']]
+        .map(([k,v])=>`<option value="${k}" ${st.whisper===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div><label class="f">AI 引擎（筆記、總結、翻譯）</label><div class="seg" id="fBe">
+      <button data-v="ollama">本地模型</button><button data-v="claude" ${S.opts&&!S.opts.claude_ok?'disabled':''}>Claude</button><button data-v="codex" ${S.opts&&!S.opts.codex_ok?'disabled':''}>Codex</button></div>
+      <select id="fModel" style="margin-top:8px"></select><div class="hint" id="fBeHint"></div></div>
+    <div><label class="f">推理強度</label><div class="seg" id="fEff"><button data-v="fast">快速</button><button data-v="normal">標準</button><button data-v="deep">深入思考</button></div>
+      <div class="hint" id="fEffHint"></div></div>
+    <div><label class="f">畫面分析（本地視覺模型）</label><div class="row"><select id="fVision" style="flex:2"><option value="">關閉（只用逐字稿）</option>
+      ${vs.map(m=>`<option value="${esc(m.name)}" ${st.vision_model===m.name?'selected':''}>${esc(m.name)}${m.name===vrec?' ★推薦':''}</option>`).join('')}</select>
+      <input type="number" id="fFrames" min="4" max="120" value="${st.vision_frames||24}" title="分析幾張關鍵畫面" style="flex:1"></div>
+      <div class="hint">右邊數字＝描述幾張關鍵畫面。沒有旁白、以畫面為主的影片請開啟。</div></div>
+    <div><label class="f">需要登入的網站（IG、會員影片）讀取瀏覽器登入</label><select id="fCookies">
+      ${['','chrome','edge','firefox'].map(k=>`<option value="${k}" ${st.cookies_browser===k?'selected':''}>${k||'不使用'}</option>`).join('')}</select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fTr" ${st.translate!==false?'checked':''}> 非中文影片自動翻譯成繁體中文</label>
+    ${opts.once?`<div class="grid g2" style="gap:0 14px"><div><label class="f">只分析片段：從</label><input type="text" id="fStart" placeholder="如 1:30"></div>
+      <div><label class="f">到</label><input type="text" id="fEnd" placeholder="如 10:00"></div></div>
+      <label class="chk"><input type="checkbox" id="fRedo"> 重新下載與辨識（不沿用舊結果）</label>`:''}`;
+}
+function wireFields(st, onChange){
+  const be = $('#fBe'), eff = $('#fEff');
+  const setSeg = (el, v) => el.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  const hints = { ollama:{fast:'不開思考模式，最快。',normal:'不開思考模式，品質與速度平衡。',deep:'開啟模型思考（qwen3 等），品質較好但慢 2～4 倍。'},
+    claude:{fast:'effort = low',normal:'effort = medium',deep:'effort = high，較慢、用量較多。'},
+    codex:{fast:'reasoning effort = low',normal:'reasoning effort = medium',deep:'reasoning effort = high，較慢、用量較多。'} };
+  const beHint = {ollama:'', claude:'使用電腦上已登入的 Claude Code，逐字稿會送到 Anthropic 雲端。', codex:'使用電腦上已登入的 Codex CLI，逐字稿會送到 OpenAI 雲端。'};
+  const cur = () => ({be: be.querySelector('.on')?.dataset.v || 'ollama', eff: eff.querySelector('.on')?.dataset.v || 'normal'});
+  const upd = (model) => { const c = cur(); const mo = modelOptions(c.be, model); $('#fModel').innerHTML = mo.html; $('#fModel').value = mo.val;
+    $('#fBeHint').textContent = beHint[c.be]; $('#fEffHint').textContent = hints[c.be][c.eff]; };
+  setSeg(be, st.backend||'ollama'); setSeg(eff, st.effort||'normal'); upd(st.model);
+  be.onclick = e => { const b = e.target.closest('button'); if(!b||b.disabled) return; setSeg(be, b.dataset.v); upd(); onChange && onChange(); };
+  eff.onclick = e => { const b = e.target.closest('button'); if(!b) return; setSeg(eff, b.dataset.v); upd($('#fModel').value); onChange && onChange(); };
+  if(onChange) ['#fLang','#fLangO','#fWhisper','#fModel','#fVision','#fFrames','#fCookies','#fTr'].forEach(s => $(s) && $(s).addEventListener('change', onChange));
+}
+function readFields(){
+  const lang = $('#fLang').value==='other' ? ($('#fLangO').value.trim()||'auto') : $('#fLang').value;
+  return { lang, whisper:$('#fWhisper').value, backend:$('#fBe .on')?.dataset.v||'ollama', model:$('#fModel').value,
+    effort:$('#fEff .on')?.dataset.v||'normal', vision_model:$('#fVision').value, vision_frames:$('#fVision').value ? (+$('#fFrames').value||24) : 0,
+    translate:$('#fTr').checked, cookies_browser:$('#fCookies').value };
+}
+const presetSelect = (id, cur, extra='') => `<select id="${id}">${extra}${S.presets.presets.map(p=>`<option value="${p.id}" ${p.id===cur?'selected':''}>${esc(p.icon||'')} ${esc(p.name)}・${esc(settingsText(p.settings))}</option>`).join('')}</select>`;
+
+// =====================================================================
+// 模組：總覽
+// =====================================================================
+register({id:'home', name:'總覽', icon:'🏠', group:'main', live:['jobs','videos','reports','watch'],
+  keepInput: () => !!($('#qUrl') && $('#qUrl').value.trim()),
+  render(){
+    const h = new Date().getHours(), hi = h<5?'夜深了':h<11?'早安':h<14?'午安':h<18?'午安':'晚安';
+    const tracked = new Set(S.watch.channels.map(c=>c.id));
+    const todayVids = S.videos.filter(v => tracked.has(v.channel_id) && dayOf(v.published)===today());
+    const act = active(), r = running(), pend = act.filter(j=>j.status==='queued'), nQ = S.q.queued||0;
+    const VL = S.videosLoaded, bf = S.bf && S.bf['總數'] ? S.bf : null;
+    const anyRep = S.watch.categories.some(c=>c.report_enabled || c.weekly_enabled);
+    const week = S.videos.filter(v => v.created > Date.now()/1000 - 7*86400).length;
+    const nextRep = S.watch.categories.filter(c=>c.report_enabled).sort((a,b)=>a.report_time.localeCompare(b.report_time))[0];
+    const lastRep = S.reps[0];
+    const p = defPreset();
+    return `
+    <div class="phead"><div><h1>${hi}${S.watch.channels.length && VL?`，今天發布的集數已分析 ${todayVids.length} 支`:''}</h1>
+      <div class="sub">${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',weekday:'short'})}${nextRep?`・下一份報告：📁 ${esc(nextRep.name)} ${esc(nextRep.report_time)}`:''}</div></div></div>
+    <div class="quick">
+      <span style="font-size:18px">🔗</span><input id="qUrl" type="text" placeholder="貼上 YouTube / Instagram / TikTok 網址（可多個，用空白分開）" onkeydown="if(event.key==='Enter')quickGo()">
+      <select id="qPreset" title="分析設定檔">${S.presets.presets.map(x=>`<option value="${x.id}" ${x.id===p?.id?'selected':''}>${esc(x.icon||'')} ${esc(x.name)}</option>`).join('')}</select>
+      <button class="btn pri" onclick="quickGo()">開始分析</button>
+    </div>
+    <div class="grid g4 kpis mb">
+      <div class="card kpi" onclick="go('queue')"><div class="l">佇列</div><div class="n">${qCount()} 支</div><div class="s">${S.status.paused?'⏸ 已暫停':r?'分析中':'閒置'}${nQ?`・排隊 ${nQ}`:''}${S.q.failed?`・<span style="color:var(--err)">失敗 ${S.q.failed}</span>`:''}</div></div>
+      <div class="card kpi" onclick="go('library')"><div class="l">今天發布的追蹤影片</div><div class="n">${VL?todayVids.length+' 支':'…'}</div><div class="s">${VL?'已分析完成':'讀取中'}</div></div>
+      <div class="card kpi" onclick="go('watch')"><div class="l">追蹤中</div><div class="n">${S.watch.channels.length} 個頻道</div><div class="s">${S.watch.categories.length} 個分類・每 ${S.watch.interval_min} 分鐘檢查</div></div>
+      <div class="card kpi" onclick="go('library')"><div class="l">已分析影片</div><div class="n">${VL?S.videos.length:'…'}</div><div class="s">${VL?`最近 7 天 +${week}`:'讀取中'}</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h2>⏳ 正在分析<a class="more" onclick="go('queue')">看佇列 →</a></h2>
+        ${r ? `<div class="row"><div class="grow"><div class="ell"><b>${esc(jobName(r))}</b></div><div class="muted sm ell">${esc(r.stage)}</div>
+          <div class="pbar" style="margin-top:6px"><i style="width:${Math.round(r.progress*100)}%"></i></div></div></div>` : `<div class="muted sm">${S.status.paused?'佇列已暫停':'目前沒有進行中的工作'}</div>`}
+        ${pend.length ? `<div class="list" style="margin-top:10px">${pend.slice(0,3).map(j=>`<div class="it"><span class="grow ell">${esc(jobName(j))}</span><span class="faint sm">第 ${j.position} 個</span></div>`).join('')}
+          ${nQ>3?`<div class="it faint sm">…還有 ${nQ-3} 支</div>`:''}</div>` : ''}</div>
+      ${!anyRep && bf ? `<div class="card"><h2>⏪ 舊集數回補<a class="more" onclick="go('watch')">各頻道進度 →</a></h2>
+        <div style="font-size:17px;font-weight:700;margin:4px 0 6px">已完成 ${bf['已完成']}・剩 ${bf['剩餘']} 集</div>
+        <div class="pbar" style="margin:6px 0 10px"><i style="width:${Math.round(bf['已完成']/Math.max(1,bf['總數'])*100)}%"></i></div>
+        <div class="muted sm">範圍 ${esc((bf['範圍']||'').split('（')[0])}${bf['目前補到']?`，目前補到 <b>${esc(bf['目前補到'])}</b>`:''}</div>
+        <div class="muted sm">最近 24 小時完成 ${bf['最近24小時完成集數']||0} 集${bf['預計完成日']?`，照這個速度預計 <b>${esc(bf['預計完成日'])}</b> 補完`:''}</div></div>`
+      : `<div class="card"><h2>📊 最新報告<a class="more" onclick="go('library')">資料庫月曆 →</a></h2>
+        ${lastRep ? `<div class="chips"><span class="chip acc">📁 ${esc(lastRep.category)}・${esc(repLabel(lastRep))}・${lastRep.count} 支${lastRep.version>1?`・第 ${lastRep.version} 版`:''}</span></div>
+          <div style="font-size:17px;font-weight:700;margin:8px 0 10px">${esc(lastRep.title)}</div>
+          <button class="btn s pri" onclick="go('report','${esc(lastRep.id)}')">閱讀報告</button>`
+          : `<div class="muted sm">還沒有報告。在「追蹤」建立分類（例如「股票」），每天會自動把分類裡當天發布的影片整合成一份報告。</div>`}</div>`}
+    </div>
+    <div class="card" style="margin-top:14px"><h2>🆕 最近分析完成<a class="more" onclick="LIB.view='list';go('library','');LIB.view='list';render()">資料庫列表 →</a></h2>
+      ${S.videos.length ? `<div class="list">${S.videos.slice(0,6).map(v=>`<div class="it click" onclick="go('video','${esc(v.id)}')">${thumb(v)}
+        <div class="grow"><div class="ell"><b>${esc(v.title)}</b></div><div class="ell muted sm">${esc(v.channel||'本機影片')}${v.published?'・'+dayOf(v.published):''}${v.one_liner?'・'+esc(v.one_liner):''}</div></div>
+        ${catOfVideo(v)?`<span class="chip hm">📁 ${esc(catOfVideo(v).name)}</span>`:''}</div>`).join('')}</div>`
+        : VL ? `<div class="empty"><b>還沒有分析過的影片</b>在上面貼網址，或到「新增分析」選本機影片</div>` : `<div class="empty"><span class="spin"></span> 讀取已分析的內容…</div>`}</div>`;
+  }});
+window.quickGo = async () => {
+  try{ const src = parseUrls($('#qUrl').value); const p = presetById($('#qPreset').value) || defPreset();
+    await enqueue(src, p.settings); $('#qUrl').value=''; render(); }catch(e){ toast(e.message); }
+};
+
+// =====================================================================
+// 模組：新增分析
+// =====================================================================
+let NEW = {src:'url', preset:null, files:[], custom:false};
+register({id:'new', name:'新增分析', icon:'＋', group:'main',
+  render(){
+    const p = presetById(NEW.preset) || defPreset(); NEW.preset = p?.id;
+    return `
+    <div class="phead"><div><h1>新增分析</h1><div class="sub">一次可以貼多個網址或選多個影片檔，全部會排進佇列</div></div></div>
+    <div class="side2">
+      <div class="card">
+        <div class="seg mb" id="srcSeg"><button data-v="url" class="${NEW.src==='url'?'on':''}">貼上網址</button><button data-v="file" class="${NEW.src==='file'?'on':''}">本機影片</button></div>
+        <div id="srcUrl" style="${NEW.src==='url'?'':'display:none'}"><textarea id="nUrl" rows="5" placeholder="YouTube / Instagram / TikTok 連結&#10;一行一個，可一次貼多支"></textarea></div>
+        <div id="srcFile" style="${NEW.src==='file'?'':'display:none'}"><div class="drop" id="drop"><b>點擊選擇</b>或拖曳影片到這裡（可多選）<div id="fileName" class="hint"></div></div>
+          <input type="file" id="file" multiple accept="video/*,audio/*,.mkv,.mov,.mp4,.webm,.m4a,.mp3" hidden></div>
+        <label class="f">分析設定檔</label>
+        <div class="presets" id="pList">${S.presets.presets.map(x=>`<button class="pcard ${x.id===p?.id&&!NEW.custom?'on':''}" onclick="pickPreset('${x.id}')">
+          <b>${esc(x.icon||'')} ${esc(x.name)}${x.id===S.presets.default?'（預設）':''}</b>${esc(settingsText(x.settings))}</button>`).join('')}</div>
+        <details style="margin-top:14px" id="adv" ${NEW.custom?'open':''}><summary>進階：這次單獨調整（不影響設定檔）<span id="customTag">${NEW.custom?'・<b style="color:var(--accent)">已自訂</b>':''}</span></summary>
+          <div id="fields">${fieldsHtml(p?.settings||{}, {once:true})}</div>
+          <div style="margin-top:10px"><button class="btn s" onclick="saveAsPreset()">把這組設定存成新的設定檔…</button></div></details>
+        <div class="row" style="margin-top:18px;flex-wrap:wrap"><span class="faint grow sm" id="qInfo">${qCount()?`前面還有 ${qCount()} 支在佇列裡`:'佇列是空的，加入後馬上開始'}</span>
+          <label class="chk" style="margin:0"><input type="checkbox" id="nTop"> 排到最前面</label>
+          <button class="btn pri" id="go" onclick="newGo()">加入佇列</button></div>
+      </div>
+      <div class="side">
+        <div class="card"><h2>💡 本機建議（RTX 5080 16GB）</h2><div class="muted sm">逐字稿總結：<b>qwen3:14b</b>（中文好、快）；想要更深入可選「深入思考」。<br>
+          畫面分析：<b>qwen2.5vl:7b</b>；想要更好可另裝 <b>qwen3-vl:8b</b>。<br>語音辨識：<b>turbo</b>（有 GPU，準又快）。<br>影片有字幕時會直接用字幕，不需要辨識。</div></div>
+        <div class="card"><h2>📡 想持續追蹤某個頻道？</h2><div class="muted sm">追蹤後頻道有新影片會自動加入佇列，還能依分類每天產生整合報告。</div>
+          <button class="btn s" style="margin-top:10px" onclick="go('watch');setTimeout(()=>showWatchAdd(),50)">＋ 追蹤頻道</button></div>
+        <div class="card"><h2>⚙ 設定檔</h2><div class="muted sm">設定檔可以在「設定」新增或修改；追蹤頻道和分類報告也是選設定檔。</div>
+          <button class="btn s" style="margin-top:10px" onclick="go('settings','presets')">管理設定檔</button></div>
+      </div>
+    </div>`;
+  },
+  after(){
+    const p = presetById(NEW.preset) || defPreset();
+    wireFields(p?.settings||{}, () => { NEW.custom = true; $('#customTag').innerHTML = '・<b style="color:var(--accent)">已自訂</b>';
+      document.querySelectorAll('#pList .pcard').forEach(b=>b.classList.remove('on')); });
+    $('#srcSeg').onclick = e => { const b = e.target.closest('button'); if(!b) return; NEW.src = b.dataset.v;
+      $('#srcSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+      $('#srcUrl').style.display = NEW.src==='url'?'':'none'; $('#srcFile').style.display = NEW.src==='file'?'':'none'; };
+    const drop = $('#drop');
+    drop.onclick = () => $('#file').click();
+    $('#file').onchange = e => setFiles(e.target.files);
+    ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('hover'); }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('hover'); }));
+    drop.addEventListener('drop', e => { e.stopPropagation(); setFiles(e.dataTransfer.files); });
+    setFiles(NEW.files);
+  }});
+function setFiles(list){ const fs = [...(list||[])]; NEW.files = fs; if(!$('#fileName')) return;
+  $('#fileName').innerHTML = fs.map(f=>`${esc(f.name)}（${(f.size/1048576).toFixed(1)} MB）`).join('<br>') + (fs.length>1?`<br><b>共 ${fs.length} 支，會依序排隊</b>`:''); }
+// 把影片檔拖到任何頁面都能分析
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); if(e.dataTransfer.files[0]){ NEW.src='file'; NEW.files=[...e.dataTransfer.files];
+  if(ROUTE==='new') render(); else go('new'); } });
+window.pickPreset = id => { NEW.preset = id; NEW.custom = false;
+  const p = presetById(id); $('#fields').innerHTML = fieldsHtml(p.settings, {once:true});
+  document.querySelectorAll('#pList .pcard').forEach(b=>b.classList.toggle('on', b.getAttribute('onclick').includes(`'${id}'`)));
+  $('#customTag').innerHTML = '';
+  wireFields(p.settings, () => { NEW.custom = true; $('#customTag').innerHTML = '・<b style="color:var(--accent)">已自訂</b>';
+    document.querySelectorAll('#pList .pcard').forEach(b=>b.classList.remove('on')); }); };
+window.newGo = async () => {
+  const btn = $('#go');
+  try{
+    btn.disabled = true;
+    const st = readFields();
+    let sources;
+    if(NEW.src==='url') sources = parseUrls($('#nUrl').value);
+    else { if(!NEW.files.length) throw new Error('請先選擇影片檔');
+      sources = await uploadFiles(NEW.files, (i,n) => btn.textContent = `上傳中 ${i+1}/${n}…`); }
+    const jobs = await enqueue(sources, st, {start:$('#fStart').value.trim(), end:$('#fEnd').value.trim(), redo:$('#fRedo').checked});
+    if($('#nTop').checked) for(const j of [...jobs].reverse()) await api(`/api/jobs/${j.id}/top`, {method:'POST'}).catch(()=>{});
+    NEW.files = []; NEW.custom = false; go('queue');
+  }catch(e){ toast(e.message); }
+  finally{ if($('#go')){ btn.disabled=false; btn.textContent='加入佇列'; } }
+};
+window.saveAsPreset = async () => {
+  const name = prompt('設定檔名稱', '我的設定'); if(!name) return;
+  const p = {id:'p'+Date.now().toString(36), name:name.trim(), icon:'✎', settings:readFields()};
+  S.presets.presets.push(p);
+  try{ await post('/api/presets', S.presets); toast('已存成設定檔「'+p.name+'」'); NEW.preset = p.id; NEW.custom = false; render(); }
+  catch(e){ toast(e.message); }
+};
+
+// =====================================================================
+// 模組：佇列
+// =====================================================================
+let QTAB = 'active';
+register({id:'queue', name:'佇列', icon:'⏳', group:'main', live:['jobs'], badge: () => qCount() || '',
+  render(){
+    const act = active(), r = running(), pend = act.filter(j=>j.status==='queued'), nQ = S.q.queued||0;
+    const done = S.jobs.filter(j=>j.status==='done'), bad = S.jobs.filter(j=>['error','cancelled'].includes(j.status));
+    const failed = S.failed||[];
+    const open = new Set([...document.querySelectorAll('details[data-j][open]')].map(d=>d.dataset.j));
+    const jobCard = j => `<div class="card mb">
+      <div class="row"><div class="grow"><b class="t2">${esc(jobName(j))}</b><div class="muted sm">${isReport(j)?'📊 每日報告':esc(settingsText(j.settings))}</div></div>
+        ${j.status==='running'?`<button class="btn s" onclick="jobAct('${j.id}','cancel')">取消</button>`:''}
+        ${j.status==='done'&&j.video_id?`<button class="btn s pri" onclick="openJob('${j.id}')">查看結果</button>`:''}</div>
+      ${j.status==='running'?`<div class="row" style="margin-top:10px"><span class="chip acc"><span class="spin"></span> ${esc(j.stage)}</span><span class="faint sm" style="margin-left:auto">${Math.round(j.progress*100)}%</span></div>
+        <div class="pbar" style="margin-top:8px"><i style="width:${Math.round(j.progress*100)}%"></i></div>`
+        : `<div class="row" style="margin-top:8px"><span class="chip ${j.status==='done'?'ok':j.status==='error'?'bad':''}">${{done:'✓ 完成',error:'✕ 失敗',cancelled:'已取消'}[j.status]||j.status}</span>
+          <span class="muted sm ell grow">${esc(j.error||j.stage||'')}</span></div>`}
+      <details data-j="${j.id}" ${open.has(j.id)||j.status==='error'?'open':''} style="margin-top:8px"><summary class="sm">詳細紀錄</summary><pre class="log note">${esc(j.log.join('\n'))}</pre></details></div>`;
+    return `
+    <div class="phead"><div><h1>佇列</h1><div class="sub">${r?'進行中 1・':''}排隊 ${nQ}${S.status.paused?'・<b style="color:var(--warn)">已暫停</b>':''}</div></div>
+      <div class="right"><button class="btn" onclick="togglePause()">${S.status.paused?'▶ 繼續佇列':'⏸ 暫停佇列'}</button>
+        ${done.length+bad.length?`<button class="btn" onclick="clearDone()">清除已完成</button>`:''}</div></div>
+    ${S.status.paused?`<div class="note mb">佇列已暫停：進行中的那支會做完，排隊的影片會停在原位，按「繼續佇列」才會往下做。</div>`:''}
+    <div class="tabs" id="qTabs"><button data-t="active" class="${QTAB==='active'?'on':''}">進行中與排隊（${qCount()}）</button>
+      <button data-t="done" class="${QTAB==='done'?'on':''}">已完成（${done.length}）</button><button data-t="bad" class="${QTAB==='bad'?'on':''}">失敗 / 取消（${Math.max(S.q.failed||0, failed.length) + bad.filter(j=>j.status==='cancelled').length}）</button></div>
+    ${QTAB==='active' ? `${r?jobCard(r):''}
+      ${pend.length?`<div class="card list">${pend.map(j=>`<div class="it"><span class="faint" style="width:24px;text-align:right">${j.position}</span>
+        <div class="grow"><div class="ell">${esc(jobName(j))}</div><div class="faint sm ell">${isReport(j)?'📊 每日報告（等前面的影片分析完才產生）':esc(settingsText(j.settings))}</div></div>
+        ${j.position>1?`<button class="btn s ghost" onclick="jobAct('${j.id}','top')">優先</button>`:''}<button class="btn s ghost" onclick="jobAct('${j.id}','cancel')">移除</button></div>`).join('')}
+        ${nQ>pend.length?`<div class="it"><span class="grow faint sm">只顯示前 ${pend.length} 個，後面還有 ${nQ-pend.length} 個</span><button class="btn s" onclick="S.jobLimit=Math.min(2000,S.jobLimit+200);loadJobs()">再顯示 200 個</button></div>`:''}</div>`:''}
+      ${!qCount()?`<div class="empty"><b>佇列是空的</b><button class="btn pri" onclick="go('new')">＋ 新增分析</button></div>`:''}`
+    : QTAB==='done' ? (done.map(jobCard).join('') || '<div class="empty">還沒有完成的工作（只顯示這次開啟程式後的紀錄）</div>')
+    : `${failed.length?`<div class="card mb"><h2>✕ 失敗清單（${failed.length}）<span class="more"><button class="btn s pri" onclick="failedAct('requeue','')">全部重新排入</button></span></h2>
+        <div class="hint">暫時性的錯誤（逾時、顯示卡記憶體不足、拆解工具當掉）會先自動重試一次；重試還是失敗、或抓不到聲音的集數會留在這裡。</div>
+        <div class="list">${failed.map(f=>`<div class="it"><div class="grow"><div class="ell">${esc(f.label||f.key)}</div><div class="faint sm ell">${esc(f.time||'')}・${esc(f.error||'')}</div></div>
+          <button class="btn s ghost" onclick="failedAct('requeue','${esc(f.key)}')">重排</button><button class="btn s ghost" onclick="failedAct('remove','${esc(f.key)}')">不再處理</button></div>`).join('')}</div></div>`:''}
+      ${bad.filter(j=>!failed.length||j.status==='cancelled').map(jobCard).join('') || (failed.length?'':'<div class="empty">沒有失敗的工作</div>')}`}`;
+  },
+  after(){ $('#qTabs').onclick = e => { const b = e.target.closest('button'); if(b){ QTAB = b.dataset.t; if(QTAB==='bad') loadFailed(); render(); } }; }});
+window.failedAct = async (act, key) => { try{ const r = await post('/api/failed/'+act, {key}); if(act==='requeue') toast(`已重新排入 ${r.queued} 集`); }catch(e){ return toast(e.message); }
+  loadFailed(); loadJobs(); };
+window.jobAct = async (id, a) => { await api(`/api/jobs/${id}/${a}`, {method:'POST'}).catch(e=>toast(e.message)); loadJobs(); };
+window.togglePause = async () => { S.status = {...S.status, ...(await post('/api/queue/pause', {paused:!S.status.paused}))};
+  toast(S.status.paused?'佇列已暫停（進行中的會做完）':'佇列繼續'); loadJobs(); };
+window.clearDone = async () => { await post('/api/queue/clear'); loadJobs(); };
+window.openJob = id => { const j = S.jobs.find(x=>x.id===id); if(!j) return;
+  if(isReport(j)) go('report', j.video_id.slice(7)); else go('video', j.video_id); };
+
+// =====================================================================
+// 模組：內容庫（已分析的影片、Podcast…）
+// =====================================================================
+let LIB = {q:'', cat:'', ch:'', src:'', date:'', day:'', view: 'cal', hits:null, y:new Date().getFullYear(), m:new Date().getMonth()};
+let libTimer = null;
+// 內容來源：YouTube / Podcast / 本機 / 其他網站
+const vSrc = v => { const u = (v.url||'').toLowerCase();
+  if(v.kind==='podcast') return {k:'pod', t:'🎙 Podcast'};
+  if(/youtube\.com|youtu\.be/.test(u)) return {k:'yt', t:'▶ YouTube'};
+  if(!u || (v.channel||'本機影片')==='本機影片') return {k:'local', t:'💻 本機'};
+  if(/instagram\./.test(u)) return {k:'web', t:'📷 Instagram'};
+  if(/tiktok\./.test(u)) return {k:'web', t:'🎵 TikTok'};
+  return {k:'web', t:'🔗 網址'}; };
+const srcChip = v => { const x = vSrc(v); return `<span class="chip s-${x.k}">${x.t}</span>`; };
+const vDay = v => dayOf(v.published || v.created);
+// 標題開頭重複的「頻道名_」拿掉（頻道另外顯示在第二排）
+const vTitle = v => { const t = v.title||'', c = v.channel||''; return c && t.startsWith(c) ? t.slice(c.length).replace(/^[\s_｜|:：-]+/, '') || t : t; };
+window.libDay = d => go('day', d);
+// 報告：某天的日報、涵蓋某天的週報（套用分類篩選）
+const repCatOk = r => !LIB.cat || LIB.cat==='none' ? !LIB.cat : (r.category_id||r.category)===LIB.cat;
+const dayReps = d => S.reps.filter(r => !isWeek(r) && r.date===d && repCatOk(r));
+const weekReps = d => S.reps.filter(r => isWeek(r) && (r.start||r.date)<=d && d<=r.date && repCatOk(r));
+window.libMonth = d => { if(!d){ const n = new Date(); LIB.y = n.getFullYear(); LIB.m = n.getMonth(); } else { LIB.m += d; if(LIB.m<0){LIB.m=11;LIB.y--;} if(LIB.m>11){LIB.m=0;LIB.y++;} } render(); };
+window.libSetView = v => { LIB.view = v; render(); };
+register({id:'library', name:'資料庫', icon:'🗂', group:'main', live:['videos','watch','reports'],
+  topActs: () => `<div class="seg"><button class="${LIB.view==='cal'?'on':''}" onclick="libSetView('cal')">📅 月曆</button><button class="${LIB.view==='list'?'on':''}" onclick="libSetView('list')">列表</button></div>`,
+  render(){
+    const chans = [...new Set(S.videos.map(v=>v.channel||'本機影片'))].sort();
+    const nSrc = k => S.videos.filter(v=>vSrc(v).k===k).length;
+    let vs = S.videos;
+    if(LIB.cat==='none') vs = vs.filter(v=>!catOfVideo(v)); else if(LIB.cat) vs = vs.filter(v=>catOfVideo(v)?.id===LIB.cat);
+    if(LIB.ch) vs = vs.filter(v=>(v.channel||'本機影片')===LIB.ch);
+    if(LIB.src) vs = vs.filter(v=>vSrc(v).k===LIB.src);
+    const snips = {};
+    if(LIB.q){ const q = LIB.q.toLowerCase();
+      const hit = new Map((LIB.hits||[]).map(h=>[h.id,h]));
+      vs = vs.filter(v => v.title.toLowerCase().includes(q) || (v.one_liner||'').toLowerCase().includes(q) || hit.has(v.id));
+      vs.forEach(v => { const h = hit.get(v.id); if(h && h.snippet) snips[v.id] = `${h.where}：…${h.snippet}…`; }); }
+    const forCal = vs;  // 月曆用：套用搜尋／分類／頻道／來源，不套用日期
+    if(LIB.day) vs = vs.filter(v => vDay(v)===LIB.day);
+    else if(LIB.date){ const lim = {today:0, d7:7, d30:30}[LIB.date]; const from = new Date(); from.setHours(0,0,0,0); from.setDate(from.getDate()-lim);
+      vs = vs.filter(v => (v.published||v.created)*1000 >= from.getTime()); }
+    vs = [...vs].sort((x,y)=>(y.published||y.created||0)-(x.published||x.created||0));
+    const hl = t => { const e = esc(t); if(!LIB.q) return e; return e.replace(new RegExp(LIB.q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'), x=>`<mark>${x}</mark>`); };
+    const meta = v => `${esc(v.channel||'本機影片')}${v.published?'・發布 '+dayOf(v.published):''}・${fmt(v.duration)}`;
+    const chips = v => { const c = catOfVideo(v); return `${srcChip(v)}${c?`<span class="chip acc">📁 ${esc(c.name)}</span>`:''}`; };
+    const filtered = LIB.q||LIB.cat||LIB.ch||LIB.src||LIB.date||LIB.day;
+    const sub = !S.videosLoaded ? '讀取已分析的內容…' : `${S.videos.length} 個已分析內容（▶ YouTube ${nSrc('yt')}・🎙 Podcast ${nSrc('pod')}${nSrc('local')?`・💻 本機 ${nSrc('local')}`:''}${nSrc('web')?`・其他 ${nSrc('web')}`:''}）`
+      + (filtered && LIB.view!=='cal' ? `・符合條件 ${vs.length} 個` : '');
+    let body;
+    if(LIB.ex){
+      const off = (S.offVideos||[]).filter(v=>!LIB.ch || (v.channel||'本機影片')===LIB.ch);
+      const exq = (S.excluded||[]).filter(x=>!LIB.ch || x.channel===LIB.ch);
+      body = `<div class="card"><h2>🚫 分析前就排除（${exq.length}）</h2><div class="muted sm mb">標題或逐字稿開頭判定跟交易市場無關，沒有做完整分析。判斷錯了就按「仍要分析」。</div>
+        ${exq.length?`<div class="list">${exq.map(x=>`<div class="it"><div class="grow"><div class="ell"><b>${esc(x.title||x.key)}</b></div>
+          <div class="muted sm">${esc(x.channel||'')}${x.published?'・發布 '+dayOf(x.published):''}・${esc(x.stage)}階段・${esc(x.reason)}</div></div>
+          <button class="btn s" onclick="exAnalyze('${esc(x.key)}')">仍要分析</button></div>`).join('')}</div>`:'<div class="muted sm">沒有</div>'}</div>
+        <div class="card" style="margin-top:14px"><h2>🗂 已分析、標成非市場內容（${off.length}）</h2><div class="muted sm mb">不進日報週報、不做點名。按「取消排除」會恢復，股票分類會補做點名。</div>
+        ${off.length?`<div class="list">${off.map(v=>`<div class="it click" onclick="go('video','${esc(v.id)}')">${thumb(v)}<div class="grow"><div class="ell"><b>${esc(v.title)}</b></div>
+          <div class="muted sm ell">${esc(v.channel||'')}${v.published?'・發布 '+dayOf(v.published):''}・${esc(v.off_topic)}</div></div>
+          <button class="btn s" onclick="event.stopPropagation();exKeep('${esc(v.id)}')">取消排除</button></div>`).join('')}</div>`:'<div class="muted sm">沒有</div>'}</div>`;
+    } else if(LIB.view==='cal'){
+      const by = {}; forCal.forEach(v => (by[vDay(v)] = by[vDay(v)] || []).push(v));
+      const repByDay = {}, wkByEnd = {};
+      S.reps.filter(r=>repCatOk(r) && !LIB.ch && !LIB.src && !LIB.q).forEach(r => { if(isWeek(r)) wkByEnd[r.date] = r; else repByDay[r.date] = (repByDay[r.date]||0)+1; });
+      const first = new Date(LIB.y, LIB.m, 1), cells = [];
+      for(let i=0;i<first.getDay();i++) cells.push(null);
+      for(let d=1; d<=new Date(LIB.y, LIB.m+1, 0).getDate(); d++) cells.push(new Date(LIB.y, LIB.m, d));
+      const t = today(), inMonth = Object.keys(by).filter(k=>k.startsWith(`${LIB.y}-${pad(LIB.m+1)}`)).reduce((n,k)=>n+by[k].length,0);
+      body = `<div class="card"><div class="row mb"><button class="btn s" onclick="libMonth(-1)">‹</button><label class="mpick" title="選擇年月"><b class="cal-m" style="font-size:16px">${LIB.y} 年 ${LIB.m+1} 月 ▾</b><input type="month" id="libMonthPick" value="${LIB.y}-${pad(LIB.m+1)}" max="${today().slice(0,7)}"></label><button class="btn s" onclick="libMonth(1)">›</button>
+        <button class="btn s ghost" onclick="libMonth(0)">今天</button><span class="faint sm hm" style="margin-left:auto">這個月 ${inMonth} 集・依發布日期・點日期看當天的集數與日／週報</span></div>
+        <div class="cal">${'日一二三四五六'.split('').map(x=>`<div class="h">${x}</div>`).join('')}
+        ${cells.map(d=>{ if(!d) return '<div class="d out"></div>';
+          const k = ymd(d), it = by[k]||[], fut = k > t;
+          const cnt = {}; it.forEach(v => { const x = vSrc(v).k; cnt[x] = (cnt[x]||0)+1; });
+          const parts = [['yt','▶','YT'],['pod','🎙','Podcast'],['local','💻','本機'],['web','🔗','其他']].filter(([x])=>cnt[x]).map(([x,ic,nm])=>`<span class="s-${x}">${ic}<b class="lbl"> ${nm}</b> ${cnt[x]}</span>`).join('');
+          const dr = repByDay[k]||0, wr = wkByEnd[k];
+          const any = it.length || dr || wr;
+          return `<button class="d ${it.length?'has':''} ${k===t?'today':''} ${fut&&!any?'fut':''}" ${any?`onclick="libDay('${k}')"`:'disabled'}>
+            <span class="n big">${d.getDate()}${wr?` <span class="wk">📅<b class="lbl"> 週報</b></span>`:''}</span>${it.length?`<span class="srcs2">${parts}</span>`:''}${dr?`<span class="rp">📊<b class="lbl"> 日報${dr>1?' ×'+dr:''}</b></span>`:''}</button>`; }).join('')}
+        </div></div>`;
+    } else if(!vs.length){
+      body = `<div class="empty"><b>${S.videos.length?'沒有符合條件的內容':'還沒有分析過的內容'}</b>${S.videos.length?'':'<button class="btn pri" onclick="go(\'new\')">＋ 新增分析</button>'}</div>`;
+    } else {
+      let lastDay = null;
+      const dayHead = v => { const k = vDay(v); if(k===lastDay) return ''; lastDay = k;
+        const n = vs.filter(x=>vDay(x)===k).length, dt = k ? new Date(k+'T00:00:00') : null;
+        return `<div class="dayhead" onclick="go('day','${k}')"><b>${k||'日期不明'}</b>${dt?`（${'日一二三四五六'[dt.getDay()]}）`:''}<span class="faint sm">${n} 集・看這天 →</span></div>`; };
+      body = `<div class="card list">${vs.map(v=>`${dayHead(v)}<div class="it click" onclick="go('video','${esc(v.id)}')">${thumb(v)}
+      <div class="grow"><div class="vt">${hl(vTitle(v))}</div>
+        <div class="vm"><span>${esc(v.channel||'本機影片')}</span>${chips(v)}<span class="faint">${v.published?'發布 '+dayOf(v.published)+'・':''}${fmt(v.duration)}</span></div>
+        ${v.one_liner?`<div class="vline">${hl(v.one_liner)}</div>`:''}
+        ${snips[v.id]?`<div class="snip ell sm">${hl(snips[v.id])}</div>`:''}</div>
+      <button class="kebab" onclick="event.stopPropagation();askDel('${esc(v.id)}')" title="刪除">✕</button></div>`).join('')}</div>`;
+    }
+    return `
+    <div class="phead"><div><h1>資料庫</h1><div class="sub">${sub}・日報 ${S.reps.filter(r=>!isWeek(r)).length}・週報 ${S.reps.filter(isWeek).length}</div></div>
+      <div class="right"><div class="seg mtop" id="libView"><button data-v="cal" class="${LIB.view==='cal'?'on':''}">📅 月曆</button><button data-v="list" class="${LIB.view==='list'?'on':''}">列表</button></div>
+        <button class="btn" onclick="go('reports')">📊 報告排程／產生</button></div></div>
+    <div class="filters">
+      <input type="text" id="libQ" placeholder="🔍 搜尋標題、總結、逐字稿…" value="${esc(LIB.q)}" style="flex:1;min-width:200px">
+      <select id="libSrc"><option value="">全部來源</option>${[['yt','▶ YouTube'],['pod','🎙 Podcast'],['local','💻 本機'],['web','🔗 其他網站']].filter(([k])=>nSrc(k)||LIB.src===k).map(([k,n])=>`<option value="${k}" ${LIB.src===k?'selected':''}>${n}</option>`).join('')}</select>
+      <select id="libCat"><option value="">全部分類</option>${S.watch.categories.map(c=>`<option value="${c.id}" ${LIB.cat===c.id?'selected':''}>📁 ${esc(c.name)}</option>`).join('')}<option value="none" ${LIB.cat==='none'?'selected':''}>未分類</option></select>
+      <select id="libCh"><option value="">全部頻道</option>${chans.map(c=>`<option ${LIB.ch===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <select id="libEx"><option value="">一般內容</option><option value="ex" ${LIB.ex?'selected':''}>🚫 已排除（跟交易市場無關）${(S.offVideos||[]).length+(S.excluded||[]).length?` ${(S.offVideos||[]).length+(S.excluded||[]).length}`:''}</option></select>
+      ${LIB.view==='cal' ? '' : LIB.day ? `<button class="btn" onclick="LIB.day='';render()" title="清除日期">📅 ${LIB.day} ✕</button>`
+        : `<select id="libDate"><option value="">日期：全部</option><option value="today" ${LIB.date==='today'?'selected':''}>今天</option><option value="d7" ${LIB.date==='d7'?'selected':''}>最近 7 天</option><option value="d30" ${LIB.date==='d30'?'selected':''}>最近 30 天</option></select>`}
+    </div>
+    ${body}`;
+  },
+  after(){
+    const q = $('#libQ');
+    q.oninput = () => { clearTimeout(libTimer); libTimer = setTimeout(async () => {
+      LIB.q = q.value.trim(); LIB.hits = LIB.q ? await api('/api/search?q='+encodeURIComponent(LIB.q)).catch(()=>[]) : null;
+      const pos = q.selectionStart; render(); const n = $('#libQ'); n.focus(); n.setSelectionRange(pos,pos); }, 350); };
+    $('#libCat').onchange = e => { LIB.cat = e.target.value; render(); };
+    $('#libCh').onchange = e => { LIB.ch = e.target.value; render(); };
+    $('#libEx').onchange = e => { LIB.ex = e.target.value; if(LIB.ex) loadExcluded(); render(); };
+    $('#libSrc').onchange = e => { LIB.src = e.target.value; render(); };
+    if($('#libDate')) $('#libDate').onchange = e => { LIB.date = e.target.value; render(); };
+    const mp = $('#libMonthPick');
+    if(mp){ mp.onchange = e => { const [y,m] = (e.target.value||'').split('-').map(Number); if(y&&m){ LIB.y = y; LIB.m = m-1; render(); } };
+      mp.closest('label').onclick = e => { if(e.target!==mp){ e.preventDefault(); mp.focus(); try{ mp.showPicker(); }catch(_){} } }; }
+    $('#libView').onclick = e => { const b = e.target.closest('button'); if(b){ LIB.view = b.dataset.v; render(); } };
+  },
+  keepInput: () => document.activeElement && ['libQ','libMonthPick'].includes(document.activeElement.id)});  // 打字或選年月時不要被自動更新打斷
+
+// =====================================================================
+// 模組：資料庫的某一天（當天集數分析＋日報／週報）
+// =====================================================================
+window.dayMove = (d, n) => { const x = new Date(d+'T00:00:00'); x.setDate(x.getDate()+n); go('day', ymd(x)); };
+register({id:'day', name:'這一天', title:'資料庫', icon:'📅', group:'main', hidden:true, parent:'library', live:['videos','reports','watch'],
+  topActs: d => `<button class="btn s" onclick="go('library')">← 月曆</button>`,
+  render(d){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')) d = today();
+    const dt = new Date(d+'T00:00:00'); LIB.y = dt.getFullYear(); LIB.m = dt.getMonth();
+    const chans = [...new Set(S.videos.map(v=>v.channel||'本機影片'))].sort();
+    let vs = S.videos.filter(v => vDay(v)===d);
+    if(LIB.cat==='none') vs = vs.filter(v=>!catOfVideo(v)); else if(LIB.cat) vs = vs.filter(v=>catOfVideo(v)?.id===LIB.cat);
+    if(LIB.ch) vs = vs.filter(v=>(v.channel||'本機影片')===LIB.ch);
+    vs = [...vs].sort((x,y)=>(x.channel||'').localeCompare(y.channel||'') || (y.published||0)-(x.published||0));
+    const dr = dayReps(d), wr = weekReps(d);
+    // 有集數、卻沒有日報的分類 → 提供「產生日報」
+    const catsWithVid = [...new Map(vs.map(v=>catOfVideo(v)).filter(Boolean).map(c=>[c.id,c])).values()];
+    const noRep = d <= today() ? catsWithVid.filter(c => !dr.some(r=>(r.category_id||r.category)===c.id)) : [];
+    const repRow = r => `<div class="it click" onclick="go('report','${esc(r.id)}')"><div class="grow">
+      <div class="faint sm">${isWeek(r)?`📅 週報・${esc(r.start)}～${esc(r.date)}`:'📊 日報'}・📁 ${esc(r.category)}・${r.count} 集${r.version>1?`・第 ${r.version} 版`:''}</div><div class="t2"><b>${esc(r.title)}</b></div></div></div>`;
+    const groups = {}; vs.forEach(v => (groups[v.channel||'本機影片'] ||= []).push(v));
+    const wd = '日一二三四五六'[dt.getDay()];
+    return `
+    <div class="row mb mtop"><button class="btn s ghost" onclick="go('library')">← 月曆</button></div>
+    <div class="phead"><div><h1>${d}（${wd}）</h1><div class="sub">${vs.length} 集分析・${dr.length} 份日報・${wr.length} 份週報（依發布日期）</div></div>
+      <div class="right"><button class="btn s" onclick="dayMove('${d}',-1)">‹ 前一天</button><button class="btn s" onclick="dayMove('${d}',1)" ${d>=today()?'disabled':''}>後一天 ›</button></div></div>
+    <div class="filters">
+      <select id="dayCat"><option value="">全部分類</option>${S.watch.categories.map(c=>`<option value="${c.id}" ${LIB.cat===c.id?'selected':''}>📁 ${esc(c.name)}</option>`).join('')}<option value="none" ${LIB.cat==='none'?'selected':''}>未分類</option></select>
+      <select id="dayCh"><option value="">全部頻道</option>${chans.map(c=>`<option ${LIB.ch===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    </div>
+    <div class="card"><h2>📊 日報／週報</h2>
+      ${dr.length||wr.length ? `<div class="list">${[...dr, ...wr].map(repRow).join('')}</div>` : `<div class="muted sm">這天沒有日報或週報</div>`}
+      ${noRep.length ? `<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${noRep.map(c=>`<button class="btn s" onclick="showReportGen('${c.id}','${d}')">＋ 產生「${esc(c.name)}」日報</button>`).join('')}</div>` : ''}
+    </div>
+    <div class="card" style="margin-top:14px"><h2>🎬 集數分析（${vs.length}）</h2>
+      ${vs.length ? Object.entries(groups).map(([ch, items]) => `<div class="faint sm" style="margin:10px 0 4px"><b>${esc(ch)}</b>・${items.length} 集</div>
+        <div class="list">${items.map(v=>{ const c = catOfVideo(v); return `<div class="it click" onclick="go('video','${esc(v.id)}')">${thumb(v)}
+        <div class="grow"><div class="vt">${esc(vTitle(v))}</div>
+          <div class="vm"><span>${esc(v.channel||'本機影片')}</span>${srcChip(v)}${c?`<span class="chip acc">📁 ${esc(c.name)}</span>`:''}<span class="faint">${fmt(v.duration)}</span></div>
+          ${v.one_liner?`<div class="vline">${esc(v.one_liner)}</div>`:''}</div></div>`; }).join('')}</div>`).join('')
+        : `<div class="muted sm">這天沒有${LIB.cat||LIB.ch?'符合篩選的':''}已分析集數</div>`}
+    </div>`;
+  },
+  after(){
+    $('#dayCat').onchange = e => { LIB.cat = e.target.value; render(); };
+    $('#dayCh').onchange = e => { LIB.ch = e.target.value; render(); };
+  }});
+
+// 刪除影片：只從清單移除，或連同資料夾刪除
+window.askDel = id => {
+  const v = S.videos.find(x=>x.id===id) || {title:id};
+  const winPath = 'output\\' + id.split('/').join('\\');
+  modal(`<h3>刪除已分析的影片</h3><div class="muted" style="word-break:break-all">${esc(v.title)}</div>
+    <div class="dbtns">
+      <button onclick="doDel('${esc(id)}','hide')"><b>只從清單移除</b><span>網頁上不再顯示，output 裡的分析資料夾保留</span></button>
+      <button class="danger" onclick="doDel('${esc(id)}','delete')"><b>連同分析資料夾一起刪除</b><span>刪掉 ${esc(winPath)}，無法復原</span></button>
+    </div><div class="btns"><button class="btn" onclick="closeModal()">取消</button></div>`);
+};
+window.doDel = async (id, how) => {
+  try{ await api(`/api/videos/${encodeURIComponent(id)}/${how}`, {method:'POST'}); }catch(e){ return toast('刪除失敗：'+e.message); }
+  closeModal(); toast(how==='hide' ? '已從清單移除（資料夾仍保留）' : '已刪除分析資料夾');
+  await loadVideos(); if(ROUTE==='video') go('library');
+};
+
+// =====================================================================
+// 模組：影片內容
+// =====================================================================
+let CUR = null, TAB = store.get('tab','sum');
+window.seek = t => {
+  const src = CUR && (CUR.url || CUR.source) || '';
+  if(CUR && CUR.kind==='podcast' && /^https?:/.test(src)) return window.open(`${src}#t=${Math.floor(t)}`, '_blank', 'noopener');
+  const yt = ytId(src);
+  if(yt) return window.open(`https://www.youtube.com/watch?v=${yt}&t=${Math.floor(t)}s`, '_blank', 'noopener');
+  if(/^https?:/.test(src)){ window.open(src, '_blank', 'noopener'); return toast('這個網站不支援跳到指定時間，已開啟原始影片'); }
+  toast('影片檔已在分析後刪除，時間：'+fmt(t));
+};
+register({id:'video', name:'影片內容', icon:'🎬', group:'main', hidden:true, parent:'library', live:['reports'],
+  topActs: id => { const lv = S.videos.find(v=>v.id===id) || (S.offVideos||[]).find(v=>v.id===id) || {}; const k = vDay(lv);
+    return `<button class="btn s" onclick="history.length>1?history.back():go('library')">← 返回</button>${k?`<button class="btn s" onclick="go('day','${k}')">📅 這天</button>`:''}`; },
+  render(id){
+    if(!CUR || CUR.id !== id){
+      api('/api/videos/'+encodeURIComponent(id)).then(r => { CUR = r; if(ROUTE==='video' && PARAM===id) render(); })
+        .catch(e => { $('#view').innerHTML = `<div class="page"><div class="empty"><b>找不到這支影片</b>${esc(e.message)}<br><br><button class="btn" onclick="go('library')">← 內容庫</button></div></div>`; });
+      return `<div class="empty"><span class="spin"></span> 讀取中…</div>`;
+    }
+    const r = CUR, s = r.summary, eid = encodeURIComponent(r.id);
+    const lv = S.videos.find(v=>v.id===r.id) || {};
+    const url = lv.url || (/^https?:/.test(r.source)?r.source:''); r.url = url; r.kind = lv.kind;
+    const pod = lv.kind==='podcast';
+    const cat = catOfVideo(lv);
+    const hasZh = r.segments.some(x=>x.zh);
+    const dlName = (r.name || s.title || 'video').replace(/[\/:*?"<>|]+/g,' ').slice(0,80);
+    const inReps = S.reps.filter(x=>(x.video_ids||[]).includes(r.id));
+    const same = S.videos.filter(v=>v.channel && v.channel===lv.channel && v.id!==r.id).slice(0,4);
+    if(TAB==='frames' && !r.captions.length) TAB='sum';
+    return `
+    <div class="row mb mtop"><button class="btn s ghost" onclick="history.length>1?history.back():go('library')">← 返回</button>${vDay(lv)?`<button class="btn s ghost" onclick="go('day','${vDay(lv)}')">📅 ${vDay(lv)} 這天</button>`:''}</div>
+    <div class="side2"><div>
+      <div class="muted sm">${esc(r.channel||lv.channel||'本機影片')}${cat?`・📁 ${esc(cat.name)}`:''}</div>
+      <h1 style="font-size:23px;margin:2px 0 4px;line-height:1.35">${esc(lv.title || r.name || s.title || r.display_name)}</h1>
+      ${s.title && (lv.title||r.name) ? `<div class="muted" style="margin-bottom:10px">AI 摘要標題：${esc(s.title)}</div>` : ''}
+      <div class="chips mb"><span class="chip">⏱ ${fmt(r.duration)}</span>${lv.published?`<span class="chip">📅 發布 ${dayOf(lv.published)}</span>`:''}
+        <span class="chip">🗣 ${esc(r.language_name)}</span><span class="chip">逐字稿：${esc(r.transcript_source||'—')}</span><span class="chip">AI：${esc(r.engine)}</span>
+        ${pod?'<span class="chip acc">🎙 Podcast</span>':''}${r.vision&&!pod?`<span class="chip">畫面：${esc(r.vision)}</span>`:''}
+        ${pod&&lv.page?`<a class="chip acc" href="${esc(lv.page)}" target="_blank" rel="noopener">▶ 集數網頁</a>`:''}${url?`<a class="chip acc" href="${esc(url)}" target="_blank" rel="noopener">${pod?'🔊 音檔':'▶ 原始影片'}</a>`:''}</div>
+      <div class="row mb" style="gap:8px;flex-wrap:wrap">
+        <a class="btn s" href="/api/videos/${eid}/download/SUMMARY.md" download="${esc(dlName)}_總結.md">下載總結</a>
+        <a class="btn s" href="/api/videos/${eid}/download/NOTES.md" download="${esc(dlName)}_分段筆記.md">下載筆記</a>
+        <a class="btn s" href="/api/videos/${eid}/download/transcript.txt" download="${esc(dlName)}_逐字稿.txt">下載逐字稿</a>
+        <button class="btn s pri" onclick="askScope({video:CUR.id}, '這集：'+(CUR.name||CUR.summary?.title||'').slice(0,30))">💬 問這集</button>
+        <button class="btn s" onclick="copyText(CUR.summary.markdown)">複製總結</button>
+        ${url?`<button class="btn s" onclick="reanalyze()">用其他設定重新分析</button>`:''}
+        <button class="btn s danger" onclick="askDel('${esc(r.id)}')">刪除</button></div>
+      <div class="tabs" id="vTabs"><button data-t="sum">總結</button><button data-t="notes">分段筆記</button>
+        <button data-t="tr">逐字稿${hasZh?'＋中譯':''}</button>${r.captions.length?'<button data-t="frames">畫面</button>':''}</div>
+      <div id="tabBody"></div>
+    </div>
+    <div class="side">
+      ${inReps.length?`<div class="card"><h2>📊 收錄在報告</h2><div class="list">${inReps.map(x=>`<div class="it click sm" onclick="go('report','${esc(x.id)}')">
+        <span class="grow">📁 ${esc(x.category)}・${esc(repLabel(x))}</span>${x.version>1?`<span class="chip">第 ${x.version} 版</span>`:''}</div>`).join('')}</div></div>`:''}
+      ${same.length?`<div class="card"><h2>同頻道其他影片</h2><div class="list">${same.map(v=>`<div class="it click sm" onclick="go('video','${esc(v.id)}')"><span class="t2">${esc(v.title)}</span></div>`).join('')}</div></div>`:''}
+      <div class="card"><h2>🗂 檔案</h2><div class="muted sm" style="word-break:break-all">output\\${esc(r.id.split('/').join('\\'))}<br>${pod?'音檔':'影片檔'}已在分析後刪除，只保留分析結果${pod?'；點時間會開音檔並從那一秒播放':''}</div>
+        <button class="btn s" style="margin-top:8px" onclick="reveal('${esc(r.id)}')">開啟資料夾</button></div>
+    </div></div>`;
+  },
+  after(){ if(!$('#vTabs')) return;
+    $('#vTabs').onclick = e => { const b = e.target.closest('button'); if(b){ TAB = b.dataset.t; store.set('tab',TAB); renderTab(); } };
+    renderTab(); }});
+window.copyText = t => navigator.clipboard.writeText(t||'').then(()=>toast('已複製'), ()=>toast('複製失敗'));
+window.reveal = async id => { try{ await post(`/api/videos/${encodeURIComponent(id)}/reveal`); toast('已在檔案總管開啟'); }catch(e){ toast(e.message); } };
+window.reanalyze = () => {
+  modal(`<h3>用其他設定重新分析</h3><div class="muted sm">會重新下載與辨識，完成後覆蓋這支影片的分析結果。</div>
+    <label class="f">分析設定檔</label>${presetSelect('raP', S.presets.default)}
+    <div class="btns"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="reanalyzeGo()">加入佇列</button></div>`);
+};
+window.reanalyzeGo = async () => { const p = presetById($('#raP').value); closeModal();
+  try{ await enqueue([{source:CUR.url}], p.settings, {redo:true}); go('queue'); }catch(e){ toast(e.message); } };
+function renderTab(){
+  const r = CUR, s = r.summary, body = $('#tabBody');
+  document.querySelectorAll('#vTabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===TAB));
+  if(TAB==='sum'){
+    body.innerHTML = `
+      ${s.one_liner?`<div class="card mb"><div class="muted sm">一句話總結</div><div class="oneliner">${inline(s.one_liner)}</div></div>`:''}
+      ${s.key_points.length?`<div class="card mb"><h2>重點摘要</h2><ul class="kp">${s.key_points.map(p=>`<li>${inline(p)}</li>`).join('')}</ul></div>`:''}
+      ${s.chapters.length?`<details class="card mb fold" ${foldOpen('chap')} ontoggle="foldSet('chap',this.open)"><summary><h2>章節時間軸<span class="faint sm">${s.chapters.length} 段</span></h2></summary>${s.chapters.map(c=>`<div class="chap"><button class="ts" onclick="seek(${c.sec})">${esc(c.t)}</button>
+        <div><b>${inline(c.title)}</b>${c.desc?`<div class="d">${inline(c.desc)}</div>`:''}</div></div>`).join('')}</details>`:''}
+      ${s.details_md?`<details class="card mb fold" ${foldOpen('det')} ontoggle="foldSet('det',this.open)"><summary><h2>詳細內容<span class="faint sm">分段筆記</span></h2></summary><div class="md">${md(s.details_md)}</div></details>`:''}
+      ${s.conclusion_md?`<div class="card mb"><h2>結論</h2><div class="md">${md(s.conclusion_md)}</div></div>`:''}
+      ${!s.one_liner&&!s.key_points.length?`<div class="card md">${md(s.markdown)}</div>`:''}`;
+  } else if(TAB==='notes'){
+    body.innerHTML = `<div class="card md">${md(r.notes_md)}</div>`;
+  } else if(TAB==='tr'){
+    const hasZh = r.segments.some(x=>x.zh);
+    let m = hasZh ? store.get('trmode', 'both') : 'orig';
+    body.innerHTML = `<div class="tools"><input type="text" id="trQ" placeholder="搜尋逐字稿…" value="${esc(LIB.q)}">
+      ${hasZh?`<div class="seg" id="trSeg"><button data-v="both">對照</button><button data-v="zh">只看中文</button><button data-v="orig">只看原文</button></div>`:''}
+      <span class="muted sm" id="cnt"></span></div><div class="card" id="trList"></div>`;
+    const setSeg = () => document.querySelectorAll('#trSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v===m));
+    if(hasZh){ setSeg(); $('#trSeg').onclick = e => { const b = e.target.closest('button'); if(b){ m = b.dataset.v; store.set('trmode', m); setSeg(); draw(); } }; }
+    const draw = () => {
+      const q = $('#trQ').value.trim().toLowerCase();
+      const hl = t => { const e = esc(t); if(!q) return e; return e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'), x=>`<mark>${x}</mark>`); };
+      const rows = r.segments.filter(x => !q || x.text.toLowerCase().includes(q) || (x.zh||'').toLowerCase().includes(q));
+      $('#cnt').textContent = q ? `${rows.length} 句符合` : `共 ${r.segments.length} 句`;
+      $('#trList').innerHTML = rows.map(x => {
+        const ts = `<button class="ts" onclick="seek(${x.start})">${fmt(x.start)}</button>`;
+        if(m==='both' && hasZh) return `<div class="tr">${ts}<div class="orig">${hl(x.text)}</div><div class="zh">${hl(x.zh||'')}</div></div>`;
+        return `<div class="tr one">${ts}<div>${hl(m==='zh' ? (x.zh||x.text) : x.text)}</div></div>`;
+      }).join('') || '<div class="muted">沒有逐字稿</div>';
+    };
+    $('#trQ').oninput = draw; draw();
+  } else if(TAB==='frames'){
+    const id = encodeURIComponent(r.id);
+    body.innerHTML = `<div class="frames">${r.captions.map(c=>`<div class="frame"><img loading="lazy" src="/media/${id}/frames/${esc(c.file)}" onclick="seek(${c.t})">
+      <div><button class="ts" onclick="seek(${c.t})">${fmt(c.t)}</button> ${esc(c.caption)}</div></div>`).join('')}</div>`;
+  }
+}
+
+// =====================================================================
+// 模組：追蹤
+// =====================================================================
+const isPod = c => c.kind==='podcast';
+// 來源判斷（跟後端 is_podcast_url 同一套規則）
+const srcOfUrl = u => { u = (u||'').trim().toLowerCase(); if(!u) return '';
+  if(/podcasts\.apple\.com/.test(u)) return 'apple';
+  if(/open\.spotify\.com\/(show|episode)/.test(u)) return /\/episode\//.test(u) ? 'spotify-ep' : 'spotify';
+  if(/(^|[\/.])(facebook\.com|fb\.watch|fb\.com)(\/|$)/.test(u)) return 'facebook';
+  if(/youtube\.com|youtu\.be/.test(u) || !/^https?:/.test(u)) return 'youtube';
+  return 'rss'; };
+const SRC = {youtube:'▶ YouTube', apple:'🎙 Apple Podcasts', spotify:'🎙 Spotify', rss:'🎙 Podcast RSS'};
+const srcOf = c => !isPod(c) ? 'youtube' : (/spotify\.com/.test(c.url||'') ? 'spotify' : /apple\.com/.test(c.url||'') ? 'apple' : 'rss');
+// 每個頻道：已分析幾集（含標成非市場內容的）、佇列裡還有幾集
+function chCounts(W){
+  const done = {}, wait = {}, byName = {};
+  W.channels.forEach(c=>{ byName[c.name] = c.id; });
+  const idOf = (cid, name) => (cid && W.channels.some(c=>c.id===cid)) ? cid : byName[name];
+  [...(S.videos||[]), ...(S.offVideos||[])].forEach(v=>{ const k = idOf(v.channel_id, v.channel); if(k) done[k] = (done[k]||0) + 1; });
+  Object.entries(S.q.by_id||{}).forEach(([cid,n])=>{ const k = idOf(cid, ''); if(k) wait[k] = (wait[k]||0) + n; });
+  Object.entries(S.q.by_name||{}).forEach(([nm,n])=>{ const k = byName[nm]; if(k) wait[k] = (wait[k]||0) + n; });
+  return {done, wait};
+}
+register({id:'watch', name:'追蹤', icon:'📡', group:'自動化', live:['watch','reports','videos'],
+  render(){
+    const W = S.watch, cats = W.categories, catIds = new Set(cats.map(c=>c.id));
+    const CNT = chCounts(W);
+    const last = Math.max(0, ...W.channels.map(c=>c.last_check||0));
+    const row = c => { const waits = Object.entries(c.waiting||{}), pod = isPod(c);
+      const st = c.checking ? '<span class="spin"></span> 檢查中…' : c.last_error ? `<span class="err">${esc(c.last_error)}</span>` : `${ago(c.last_check)}：${esc(c.last_result||'')}`;
+      return `<tr class="${c.enabled?'':'off'}"><td style="width:38px">${av(c.name, c.image)}</td>
+        <td><div class="nm"><a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(c.name)}</a>
+          <span class="chip src">${SRC[srcOf(c)]}</span>${c.enabled?'':' <span class="chip">已暫停</span>'}</div>
+          <div class="faint sm">${st}</div>${waits.length?`<div class="faint sm">⏳ 等待中：${waits.map(([v,w])=>esc(w.title.slice(0,24))+'（'+esc(w.reason)+'）').join('；')}</div>`:''}</td>
+        <td class="hm"><div class="chips">${c.fast_on?`<span class="chip acc" title="${c.fast_weekdays!==false?'平日 ':''}${esc(c.fast_from||'08:30')}～${esc(c.fast_to||'10:30')} 每 ${c.fast_every||5} 分鐘檢查">⚡ ${esc(c.fast_from||'08:30')}～${esc(c.fast_to||'10:30')} 每 ${c.fast_every||5} 分</span>`:''}${pod ? `${c.author?`<span class="chip">${esc(c.author)}</span>`:''}${c.skip_shorts?'<span class="chip">略過 3 分鐘以下短集</span>':'<span class="chip">含短集數</span>'}`
+          : `${c.skip_members?'<span class="chip">排除會員</span>':'<span class="chip warn">含會員</span>'}
+          ${c.skip_shorts?'<span class="chip">略過 Shorts</span>':'<span class="chip">含 Shorts</span>'}${c.include_live?'<span class="chip">含直播</span>':'<span class="chip">略過直播</span>'}`}</div></td>
+        <td class="hm faint sm" style="white-space:nowrap;text-align:right">已分析 <b style="color:var(--ink)">${S.videosLoaded?(CNT.done[c.id]||0):'…'}</b> ${pod?'集':'支'}<br>排隊中 ${CNT.wait[c.id]||0}</td>
+        <td style="width:44px;text-align:right"><button class="kebab" onclick="chMenu(event,'${c.id}')">⋯</button></td></tr>`; };
+    // 分類內：啟用中的排前面，同狀態照名稱
+    const sorted = chs => [...chs].sort((x,y)=> (y.enabled-x.enabled) || x.name.localeCompare(y.name,'zh-Hant'));
+    const group = (cat, chs) => { const nrep = cat ? S.reps.filter(r=>r.category_id===cat.id).length : 0, on = chs.filter(c=>c.enabled).length;
+      return `<div class="card mb"><div class="cathead"><span class="nm">${cat?'📁 '+esc(cat.name):'未分類'}</span>
+        ${cat?`<span class="chip ${cat.report_enabled?'acc':''}">${cat.report_enabled?`每天 ${esc(cat.report_time)} 產生報告`:'不自動產生報告'}</span>`:''}
+        <span class="chip">${chs.length} 個來源${on<chs.length?`・${chs.length-on} 個暫停`:''}</span>
+        ${cat?`<span class="row" style="margin-left:auto;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="go('reports','${cat.id}')">歷史報告（${nrep}）</button>
+          <button class="btn s" onclick="showCatEdit('${cat.id}')">分類設定</button><button class="btn s" onclick="showWatchAdd('${cat.id}')">＋ 加入</button></span>`:''}</div>
+        ${chs.length?`<table class="chtable">${sorted(chs).map(row).join('')}</table>`:`<div class="faint sm" style="margin-top:8px">${cat?'這個分類還沒有來源，按「＋ 加入」貼 YouTube 頻道或 Podcast 網址，或在來源的「⋯」選單選「移到分類」。':''}</div>`}</div>`; };
+    const groups = cats.map(c => group(c, W.channels.filter(x=>x.category===c.id)));
+    const loose = W.channels.filter(c=>!catIds.has(c.category));
+    if(loose.length) groups.push(group(null, loose));
+    const logs = W.channels.flatMap(c => (c.log||[]).map(l => ({...l, ch:c.name}))).sort((a,b)=>b.t-a.t).slice(0,15);
+    const nYt = W.channels.filter(c=>!isPod(c)).length, nPod = W.channels.length - nYt;
+    return `
+    <div class="phead"><div><h1>追蹤</h1><div class="sub">${W.channels.length?`${nYt} 個 YouTube 頻道・${nPod} 個 Podcast・`:''}每 <select id="wInt" style="width:auto;padding:2px 6px">${[15,30,60,180,720].map(m=>`<option value="${m}" ${W.interval_min==m?'selected':''}>${m<60?m+' 分鐘':m/60+' 小時'}</option>`).join('')}</select>
+      檢查一次${last?`・上次 ${hm(last)}`:''}</div></div>
+      <div class="right"><button class="btn" onclick="watchCheckAll()">全部立即檢查</button><button class="btn" onclick="showCatEdit()">＋ 新增分類</button>
+        <button class="btn pri" onclick="showWatchAdd()">＋ 追蹤</button></div></div>
+    ${W.channels.length || cats.length ? groups.join('') : ''}
+    ${!W.channels.length ? `<div class="empty"><b>還沒有追蹤任何來源</b>貼 YouTube 頻道、Apple Podcasts 或 Spotify 的節目網址，系統會自動判斷來源；有新影片／新集數就自動加入佇列分析。可以建立分類（例如「股票」），每天定時把分類裡當天發布的內容整合成一份報告。<br><br><button class="btn pri" onclick="showWatchAdd()">＋ 追蹤</button></div>` : ''}
+    ${logs.length?`<div class="card"><h2>🕘 最近動態</h2><div class="list sm">${logs.map(l=>`<div class="it"><span class="faint" style="white-space:nowrap">${mdhm(l.t)}</span><b style="white-space:nowrap">${esc(l.action)}</b>
+      <span class="ell grow" title="${esc(l.title)}">${esc(l.ch)}｜${esc(l.title)}</span></div>`).join('')}</div></div>`:''}`;
+  },
+  after(){ $('#wInt').onchange = async e => { await post('/api/watch/interval', {minutes:+e.target.value}); toast('已更新檢查頻率'); loadWatch(); }; }});
+window.chMenu = (ev, cid) => { const c = S.watch.channels.find(x=>x.id===cid); if(!c) return;
+  menu(ev, [{label:'立即檢查', fn:()=>watchAct(cid,'check')}, {label:c.enabled?'暫停追蹤':'恢復追蹤', fn:()=>watchToggle(cid,!c.enabled)},
+    {label:'設定 / 移到分類…', fn:()=>showWatchEdit(cid)}, {label:isPod(c)?'開啟節目頁':'在 YouTube 開啟', fn:()=>window.open(c.url,'_blank','noopener')}, '-',
+    {label:'取消追蹤', danger:true, fn:()=>watchRemove(cid)}]); };
+function watchOptsHtml(c){
+  c = c || {skip_members:true, skip_shorts:true, include_live:true};
+  return `<label class="chk"><input type="checkbox" id="wMembers" ${c.skip_members?'checked':''}> 排除會員專屬影片</label>
+    <label class="chk"><input type="checkbox" id="wShorts" ${c.skip_shorts?'checked':''}> 略過 Shorts 短影音</label>
+    <label class="chk"><input type="checkbox" id="wLive" ${c.include_live?'checked':''}> 包含直播回放（直播結束、回放可看後才分析）</label>
+    <label class="chk"><input type="checkbox" id="wAudio" ${c.audio_only?'checked':''}> 只抓聲音（談話節目用：不下載畫面、不做畫面描述，每集快一倍以上）</label>`;
+}
+const podOptsHtml = c => `<label class="chk"><input type="checkbox" id="wShorts" ${!c||c.skip_shorts?'checked':''}> 略過短集數（3 分鐘以下或標題有 #shorts）</label>`;
+const catSelect = cur => `<label class="f">分類</label><select id="wCat"><option value="">（未分類）</option>
+  ${S.watch.categories.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+// 單一新增視窗：貼網址後自動判斷 YouTube / Apple / Spotify / RSS，選項跟著切換
+window.showWatchAdd = catId => {
+  modal(`<h3>＋ 追蹤</h3>
+    <label class="f">貼上網址：YouTube 頻道（或 @帳號、任一支影片）、Apple Podcasts、Spotify 節目，或 Podcast 的 RSS</label>
+    <input type="text" id="wUrl" placeholder="https://www.youtube.com/@…　https://podcasts.apple.com/…　https://open.spotify.com/show/…">
+    <div id="wSrc" class="sm faint" style="margin-top:6px">會自動判斷來源</div>
+    ${catSelect(catId||'')}<div id="wOpts"></div>
+    <label class="f" id="wBackL">加入時先補分析最近幾支／幾集？（0 = 只分析之後的新內容）</label><input type="number" id="wBack" min="0" max="15" value="0">
+    <label class="f">或：從哪一天開始回補？（依發布日期，留空＝不回補）</label><input type="date" id="wSince" max="${today()}">
+    <div class="hint">兩個都填時取聯集。回補很多集時，第一次檢查要先列出清單（YouTube 頻道可能要幾分鐘到幾十分鐘），之後一集一集排進佇列。</div>
+    <label class="f">分析設定檔</label>${presetSelect('wPreset', S.presets.default)}
+    <div class="hint" id="wHint"></div>
+    <div class="btns"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" id="wGo" onclick="watchAdd()">開始追蹤</button></div>`);
+  const upd = () => { const t = srcOfUrl($('#wUrl').value), pod = t && t!=='youtube' && t!=='facebook';
+    $('#wGo').disabled = t==='facebook';
+    $('#wSrc').innerHTML = !t ? '會自動判斷來源' : t==='facebook' ? '<span class="err">偵測到 Facebook：粉專目前沒辦法自動追蹤（Facebook 不提供公開的影片清單）。單支 Facebook 影片可以到「新增分析」貼網址分析。</span>' : t==='spotify-ep' ? '<span class="err">這是 Spotify 單集網址，請改貼節目（show）網址</span>'
+      : `偵測到：<b>${SRC[t]}</b>${t==='spotify'?'（會自動找同一個節目的公開 RSS）':''}`;
+    const want = pod ? 'pod' : 'yt';
+    if($('#wOpts').dataset.k !== want){ $('#wOpts').dataset.k = want; $('#wOpts').innerHTML = pod ? podOptsHtml() : watchOptsHtml(); }
+    $('#wBackL').textContent = pod ? '加入時先補分析最近幾集？（0 = 只分析之後的新集數）' : '加入時先補分析最近幾支？（0 = 只分析之後的新影片）';
+    $('#wHint').textContent = pod ? 'Podcast 只有聲音，會自動略過畫面分析。Spotify 獨家節目沒有公開音檔，沒辦法追蹤。'
+      : '要分析會員專屬影片，設定檔需選擇已登入會員帳號的瀏覽器 cookies。'; };
+  $('#wUrl').oninput = upd; upd();
+  setTimeout(()=>$('#wUrl').focus(), 50);
+};
+window.showPodAdd = window.showWatchAdd;
+window.watchAdd = async () => {
+  const url = $('#wUrl').value.trim(); if(!url) return toast('請貼上網址');
+  if(srcOfUrl(url)==='facebook') return toast('Facebook 粉專目前沒辦法自動追蹤');
+  if(srcOfUrl(url)==='spotify-ep') return toast('請貼 Spotify 節目（show）網址，不是單集網址');
+  const b = $('#wGo'); b.disabled = true; b.textContent = '尋找中…';
+  const opt = id => $('#'+id) ? $('#'+id).checked : true;
+  try{ const r = await post('/api/watch/add', {url, skip_members:opt('wMembers'), skip_shorts:opt('wShorts'), include_live:opt('wLive'), audio_only:!!($('#wAudio')&&$('#wAudio').checked),
+      backfill:+$('#wBack').value||0, since:$('#wSince').value||'', settings:presetById($('#wPreset').value).settings, category:$('#wCat').value});
+    closeModal(); toast(`開始追蹤${isPod(r)?' Podcast':''}：${r.name}`); loadWatch(); setTimeout(loadJobs, 4000);
+  }catch(e){ toast(e.message); b.disabled=false; b.textContent='開始追蹤'; }
+};
+window.showWatchEdit = cid => {
+  const c = S.watch.channels.find(x=>x.id===cid); if(!c) return;
+  modal(`<h3>${esc(c.name)}</h3>${catSelect(c.category)}${isPod(c) ? podOptsHtml(c) : watchOptsHtml(c)}
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="wFast" ${c.fast_on?'checked':''}> ⚡ 固定時段加快檢查（新集數一上架就分析）</label>
+    <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><input type="time" id="wFFrom" value="${esc(c.fast_from||'08:30')}" style="width:auto"> ～
+      <input type="time" id="wFTo" value="${esc(c.fast_to||'10:30')}" style="width:auto"> 每
+      <select id="wFEvery" style="width:auto">${[2,3,5,10,15].map(n=>`<option ${(c.fast_every||5)==n?'selected':''}>${n}</option>`).join('')}</select> 分鐘
+      <label class="chk" style="margin:0 0 0 8px"><input type="checkbox" id="wFWd" ${c.fast_weekdays!==false?'checked':''}> 只在平日</label></div>
+    <div class="hint">平常每 ${S.watch.interval_min||30} 分鐘檢查一次；這個時段改成更頻繁。今天的新集數一抓到就恢復平常間隔。</div>
+    <label class="f">分析設定</label><div class="note">${esc(settingsText(c.settings))}</div>
+    <label class="f">改用設定檔</label>${presetSelect('wPreset', '', '<option value="">（不變）</option>')}
+    <div class="btns"><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="watchSave('${cid}')">儲存</button></div>`);
+};
+window.watchSave = async cid => {
+  const body = {skip_shorts:$('#wShorts').checked, category:$('#wCat').value};
+  if($('#wMembers')){ body.skip_members = $('#wMembers').checked; body.include_live = $('#wLive').checked; body.audio_only = $('#wAudio').checked; }
+  Object.assign(body, {fast_on:$('#wFast').checked, fast_from:$('#wFFrom').value||'08:30', fast_to:$('#wFTo').value||'10:30',
+    fast_every:+$('#wFEvery').value, fast_weekdays:$('#wFWd').checked});
+  if($('#wPreset').value) body.settings = presetById($('#wPreset').value).settings;
+  try{ await post(`/api/watch/${cid}/update`, body); }catch(e){ return toast(e.message); }
+  closeModal(); toast('已儲存'); loadWatch();
+};
+window.watchAct = async (cid, act) => { await post(`/api/watch/${cid}/${act}`).catch(e=>toast(e.message)); setTimeout(loadWatch, 300); setTimeout(loadJobs, 5000); };
+window.watchToggle = async (cid, on) => { await post(`/api/watch/${cid}/update`, {enabled:on}); loadWatch(); };
+window.watchRemove = async cid => { const c = S.watch.channels.find(x=>x.id===cid);
+  if(!confirm(`取消追蹤「${c?c.name:cid}」？（已分析的影片不會被刪除）`)) return;
+  await post(`/api/watch/${cid}/remove`); loadWatch(); };
+window.watchCheckAll = async () => { await post('/api/watch/check_all'); toast('開始檢查所有追蹤頻道'); setTimeout(loadWatch, 300); setTimeout(loadJobs, 6000); };
+window.showCatEdit = catId => {
+  const c = catId ? S.watch.categories.find(x=>x.id===catId) : null;
+  modal(`<h3>${c?'分類設定':'新增分類'}</h3>
+    <label class="f">分類名稱</label><input type="text" id="cName" value="${esc(c?c.name:'')}" placeholder="例如：股票">
+    <label class="chk"><input type="checkbox" id="cOn" ${!c||c.report_enabled?'checked':''}> 每天定時產生「當天影片整合報告」</label>
+    <label class="f">每天幾點產生</label><input type="time" id="cTime" value="${esc(c?c.report_time:'22:00')}">
+    <div class="hint">報告只收錄「發布日期」是那一天的影片（直播看開播時間）。到時間會先檢查分類裡的頻道，等新影片分析完再寫報告。當天沒有新內容就不產生。</div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="cAR" ${!c||c.auto_rewrite!==false?'checked':''}> 有新內容分析完就自動重寫那天的報告</label>
+    <div class="hint">報告產生後，同一天又有新的影片／Podcast 分析完（晚上更新、補分析舊集數），就自動重寫成新版本，「本版更新」會列出差異；同一份報告已在排隊就不會重複排。報告時間過了才分析完的當天內容也會自動補產生。只會推送今天和昨天的報告，補分析舊日期造成的重寫不推送。</div>
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="cWOn" ${!c||c.weekly_enabled!==false?'checked':''}> 每週定時產生「週報」</label>
+    <div class="row" style="gap:8px"><select id="cWDay" style="width:auto">${[...WDAY].map((w,i)=>`<option value="${i}" ${(c&&c.weekly_day!=null?+c.weekly_day:6)===i?'selected':''}>每週${w}</option>`).join('')}</select>
+      <input type="time" id="cWTime" value="${esc(c&&c.weekly_time||'22:00')}" style="width:auto"></div>
+    <div class="hint">週報涵蓋到那天為止的 7 天（預設週日 22:00 → 週一到週日）。有日報的日子直接用日報內容，沒有日報的日子用當天的影片／Podcast 摘要；同一天也會先產生日報再產生週報。</div>
+    <label class="f" style="margin-top:14px">📨 推送到 Telegram</label>
+    <div class="row" style="gap:14px"><label class="chk"><input type="checkbox" id="cPD" ${!c||c.push_daily!==false?'checked':''}> 日報</label>
+      <label class="chk"><input type="checkbox" id="cPW" ${!c||c.push_weekly!==false?'checked':''}> 週報</label></div>
+    <div class="chips" id="cPS">${(S.push?.sections||[]).map(x=>{ const on = (c&&c.push_sections||S.push.default_sections).includes(x.key);
+      return `<label class="chip ${on?'acc':''}" style="cursor:pointer"><input type="checkbox" value="${x.key}" ${on?'checked':''} style="margin:0 4px 0 0" onchange="this.parentNode.classList.toggle('acc',this.checked)">${esc(x.name)}</label>`; }).join('')}</div>
+    <div class="hint">勾選要放進推送訊息的段落（預設：總覽＋一句話結論＋完整報告連結）。${S.push?.telegram?.token_set?'':'還沒設定 Telegram，請到「設定 → 報告推送」。'}</div>
+    ${c?`<label class="chk" style="margin-top:14px"><input type="checkbox" id="cRel" ${c.relevance_filter?'checked':''}> 🚫 自動排除跟交易市場無關的集數</label>
+    <div class="hint">判斷順序：保留關鍵字 → 排除關鍵字 → AI 看標題 → AI 看逐字稿開頭。被排除的不分析、不進報告、不做點名；在「資料庫 → 已排除」可以「仍要分析」。</div>
+    <label class="f">保留關鍵字（標題含這些字一定分析，優先於排除；用逗號或換行分開）</label><textarea id="cKeep" rows="2">${esc((c.keep_kw||[]).join('、'))}</textarea>
+    <label class="f">排除關鍵字（標題含這些字就不分析）</label><textarea id="cExcl" rows="2">${esc((c.exclude_kw||[]).join('、'))}</textarea>
+    ${Object.keys(c.kw_suggest||{}).length?`<label class="f">AI 建議的排除關鍵字（按 ✓ 加入、✕ 忽略）</label><div class="chips" id="cSug">${Object.entries(c.kw_suggest).sort((a,b)=>b[1]-a[1]).map(([w,n])=>
+      `<span class="chip">${esc(w)}${n>1?` ×${n}`:''} <a style="cursor:pointer;color:var(--ok)" onclick="kwSug('${c.id}','${esc(w)}',1)">✓</a> <a style="cursor:pointer;color:var(--err)" onclick="kwSug('${c.id}','${esc(w)}',0)">✕</a></span>`).join('')}</div>`:''}
+    <div class="row" style="margin-top:6px"><button class="btn s" onclick="relScan()">篩選已分析的集數</button><span class="faint sm">用關鍵字＋AI 檢查已經分析過的集數，排在佇列最前面</span></div>`:''}
+    <label class="f">報告用的 AI</label>${c?`<div class="note">${esc(aiText(c.settings)||'本地 qwen3:14b')}</div><label class="f">改用設定檔的 AI</label>`:''}
+    ${presetSelect('cPreset', c?'':S.presets.default, c?'<option value="">（不變）</option>':'')}
+    <div class="btns">${c?`<button class="btn danger" style="margin-right:auto" onclick="catRemove('${c.id}')">刪除分類</button>`:''}
+      <button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="catSave('${c?c.id:''}')">${c?'儲存':'建立'}</button></div>`);
+  setTimeout(()=>$('#cName').focus(), 50);
+};
+window.catSave = async catId => {
+  const body = {name:$('#cName').value.trim(), report_time:$('#cTime').value||'22:00', report_enabled:$('#cOn').checked,
+    weekly_enabled:$('#cWOn').checked, weekly_day:+$('#cWDay').value, weekly_time:$('#cWTime').value||'22:00',
+    auto_rewrite:$('#cAR').checked, push_daily:$('#cPD').checked, push_weekly:$('#cPW').checked, push_sections:[...document.querySelectorAll('#cPS input:checked')].map(x=>x.value)};
+  const p = presetById($('#cPreset').value);
+  if(p) body.settings = {backend:p.settings.backend, model:p.settings.model, effort:p.settings.effort};
+  try{ await post(catId?`/api/watch/category/${catId}/update`:'/api/watch/category/add', body);
+    if(catId && $('#cRel')){ const sp = t => t.split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean);
+      const r = await post(`/api/watch/category/${catId}/keywords`, {relevance_filter:$('#cRel').checked, keep_kw:sp($('#cKeep').value), exclude_kw:sp($('#cExcl').value)});
+      if(r.removed) toast(`已依排除關鍵字移出佇列 ${r.removed} 集`); }
+  }catch(e){ return toast(e.message); }
+  closeModal(); toast(catId?'已儲存':'已建立分類「'+body.name+'」'); loadWatch(); loadReports();
+};
+window.kwSug = async (catId, w, ok) => { try{ await post(`/api/watch/category/${catId}/keywords`, ok?{accept_kw:[w]}:{ignore_kw:[w]}); }catch(e){ return toast(e.message); }
+  toast(ok?`已加入排除關鍵字「${w}」`:`已忽略「${w}」`); await loadWatch(); showCatEdit(catId); };
+window.relScan = async () => { try{ await post('/api/relevance/scan', {}); }catch(e){ return toast(e.message); } toast('已排在佇列最前面：篩選已分析的集數'); setTimeout(loadJobs, 1000); };
+window.catRemove = async catId => {
+  const c = S.watch.categories.find(x=>x.id===catId);
+  if(!confirm(`刪除分類「${c?c.name:''}」？裡面的頻道會變成未分類、繼續追蹤；已產生的報告保留。`)) return;
+  await post(`/api/watch/category/${catId}/remove`); closeModal(); loadWatch();
+};
+
+// =====================================================================
+// 模組：報告（日曆）
+// =====================================================================
+let CAL = {cat:'', y:new Date().getFullYear(), m:new Date().getMonth()};
+register({id:'reports', name:'報告排程', title:'報告排程', icon:'📊', group:'自動化', hidden:true, parent:'library', live:['reports','watch','videos'],
+  render(param){
+    const cats = S.watch.categories;
+    const repCats = [...new Map(S.reps.map(r=>[r.category_id||r.category, {id:r.category_id||r.category, name:r.category}])).values()];
+    const all = [...cats.map(c=>({id:c.id, name:c.name})), ...repCats.filter(r=>!cats.some(c=>c.id===r.id))];
+    if(param && all.some(c=>c.id===param)) CAL.cat = param;
+    if(!all.some(c=>c.id===CAL.cat)) CAL.cat = all[0]?.id || '';
+    if(!all.length) return `<div class="phead"><div><h1>報告</h1></div></div>
+      <div class="empty"><b>還沒有分類</b>在「追蹤」建立分類（例如「股票」）並把頻道放進去，每天就會自動產生當天影片的整合報告。<br><br><button class="btn pri" onclick="go('watch')">前往追蹤</button></div>`;
+    const cat = cats.find(c=>c.id===CAL.cat);
+    const allReps = S.reps.filter(r => (r.category_id||r.category)===CAL.cat);
+    const reps = allReps.filter(r=>!isWeek(r)), weeks = allReps.filter(isWeek);
+    const byDate = Object.fromEntries(reps.map(r=>[r.date, r])), wkByEnd = Object.fromEntries(weeks.map(r=>[r.date, r]));
+    const chIds = new Set(S.watch.channels.filter(c=>c.category===CAL.cat).map(c=>c.id));
+    const vidDays = {}; S.videos.filter(v=>chIds.has(v.channel_id)).forEach(v=>{ const d = dayOf(v.published); vidDays[d] = (vidDays[d]||0)+1; });
+    const first = new Date(CAL.y, CAL.m, 1), start = first.getDay(), dim = new Date(CAL.y, CAL.m+1, 0).getDate();
+    const cells = []; for(let i=0;i<start;i++) cells.push(null); for(let d=1; d<=dim; d++) cells.push(new Date(CAL.y, CAL.m, d));
+    const t = today();
+    return `
+    <div class="phead"><div><h1>報告</h1><div class="sub">依影片「發布日期」整合每個分類當天的內容</div></div>
+      <div class="right"><div class="seg" id="calCat">${all.map(c=>`<button data-v="${esc(c.id)}" class="${c.id===CAL.cat?'on':''}">📁 ${esc(c.name)}</button>`).join('')}</div>
+        ${cat?`<button class="btn pri" onclick="showReportGen('${cat.id}')">產生報告</button>`:''}</div></div>
+    <div class="side2"><div class="card">
+      <div class="row mb"><button class="btn s" onclick="calMove(-1)">‹</button><b class="cal-m" style="font-size:16px">${CAL.y} 年 ${CAL.m+1} 月</b><button class="btn s" onclick="calMove(1)">›</button>
+        <button class="btn s ghost" onclick="calMove(0)">今天</button><span class="faint sm hm" style="margin-left:auto">藍底＝有日報　斜線＝有影片但沒日報　📅＝週報</span></div>
+      <div class="cal">${'日一二三四五六'.split('').map(x=>`<div class="h">${x}</div>`).join('')}
+        ${cells.map(d=>{ if(!d) return '<div class="d out"></div>';
+          const k = ymd(d), r = byDate[k], fut = k > t, miss = !r && vidDays[k];
+          return `<button class="d ${r?'has':''} ${k===t?'today':''} ${miss?'miss':''} ${fut?'fut':''}" ${fut?'disabled':''} onclick="calDay('${k}')">
+            <span class="n">${d.getDate()}${r&&r.version>1?` <span class="chip acc" style="padding:0 5px;font-size:10px">v${r.version}</span>`:''}${wkByEnd[k]?` <span class="wk" title="${esc(wkByEnd[k].title)}" onclick="event.stopPropagation();go('report','${esc(wkByEnd[k].id)}')">📅 週報</span>`:''}</span>
+            ${r?`<span class="x t2">${esc(r.title)}</span>`:miss?`<span class="x faint">${vidDays[k]} 支影片・未產生</span>`:''}</button>`; }).join('')}
+      </div></div>
+      <div class="side">
+        <div class="card"><h2>📅 週報（${weeks.length}）</h2>${weeks.length?`<div class="list">${weeks.slice(0,8).map(r=>`<div class="it click sm" onclick="go('report','${esc(r.id)}')">
+          <div class="grow"><div class="faint">${esc(r.start)}～${esc(r.date.slice(5))}・${r.count} 支${r.version>1?`・第 ${r.version} 版`:''}</div><div class="t2">${esc(r.title)}</div></div></div>`).join('')}</div>`
+          :`<div class="muted sm">還沒有週報${cat&&cat.weekly_enabled!==false?`，每週${WDAY[cat.weekly_day!=null?+cat.weekly_day:6]} ${esc(cat.weekly_time||'22:00')} 會自動產生`:''}</div>`}</div>
+        <div class="card"><h2>日報（${reps.length}）</h2>${reps.length?`<div class="list">${reps.slice(0,12).map(r=>`<div class="it click sm" onclick="go('report','${esc(r.id)}')">
+          <div class="grow"><div class="faint">${esc(r.date)}・${r.count} 支${r.version>1?`・第 ${r.version} 版`:''}</div><div class="t2">${esc(r.title)}</div></div></div>`).join('')}</div>`:'<div class="muted sm">還沒有報告</div>'}</div>
+        ${cat?`<div class="card"><h2>⏰ 排程</h2><div class="muted sm">${cat.report_enabled?`日報：每天 <b>${esc(cat.report_time)}</b>（當天有新內容才產生）`:'日報：沒有開啟'}<br>
+          ${cat.weekly_enabled!==false?`週報：每週${WDAY[cat.weekly_day!=null?+cat.weekly_day:6]} <b>${esc(cat.weekly_time||'22:00')}</b>（涵蓋到那天為止的 7 天）`:'週報：沒有開啟'}<br>
+          ${chIds.size} 個頻道・AI：${esc(aiText(cat.settings)||'本地 qwen3:14b')}</div><button class="btn s" style="margin-top:8px" onclick="showCatEdit('${cat.id}')">分類設定</button></div>`:''}
+      </div></div>`;
+  },
+  after(){ const el = $('#calCat'); if(el) el.onclick = e => { const b = e.target.closest('button'); if(b){ CAL.cat = b.dataset.v; history.replaceState(null,'','#reports/'+encodeURIComponent(CAL.cat)); render(); } }; }});
+window.calMove = d => { if(!d){ const n = new Date(); CAL.y = n.getFullYear(); CAL.m = n.getMonth(); }
+  else { const n = new Date(CAL.y, CAL.m + d, 1); CAL.y = n.getFullYear(); CAL.m = n.getMonth(); } render(); };
+window.calDay = k => { const r = S.reps.find(x=>(x.category_id||x.category)===CAL.cat && x.date===k && !isWeek(x));
+  if(r) go('report', r.id); else if(S.watch.categories.some(c=>c.id===CAL.cat)) showReportGen(CAL.cat, k); };
+window.showReportGen = (catId, date) => {
+  const c = S.watch.categories.find(x=>x.id===catId); if(!c) return;
+  modal(`<h3>📁 ${esc(c.name)}・產生報告</h3>
+    <div class="seg" id="rKind" style="margin-bottom:6px"><button data-v="day" class="on">📊 日報</button><button data-v="week">📅 週報</button></div>
+    <label class="f" id="rDateL">影片發布日期</label><input type="date" id="rDate" value="${date||today()}" max="${today()}" onchange="rDateHint('${catId}')">
+    <div class="hint" id="rHint"></div>
+    <div class="btns"><button class="btn ghost" style="margin-right:auto" onclick="const d=$('#rDate').value;closeModal();LIB.cat='${catId}';libDay(d)">查看這天的內容</button><button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="reportGen('${catId}')">加入佇列</button></div>`);
+  $('#rKind').onclick = e => { const b = e.target.closest('button'); if(!b) return;
+    $('#rKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); rDateHint(catId); };
+  rDateHint(catId);
+};
+const rWeekly = () => !!$('#rKind .on[data-v="week"]');
+window.rDateHint = catId => {
+  const d = $('#rDate').value, wk = rWeekly();
+  $('#rDateL').textContent = wk ? '週報的最後一天（涵蓋到這天為止的 7 天）' : '影片發布日期';
+  const ex = S.reps.find(r=>r.category_id===catId && r.date===d && isWeek(r)===wk);
+  $('#rHint').innerHTML = (ex ? `${wk?'這週':'這天'}已經有第 ${ex.version||1} 版報告：產生後新版會覆蓋舊版，舊版保留在「版本紀錄」，新版開頭會列出與前一版的差異。`
+    : wk ? `涵蓋 <b>${weekStart(d)}～${d}</b>：有日報的日子用日報內容，沒有日報的日子用當天的影片／Podcast 摘要。`
+    : '收錄這個分類所有頻道在這一天發布、且已分析完成的影片。') + (d===today() ? '<br>包含今天：會先檢查頻道有沒有新內容，等分析完再寫報告。' : '');
+};
+window.reportGen = async catId => {
+  try{ await post('/api/reports/generate', {category_id:catId, date:$('#rDate').value||today(), weekly:rWeekly()}); }catch(e){ return toast(e.message); }
+  closeModal(); toast('報告已排入佇列，前面的影片分析完就會產生'); setTimeout(loadJobs, 1500);
+};
+
+// =====================================================================
+// 模組：報告內容
+// =====================================================================
+// 內容頁可摺疊區塊：預設收起；同一支內容重新整理畫面時保留展開狀態
+const FOLD = {};
+const foldOpen = k => FOLD[(CUR&&CUR.id)+'|'+k] ? 'open' : '';
+window.foldSet = (k, v) => { FOLD[(CUR&&CUR.id)+'|'+k] = v; };
+let REP = null;
+register({id:'report', name:'報告內容', title:'報告', icon:'📊', group:'自動化', hidden:true, parent:'library',
+  topActs: id => { const r = S.reps.find(x=>x.id===id) || REP || {}; return r.date ? `<button class="btn s" onclick="go('day','${esc(r.date)}')">← ${esc(r.date.slice(5))} 這天</button>` : `<button class="btn s" onclick="go('library')">← 月曆</button>`; }, live:['reports'],
+  render(param){
+    const [id, v] = param.split('@');
+    const key = param;
+    if(!REP || REP._key !== key){
+      api('/api/reports/'+encodeURIComponent(id)+(v?`?v=${v}`:'')).then(r => { r._key = key; REP = r; if(ROUTE==='report' && PARAM===key) render(); })
+        .catch(e => { $('#view').innerHTML = `<div class="page"><div class="empty"><b>找不到這份報告</b>${esc(e.message)}<br><br><button class="btn" onclick="go('reports')">← 報告</button></div></div>`; });
+      return `<div class="empty"><span class="spin"></span> 讀取中…</div>`;
+    }
+    const r = REP, eid = encodeURIComponent(r.id);
+    let body = (r.report_md||r.markdown||'').replace(/^#\s+.+\n?/, '');
+    let upd = '';
+    body = body.replace(/^##\s*本版更新[^\n]*\n[\s\S]*?(?=^##\s|(?![\s\S]))/m, m => { upd = m; return ''; });
+    const updTitle = (upd.match(/^##\s*(.+)/)||[])[1] || '';
+    return `
+    <div class="row mb mtop"><button class="btn s ghost" onclick="go('day','${esc(r.date||'')}')">← ${esc(r.date||'')} 這天</button><button class="btn s ghost" onclick="go('library')">🗂 資料庫月曆</button></div>
+    ${r.is_old?`<div class="oldbar">這是<b>舊版（第 ${r.version||1} 版）</b>，目前最新是第 ${r.latest_version} 版。<button class="link" onclick="go('report','${esc(r.id)}')">看最新版 →</button></div>`:''}
+    <div class="side2"><div>
+      <div class="muted sm">📁 ${esc(r.category)}・${isWeek(r)?`📅 週報 ${esc(r.start)}～${esc(r.date)}`:`影片發布日 ${esc(r.date)}`}</div>
+      <h1 style="font-size:23px;margin:2px 0 10px;line-height:1.35">${esc(r.title)}</h1>
+      <div class="chips mb"><span class="chip acc">第 ${r.version||1} 版</span><span class="chip">🎬 ${r.videos.length} 支影片</span><span class="chip">AI：${esc(r.engine||'')}</span>
+        <span class="chip">產生於 ${mdhm(r.created)}</span></div>
+      <div class="row mb" style="gap:8px;flex-wrap:wrap">
+        ${!r.is_old?`<a class="btn s" href="/api/reports/${eid}/download" download="${esc(r.category+'_'+(isWeek(r)?'週報_'+r.start+'～'+r.date:r.date))}.md">下載 .md</a>`:''}
+        <button class="btn s" onclick="copyText(REP.markdown||REP.report_md)">複製</button>
+<button class="btn s pri" onclick="askScope({report:REP.id}, '報告：'+repLabel(REP))">💬 追問這份報告</button>
+        ${S.push?.telegram?.token_set?`<button class="btn s" onclick="pushReport(REP.id)">📨 推送到 Telegram</button>`:''}
+        ${r.category_id&&!r.is_old?`<button class="btn s" onclick="regenReport()">重新產生（新版）</button>`:''}
+        ${!r.is_old?`<button class="btn s danger" onclick="delReport()">刪除</button>`:''}</div>
+      ${upd?`<div class="upd"><h3>${esc(updTitle)}</h3><div class="md">${md(upd.replace(/^##[^\n]*\n/, ''))}</div></div>`:''}
+      <div class="card md">${md(body)}</div>
+    </div>
+    <div class="side">
+      <div class="card"><h2>🎬 收錄的影片（${r.videos.length}）</h2><div class="list">${r.videos.map(v=>`<div class="it click sm" onclick="go('video','${esc(v.id)}')">${av(v.channel)}
+        <div class="grow"><div class="t2">${esc(v.title)}</div><div class="faint">${esc(v.channel)}${v.published?'・'+hm(v.published):''}</div></div></div>`).join('')}</div></div>
+      <div class="card vers"><h2>🕘 版本紀錄</h2>
+        <div class="v"><b>第 ${r.latest_version} 版（最新）</b><span style="margin-left:auto">${r.is_old?`<button class="btn s ghost" onclick="go('report','${esc(r.id)}')">查看</button>`:'<span class="faint">目前顯示</span>'}</span></div>
+        ${[...(r.history||[])].reverse().map(h=>`<div class="v"><span class="grow">第 ${h.version} 版・${h.created?mdhm(h.created):''}・${h.count} 支</span>
+          ${r.is_old&&r.version===h.version?'<span class="faint">目前顯示</span>':`<button class="btn s ghost" onclick="go('report','${esc(r.id)}@${h.version}')">查看</button>`}</div>`).join('')}
+        ${(r.history||[]).length?'':'<div class="faint sm">重新產生後，舊版會保留在這裡，新版開頭會列出差異。</div>'}</div>
+    </div></div>`;
+  }});
+window.regenReport = async () => {
+  if(!confirm(`重新產生「${REP.category}」${repLabel(REP)} 的報告？新版會覆蓋目前這份（第 ${REP.version||1} 版保留在版本紀錄），並在開頭列出與前一版的差異。`)) return;
+  try{ await post('/api/reports/generate', {category_id:REP.category_id, date:REP.date, check:false, weekly:isWeek(REP)}); }catch(e){ return toast(e.message); }
+  toast('已排入佇列'); setTimeout(loadJobs, 1500);
+};
+window.delReport = async () => {
+  if(!confirm(`刪除「${REP.category}」${repLabel(REP)} 的報告（含所有舊版本）？此動作無法復原。`)) return;
+  try{ await post(`/api/reports/${encodeURIComponent(REP.id)}/delete`); }catch(e){ return toast(e.message); }
+  toast('已刪除報告'); const c = REP.category_id; REP = null; await loadReports(); go('reports', c||'');
+};
+
+// =====================================================================
+// 規劃中的模組（擴充位置示範）
+// =====================================================================
+// =====================================================================
+// 模組：問答（跨所有已分析內容提問，回答附出處）
+// =====================================================================
+let ASK = {conv:'', turns:[], scope:{}, label:'', busy:false, hist:[], status:null, preset:'', period:''};
+const ASK_EX = ['這兩週大家怎麼看聯準會升息？', '最近大家對台積電的看法有什麼變化？', '各頻道對輝達的看法比較，用表格整理', '這週有哪些重要數據或事件要注意？'];
+const atUrl = s => { if(!s.url || !(s.kind==='seg'||s.kind==='chap')) return '';
+  if(s.src==='pod') return `${s.url}#t=${Math.floor(s.t)}`; const y = ytId(s.url);
+  return y ? `https://www.youtube.com/watch?v=${y}&t=${Math.floor(s.t)}s` : ''; };
+const srcIcon = s => ({yt:'▶', pod:'🎙', report:'📊', local:'💻', web:'🔗'})[s.src] || '•';
+async function askLoad(){ try{ [ASK.hist, ASK.status] = await Promise.all([api('/api/ask/history'), api('/api/ask/status')]); }catch{} if(ROUTE==='ask') render(); }
+window.askScope = (scope, label) => { ASK.conv = ''; ASK.turns = []; ASK.scope = scope; ASK.label = label||''; ASK.period = ''; go('ask'); };
+window.askNew = () => { ASK.conv = ''; ASK.turns = []; ASK.scope = {}; ASK.label = ''; render(); setTimeout(()=>$('#askQ')?.focus(), 50); };
+window.askOpen = async id => { const c = await api('/api/ask/history/'+id).catch(()=>null); if(!c) return toast('找不到這段對話');
+  ASK.conv = c.id; ASK.turns = c.turns; ASK.scope = c.scope||{}; ASK.label = (c.scope||{}).label||''; render(); };
+window.askDelConv = async (ev, id) => { ev.stopPropagation(); if(!confirm('刪除這段對話紀錄？')) return;
+  await post(`/api/ask/history/${id}/delete`); if(ASK.conv===id) askNew(); askLoad(); };
+window.askReindex = async () => { await post('/api/ask/reindex', {}); toast('重建索引中，約需 1 分鐘'); setTimeout(askLoad, 3000); };
+window.askSend = async (q) => {
+  q = (q || $('#askQ')?.value || '').trim(); if(!q || ASK.busy) return;
+  const scope = {...ASK.scope};
+  if(ASK.period){ const d = new Date(); d.setDate(d.getDate() - (+ASK.period)); scope.from = ymd(d); }
+  ASK.busy = true; ASK.turns.push({q, pending:true}); render();
+  try{ const r = await post('/api/ask', {q, scope, conv_id:ASK.conv, preset:ASK.preset});
+    ASK.conv = r.conv_id; ASK.turns[ASK.turns.length-1] = r.turn; }
+  catch(e){ ASK.turns[ASK.turns.length-1] = {q, a:`⚠ ${e.message}`, sources:[], err:true}; }
+  ASK.busy = false; render(); askLoad();
+  setTimeout(()=>{ const el = document.querySelectorAll('.qa'); el[el.length-1]?.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+};
+window.askCite = (ti, n) => { const el = document.getElementById(`src-${ti}-${n}`); if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1200); } };
+window.askGo = (ti, n) => { const s = (ASK.turns[ti].sources||[]).find(x=>x.n===n); if(!s) return;
+  s.kind==='rep' ? go('report', s.ref) : go('video', s.ref); };
+register({id:'ask', name:'問答', icon:'💬', group:'自動化', live:[],
+  render(){
+    if(!ASK.status) askLoad();
+    const st = ASK.status || {}, sc = ASK.scope;
+    const chans = [...new Set(S.videos.map(v=>v.channel).filter(Boolean))].sort();
+    const ans = (t, ti) => t.pending ? `<div class="card ans"><span class="spin"></span> 正在找資料、整理回答…<span class="faint sm">（本地模型約 10～40 秒）</span></div>`
+      : `<div class="card ans ${t.err?'err':''}"><div class="md">${md(t.a||'').replace(/\[(\d+)\]/g, (m,n)=>`<a class="cite" onclick="askCite(${ti},${n})">${n}</a>`)}</div>
+        ${(t.sources||[]).length?`<details class="srcs" ${ti===ASK.turns.length-1?'open':''}><summary>出處（${t.sources.length}）${t.took?`<span class="faint sm">・${t.took} 秒</span>`:''}</summary>
+          ${t.sources.map(s=>{ const u = atUrl(s); return `<div class="src" id="src-${ti}-${s.n}"><span class="cn">${s.n}</span>
+            <div class="grow"><a onclick="askGo(${ti},${s.n})"><b>${srcIcon(s)} ${esc(s.channel)}</b>｜${esc(s.title)}</a>
+            <div class="faint sm">${esc(s.date||'')}${s.kind==='rep'?'・整合報告':s.kind==='sum'?'・總結':s.kind==='chap'?'・章節':'・逐字稿'}</div></div>
+            ${u?`<a class="btn s ghost" href="${esc(u)}" target="_blank" rel="noopener" title="從這個時間點播放">▶ ${fmt(s.t)}</a>`:''}</div>`; }).join('')}</details>`:''}</div>`;
+    const scopeChip = ASK.label ? `<span class="chip acc">🎯 ${esc(ASK.label)} <a style="cursor:pointer" onclick="ASK.scope={};ASK.label='';render()">✕</a></span>` : '';
+    return `
+    <div class="phead"><div><h1>問答</h1><div class="sub">問所有已分析的影片、Podcast 和報告，回答會標出處，點出處可跳到那個時間點</div></div>
+      <div class="right"><button class="btn" onclick="askNew()">＋ 新對話</button></div></div>
+    <div class="side2"><div>
+      <div class="filters">${scopeChip}
+        ${sc.video||sc.report ? '' : `<select id="askCat"><option value="">全部分類</option>${S.watch.categories.map(c=>`<option value="${c.id}" ${sc.cat===c.id?'selected':''}>📁 ${esc(c.name)}</option>`).join('')}</select>
+        <select id="askCh"><option value="">全部頻道</option>${chans.map(c=>`<option ${sc.channel===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+        <select id="askSrc"><option value="">全部來源</option><option value="yt" ${sc.src==='yt'?'selected':''}>▶ YouTube</option><option value="pod" ${sc.src==='pod'?'selected':''}>🎙 Podcast</option><option value="report" ${sc.src==='report'?'selected':''}>📊 只問報告</option></select>
+        <select id="askPer"><option value="">全部時間</option>${[[7,'最近 7 天'],[14,'最近 14 天'],[30,'最近 30 天']].map(([v,n])=>`<option value="${v}" ${ASK.period==v?'selected':''}>${n}</option>`).join('')}</select>`}
+        <select id="askPreset" title="回答用的 AI">${S.presets.presets.map(p=>`<option value="${p.id}" ${(ASK.preset||S.presets.default)===p.id?'selected':''}>${esc(p.icon||'')} ${esc(p.name)}・${esc(aiText(p.settings))}</option>`).join('')}</select>
+      </div>
+      ${ASK.turns.length ? ASK.turns.map((t,ti)=>`<div class="qa"><div class="q">${esc(t.q)}</div>${ans(t,ti)}</div>`).join('')
+        : `<div class="card"><div class="muted mb">${ASK.label?`只會從「${esc(ASK.label)}」找答案。`:'會從所有已分析的內容找答案，也可以先用上面的篩選縮小範圍。'}試試看：</div>
+          <div class="chips">${(ASK.label ? ['這集的重點是什麼？','提到哪些數據？','主持人的結論和理由是什麼？'] : ASK_EX).map(x=>`<button class="chip acc" style="cursor:pointer;border:0" onclick="askSend('${esc(x)}')">${esc(x)}</button>`).join('')}</div></div>`}
+      <div class="card askbox"><textarea id="askQ" rows="2" placeholder="輸入問題，Enter 送出（Shift+Enter 換行）" ${ASK.busy?'disabled':''}></textarea>
+        <button class="btn pri" onclick="askSend()" ${ASK.busy?'disabled':''}>${ASK.busy?'回答中…':'送出'}</button></div>
+    </div>
+    <div class="side">
+      <div class="card"><h2>🕘 對話紀錄</h2>${ASK.hist.length?`<div class="list">${ASK.hist.slice(0,30).map(c=>`<div class="it click sm ${c.id===ASK.conv?'on':''}" onclick="askOpen('${c.id}')">
+        <div class="grow"><div class="t2">${esc(c.title)}</div><div class="faint">${mdhm(c.updated)}・${c.turns} 則</div></div>
+        <button class="kebab" title="刪除" onclick="askDelConv(event,'${c.id}')">✕</button></div>`).join('')}</div>`:'<div class="muted sm">還沒有對話</div>'}</div>
+      <div class="card"><h2>🗂 索引</h2><div class="muted sm">${st.indexing?`<span class="spin"></span> ${esc(st.progress||'建立中…')}<br>`:''}
+        ${st.docs||0} 份內容・${st.chunks||0} 段<br>分析完新內容會自動加入${st.error?`<br><span class="err">${esc(st.error)}</span>`:''}</div>
+        <button class="btn s" style="margin-top:8px" onclick="askReindex()">重建索引</button></div>
+    </div></div>`;
+  },
+  after(){
+    const q = $('#askQ'); if(q){ q.onkeydown = e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); askSend(); } }; if(!ASK.busy) q.focus(); }
+    const set = (id, k) => { const el = $('#'+id); if(el) el.onchange = e => { ASK.scope = {...ASK.scope, [k]: e.target.value}; }; };
+    set('askCat','cat'); set('askCh','channel'); set('askSrc','src');
+    if($('#askPer')) $('#askPer').onchange = e => { ASK.period = e.target.value; };
+    $('#askPreset').onchange = e => { ASK.preset = e.target.value; };
+  },
+  keepInput: () => document.activeElement && document.activeElement.id==='askQ'});
+
+// =====================================================================
+// 模組：設定
+// =====================================================================
+window.pushSave = async (quiet) => {
+  const body = {chat_id:$('#pChat').value.trim(), enabled:$('#pOn').checked}, tk = $('#pToken').value.trim();
+  if(tk) body.token = tk;
+  try{ S.push = await post('/api/push', body); }catch(e){ toast(e.message); return false; }
+  if(!quiet){ toast('推送設定已儲存'); render(); } return true;
+};
+window.pushClearToken = async () => { if(!confirm('清除 Bot Token？之後就不會推送，直到重新填入。')) return;
+  S.push = await post('/api/push', {clear_token:true}); render(); };
+window.pushTest = async () => { if(!await pushSave(true)) return;
+  try{ await post('/api/push/test', {}); toast('已傳送測試訊息，請看 Telegram'); }catch(e){ toast(e.message); } render(); };
+window.pushFind = async () => {
+  const tk = $('#pToken').value.trim();
+  try{ const r = await post('/api/push/chats', {token:tk});
+    if(!r.chats.length) return toast('找不到對話：先在 Telegram 打開你的機器人、按「開始（Start）」或傳任一訊息，再按一次');
+    if(r.chats.length===1){ $('#pChat').value = r.chats[0].id; return toast(`找到：${r.chats[0].name}（${r.chats[0].id}），記得按儲存`); }
+    $('#pChats').innerHTML = r.chats.map(c=>`<button class="chip acc" style="cursor:pointer;border:0" onclick="$('#pChat').value='${esc(c.id)}'">${esc(c.name||c.type)}：${esc(c.id)}</button>`).join(' ');
+  }catch(e){ toast(e.message); }
+};
+window.cfgSave = async (patch, msg) => { try{ S.cfg = await post('/api/config', patch); toast(msg||'已儲存'); }catch(e){ toast(e.message); }
+  render(); if('remote_enabled' in patch) setTimeout(async()=>{ await loadRemote(); render(); }, 6000); };
+window.bkSave = async kind => { const patch = kind==='db'
+    ? {db_backup:{folder:$('#bkFolder').value.trim(), skip_frames:$('#bkSkip').checked, auto:$('#bkAuto').checked, time:$('#bkTime').value||'03:30'}}
+    : {code_backup:{repo:$('#ghRepo').value.trim(), auto:$('#ghAuto').checked, time:$('#ghTime').value||'03:00'}};
+  try{ S.cfg = await post('/api/config', patch); toast('已儲存'); render(); return true; }catch(e){ toast(e.message); return false; } };
+window.bkPick = async () => { toast('請在電腦上跳出的視窗選資料夾（雲端硬碟、外接硬碟都可以）');
+  try{ const r = await post('/api/backup/pick', {current:$('#bkFolder').value.trim()}); if(r.folder){ $('#bkFolder').value = r.folder; toast('已選：'+r.folder+'，記得按「儲存設定」'); } }catch(e){ toast(e.message); } };
+window.bkStop = async () => { if(!confirm('要停止這次備份嗎？已經複製的檔案會留在備份資料夾，下次備份會接著補齊。')) return;
+  try{ await post('/api/backup/db/stop', {}); toast('正在停止備份…'); }catch(e){ toast(e.message); } setTimeout(()=>cfgWatch(true), 1500); };
+window.bkRun = async kind => { if(!(await bkSave(kind))) return;
+  if(kind==='db'){ const D = S.cfg.db_backup; if(!confirm(`備份到：${D.folder}\n關鍵畫面截圖：${D.skip_frames?'略過':'一起備份（檔案很多、佔空間）'}\n\n確定開始嗎？`)) return; }
+  try{ await post(`/api/backup/${kind}/run`, {}); }catch(e){ return toast(e.message); }
+  toast(kind==='db'?'開始備份資料庫':'開始備份程式碼'); setTimeout(()=>cfgWatch(true), 800); };
+window.wdSet = async on => { try{ S.wd = await post('/api/autorestart', {enabled:on}); toast(on?'已開啟自動重開':'已關閉自動重開'); }catch(e){ toast(e.message); } render(); };
+window.pushReport = async id => { try{ const r = await post('/api/push/report', {id}); toast(`已推送到 Telegram（${r.messages} 則）`); }catch(e){ toast(e.message); } };
+window.glossSave = async (quiet) => {
+  const terms = $('#gTerms').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  const fixes = {}, bad = [];
+  $('#gFixes').value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(l => {
+    const m = l.split(/\s*(?:→|->|=>|＝|=)\s*/); if(m.length===2 && m[0] && m[1]) fixes[m[0]] = m[1]; else bad.push(l); });
+  if(bad.length) return toast('看不懂這幾行（格式：錯的 → 對的）：'+bad.join('、'));
+  S.gloss = await post('/api/glossary', {terms, fixes}); if(!quiet) toast('詞彙表已儲存，之後的分析會套用'); return true;
+};
+window.glossApply = async () => {
+  if(!await glossSave(true)) return;
+  toast('套用中…'); const r = await post('/api/glossary/apply', {});
+  toast(r.replaced ? `已修正 ${r.replaced} 處（${r.files} 個檔案）` : '已分析的內容裡沒有需要修正的字'); loadVideos();
+};
+register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
+  render(sec){
+    const secs = [['presets','分析設定檔'],['glossary','詞彙表'],['push','報告推送'],['remote','遠端連線'],['backup','備份'],['system','系統'],['storage','儲存空間'],['modules','功能模組'],['about','關於']];
+    sec = secs.some(s=>s[0]===sec) ? sec : 'presets';
+    const R = S.rem || {};
+    const body = {
+      presets: `<div class="card"><h2>🧩 分析設定檔<span class="more"><button class="btn s" onclick="editPreset()">＋ 新增設定檔</button></span></h2>
+        <div class="muted sm mb">新增分析、追蹤頻道、分類報告都從這裡選一個設定檔。</div>
+        <div class="list">${S.presets.presets.map(p=>{ const used = [S.presets.default===p.id?'新增分析（預設）':''].filter(Boolean);
+          return `<div class="it"><div class="grow"><b>${esc(p.icon||'')} ${esc(p.name)}</b>${p.id===S.presets.default?' <span class="chip acc">預設</span>':''}
+          <div class="muted sm">${esc(settingsText(p.settings))}</div></div>
+          ${p.id!==S.presets.default?`<button class="btn s ghost" onclick="setDefaultPreset('${p.id}')">設為預設</button>`:''}
+          <button class="btn s" onclick="editPreset('${p.id}')">編輯</button></div>`; }).join('')}</div>
+        <div class="hint">修改設定檔不會改變已經在追蹤的頻道；要套用到頻道，請在頻道的「⋯ → 設定」選擇設定檔。</div></div>`,
+      glossary: `<div class="card"><h2>📖 詞彙表</h2>
+        <div class="muted sm mb">語音辨識常把人名、公司名聽錯（例如「黃仁勳」聽成「黃文勳」）。這裡的設定會用在之後每一支影片／每一集 Podcast。</div>
+        <label class="f">專有名詞（一行一個，越前面越優先）</label>
+        <div class="hint" style="margin-top:0">會提示給語音辨識，讓它優先聽成這些詞；也會告訴 AI 這些是正確寫法。建議只放常出現、常被聽錯的詞，約 20～40 個。</div>
+        <textarea id="gTerms" rows="9" style="width:100%">${esc((S.gloss?.terms||[]).join('\n'))}</textarea>
+        <label class="f">誤聽修正（一行一組：錯的 → 對的）</label>
+        <div class="hint" style="margin-top:0">逐字稿、筆記、總結裡出現左邊的字，一律換成右邊。</div>
+        <textarea id="gFixes" rows="9" style="width:100%">${esc(Object.entries(S.gloss?.fixes||{}).map(([a,b])=>a+' → '+b).join('\n'))}</textarea>
+        <div class="btns" style="justify-content:flex-start"><button class="btn pri" onclick="glossSave()">儲存</button>
+          <button class="btn" onclick="glossApply()">套用到已分析的影片與報告</button></div></div>`,
+      push: (()=>{ const P = S.push?.telegram || {}; return `<div class="card"><h2>📨 報告推送（Telegram）</h2>
+        <div class="muted sm mb">日報、週報產生後，把你勾選的段落傳到 Telegram。要推哪些段落、日報週報要不要推，在「追蹤 → 分類的 ⚙ 設定」裡各分類分開設定。</div>
+        <label class="chk"><input type="checkbox" id="pOn" ${P.enabled?'checked':''}> 開啟自動推送（總開關）</label>
+        <label class="f">Bot Token</label>
+        <div class="row" style="gap:8px"><input type="password" id="pToken" autocomplete="off" placeholder="${P.token_set?'已設定（'+esc(P.token_mask)+'）；要更換才需要重新貼上':'貼上 BotFather 給你的 Token，例如 123456789:AA…'}" style="flex:1">
+          ${P.token_set?`<button class="btn s ghost" onclick="pushClearToken()">清除</button>`:''}</div>
+        <label class="f">Chat ID</label>
+        <div class="row" style="gap:8px"><input type="text" id="pChat" value="${esc(P.chat_id||'')}" placeholder="例如 123456789" style="flex:1">
+          <button class="btn s" onclick="pushFind()">自動抓取</button></div><div id="pChats" class="chips" style="margin-top:6px"></div>
+        <div class="btns" style="justify-content:flex-start"><button class="btn pri" onclick="pushSave()">儲存</button>
+          <button class="btn" onclick="pushTest()">傳送測試訊息</button></div>
+        <details style="margin-top:14px"><summary class="sm" style="cursor:pointer;font-weight:600">怎麼取得 Token 和 Chat ID？</summary><ol class="sm muted">
+          <li>在 Telegram 搜尋 <b>@BotFather</b> → 傳 <code>/newbot</code> → 依指示取名字，最後會給你一串 Token，貼到上面</li>
+          <li>點 BotFather 給的連結打開你的機器人，按「開始（Start）」</li>
+          <li>回來按「自動抓取」填入 Chat ID → 儲存 → 傳送測試訊息</li>
+          <li>想推到群組：把機器人加進群組、在群組裡傳一則訊息，再按「自動抓取」選那個群組</li></ol></details></div>`; })(),
+      remote: `<div class="card"><h2>📱 遠端連線（Tailscale）</h2>
+        <div class="muted sm mb">Tailscale 會把你的電腦和手機連成一個只有你自己進得去的私人網路。開啟後，出門在外也能用手機開 TACO；網址不對外公開，沒登入你 Tailscale 帳號的人連不到。不需要遠端操作就關掉。</div>
+        <label class="chk"><input type="checkbox" ${(S.cfg||{}).remote_enabled!==false?'checked':''} onchange="cfgSave({remote_enabled:this.checked}, this.checked?'遠端連線開啟中…':'已關閉遠端連線')"> 開啟遠端連線</label>
+        <div class="srow"><div class="grow"><b>狀態</b><span>${R.ok?'已開啟：'+esc(R.url):esc(R.error||'讀取中…')}</span></div><span class="dot ${R.ok?'on':''}"></span></div>
+        ${R.ok?`<div class="srow"><div class="grow"><b>用手機連線</b><span>手機登入同一個 Tailscale 帳號後，掃 QR code 或開網址</span></div><button class="btn s" onclick="showRemote()">顯示 QR code</button></div>
+          <div class="srow"><div class="grow"><b>網址</b><span>${esc(R.url)}</span></div><button class="btn s" onclick="copyText('${esc(R.url)}')">複製</button></div>`
+          :''}
+        <details style="margin-top:10px" ${R.ok?'':'open'}><summary class="sm"><b>安裝與設定教學</b></summary><div class="note" style="margin-top:8px">
+          1. 這台電腦安裝 Tailscale：<a href="https://tailscale.com/download/windows" target="_blank" rel="noopener">tailscale.com/download/windows</a>，安裝後用 Google、Microsoft 或 Apple 帳號登入（免費方案就夠用）。<br>
+          2. 手機到 App Store 或 Google Play 安裝 Tailscale，登入<b>同一個帳號</b>。<br>
+          3. 開管理後台 <a href="https://login.tailscale.com/admin/dns" target="_blank" rel="noopener">login.tailscale.com/admin/dns</a>：確認 MagicDNS 是開的，再按 Enable HTTPS（HTTPS Certificates）。<br>
+          4. 回到這頁把「開啟遠端連線」打勾，狀態變成「已開啟」後，用手機掃 QR code 或開網址。<br>
+          5. 之後手機要連 TACO 時，先確認手機的 Tailscale 是連線狀態。</div></details></div>`,
+      backup: (()=>{ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {}, st = C.state || {db:{}, code:{}};
+        const local = ['127.0.0.1','localhost'].includes(location.hostname);
+        return `<div class="card mb"><h2>🗄 資料庫備份（複製到另一個資料夾）</h2>
+        <div class="muted sm mb">把分析結果、點名資料、問答索引、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。</div>
+        <div class="hint">可以選雲端同步資料夾，例如 Google 雲端硬碟的 <b>G:\\我的雲端硬碟\\TACO備份</b>（也可以直接把路徑貼進下面的欄位）。注意雲端空間要夠，而且檔案很多，第一次同步上雲端會花很久。</div>
+        <label class="f">備份資料夾</label>
+        <div class="row" style="gap:8px"><input type="text" id="bkFolder" value="${esc(D.folder||'')}" placeholder="例如 D:\\TACO備份" class="grow">
+          ${local?'<button class="btn s" onclick="bkPick()">瀏覽…</button>':''}</div>
+        ${local?'':'<div class="hint">遠端操作時請直接輸入那台電腦上的完整路徑；「瀏覽」按鈕只有在 TACO 那台電腦上開網頁才有。</div>'}
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="bkSkip" ${D.skip_frames?'checked':''}> 略過關鍵畫面截圖（備份小很多、檔案少很多）</label>
+        <div class="hint">截圖佔備份的大部分空間。略過後摘要、逐字稿、點名資料都還在，只是還原後影片頁看不到畫面截圖。</div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="bkAuto" ${D.auto?'checked':''}> 每天自動備份</label>
+        <div class="row" style="gap:8px;align-items:center"><span class="muted sm">時間</span><input type="time" id="bkTime" value="${esc(D.time||'03:30')}" style="width:auto"></div>
+        <div class="hint">電腦當時沒開的話，下次開啟 TACO 會自動補做。</div>
+        <div class="btns" style="justify-content:flex-start"><button class="btn" onclick="bkSave('db')">儲存設定</button>
+          <button class="btn pri" id="bkBtn_db" ${st.db.running?'disabled':''} onclick="bkRun('db')">${st.db.running?'備份中…':'立即開始備份'}</button>
+          ${st.db.running?'<button class="btn" onclick="bkStop()">停止備份</button>':''}</div>
+        <div class="srow" style="margin-top:10px" id="bkStat_db">${bkStatHtml('db')}</div></div>
+      <div class="card mb"><h2>☁ 程式碼備份（GitHub）</h2>
+        <div class="muted sm mb">只上傳程式碼和安裝檔（約幾 MB）。追蹤頻道清單、分析資料、問答索引、Telegram 金鑰、這台電腦的專屬設定都不會上傳。</div>
+        <label class="f">GitHub 倉庫網址</label>
+        <input type="text" id="ghRepo" value="${esc(G.repo||'')}" placeholder="https://github.com/你的帳號/倉庫名稱">
+        <div class="hint">先到 github.com 建立一個空的倉庫（不要勾選建立 README），把網址貼到這裡。沒填的話只會存在本機的版本紀錄。第一次上傳會在這台電腦跳出 GitHub 登入視窗。</div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="ghAuto" ${G.auto?'checked':''}> 每天自動備份</label>
+        <div class="row" style="gap:8px;align-items:center"><span class="muted sm">時間</span><input type="time" id="ghTime" value="${esc(G.time||'03:00')}" style="width:auto"></div>
+        <div class="hint">電腦當時沒開的話，下次開啟 TACO 會自動補上傳。</div>
+        <div class="btns" style="justify-content:flex-start"><button class="btn" onclick="bkSave('code')">儲存設定</button>
+          <button class="btn pri" id="bkBtn_code" ${st.code.running?'disabled':''} onclick="bkRun('code')">${st.code.running?'備份中…':'立即備份'}</button></div>
+        <div class="srow" style="margin-top:10px" id="bkStat_code">${bkStatHtml('code')}</div>
+        ${(G.check||[]).length?`<div class="note" style="margin-top:8px"><b>安裝檔需要更新：</b><br>${G.check.map(esc).join('<br>')}</div>`:''}</div>
+      <div class="card"><h2>🔑 機密資料清單</h2>
+        <div class="muted sm">金鑰、token 這類資料（目前 ${C.secrets_count??0} 項）會自動整理在專案最上層的 <b>${esc(C.secrets_file||'機密資料.txt')}</b>。這個檔案不會上傳到 GitHub，但會跟著資料庫備份複製到備份資料夾；換電腦時照著它重新填。內容有變動時會自動更新。</div></div>`; })(),
+      system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🔌 埠號</h2>
+        <div class="muted sm mb">TACO 網頁介面使用的埠號。跟其他程式衝突時才需要改；改完要從系統匣結束 TACO 再重新開啟才會生效，網址和遠端網址的埠號也會跟著變。</div>
+        <div class="row" style="gap:8px;align-items:center"><input type="number" id="cfgPort" min="1024" max="65535" value="${C.port||8765}" style="width:120px">
+          <button class="btn" onclick="cfgSave({port:+$('#cfgPort').value}, '已儲存，重新啟動 TACO 後生效')">儲存</button>
+          <span class="muted sm">目前使用中：${C.running_port||location.port||''}</span></div></div>
+      <div class="card"><h2>🛟 自動重開</h2>
+        <div class="muted sm mb">TACO 意外停掉時（視窗被關、程式當掉），每 3 分鐘檢查一次，沒回應就自動重新開啟，避免錯過早上的新集數。</div>
+        <label class="chk"><input type="checkbox" id="wdOn" ${W.enabled!==false?'checked':''} onchange="wdSet(this.checked)"> 開啟自動重開</label>
+        <div class="hint">想手動結束 TACO、又不希望它幾分鐘後自己開回來，請先把這裡關掉。</div>
+        ${W.log?.length?`<label class="f">最近紀錄</label><div class="muted sm">${W.log.map(esc).join('<br>')}</div>`:'<div class="muted sm" style="margin-top:8px">目前還沒有自動重開過。</div>'}</div>`; })(),
+      storage: `<div class="card"><h2>💾 儲存空間</h2>
+        <div class="srow"><div class="grow"><b>輸出資料夾</b><span>output\\&lt;頻道&gt;\\&lt;影片標題&gt;\\；報告在 output\\報告\\&lt;分類&gt;\\</span></div><button class="btn s" onclick="revealOut()">開啟</button></div>
+        <div class="srow"><div class="grow"><b>分析完刪除影片檔</b><span>只保留分析結果（總結、筆記、逐字稿、關鍵畫面）</span></div><span class="chip ok">開啟中</span></div>
+        <div class="srow"><div class="grow"><b>本地模型閒置自動卸載</b><span>Ollama 模型超過 2 分鐘沒用就釋放顯示卡記憶體</span></div><span class="chip ok">開啟中</span></div>
+        <div class="srow"><div class="grow"><b>已分析影片</b><span>${S.videos.length} 支・日報 ${S.reps.filter(r=>!isWeek(r)).length} 份・週報 ${S.reps.filter(isWeek).length} 份</span></div></div></div>`,
+      modules: `<div class="card"><h2>🧱 功能模組</h2><div class="mods">
+        <div class="mod"><span class="ic">🎬</span><b>影片拆解</b><p>YouTube / IG / TikTok / 本機影片：逐字稿、畫面、筆記、總結</p><span class="chip ok">已啟用</span></div>
+        <div class="mod"><span class="ic">▶</span><b>YouTube 頻道追蹤</b><p>定時檢查新影片，可排除會員、略過 Shorts、等直播結束</p><span class="chip ok">已啟用</span></div>
+        <div class="mod"><span class="ic">📊</span><b>分類每日報告</b><p>依發布日期整合、保留舊版並列出版本差異</p><span class="chip ok">已啟用</span></div>
+        <div class="mod"><span class="ic">🎙</span><b>Podcast 追蹤</b><p>Apple Podcasts / Spotify / RSS 節目，有新集數自動下載音檔分析</p><span class="chip ok">已啟用</span></div>
+        <div class="mod"><span class="ic">📘</span><b>Facebook 追蹤</b><p>追蹤用戶或粉絲專頁的新貼文 / 影片</p><span class="chip">規劃中</span></div>
+        <div class="mod"><span class="ic">💬</span><b>影片 / 報告問答</b><p>跨影片、Podcast、報告提問，回答附時間點出處</p><span class="chip ok">已啟用</span></div>
+        <div class="mod"><span class="ic">📨</span><b>報告推送</b><p>每日報告送到 LINE / Telegram / Email</p><span class="chip">規劃中</span></div></div></div>`,
+      about: `<div class="card"><h2>ℹ 關於</h2><div class="muted sm">TACO（Track · Analyze · Condense · Organize）：追蹤頻道、拆解影片與 Podcast、整理成日報週報、問答與推送，全部在本機執行。<br>
+        語音辨識 faster-whisper、本地模型 Ollama、影片下載 yt-dlp、拆解 claude-real-video。<br>
+        Ollama：${S.opts?.ollama_ok?'已連線（'+(S.opts.ollama_models||[]).length+' 個模型）':'未連線'}・Claude Code：${S.opts?.claude_ok?'可用':'未安裝'}・Codex：${S.opts?.codex_ok?'可用':'未安裝'}</div></div>`,
+    }[sec];
+    return `<div class="phead"><div><h1>設定</h1></div></div>
+    <div class="setgrid"><div class="setnav">${secs.map(([k,n])=>`<button class="nav ${k===sec?'on':''}" onclick="go('settings','${k}')">${n}</button>`).join('')}</div>
+      <div>${body}</div></div>`;
+  },
+  after(){ cfgWatch(); }});
+// 設定頁的備份／埠號／遠端設定：每次進到設定頁、切回這個分頁都向伺服器重新讀取，避免畫面停在舊的設定。
+// 使用者改了還沒儲存的欄位不會被蓋掉；備份進行中只更新進度那一列。
+function bkStatHtml(kind){ const C = S.cfg || {}, c = (kind==='db'?C.db_backup:C.code_backup) || {}, st = (C.state||{})[kind] || {};
+  const mins = st.running && st.started ? Math.max(0, Math.round((Date.now()/1000 - st.started)/60)) : 0;
+  return `<div class="grow"><b>${st.running?'進行中':'上次備份'}</b><span>${st.running?esc((st.stage||'準備中')+(mins?`（已 ${mins} 分鐘）`:'')):c.last?esc(c.last+'　'+(c.last_result||'')):'還沒備份過'}</span></div>`; }
+function bkDirty(){ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {};
+  const pairs = [['#bkFolder', D.folder||''], ['#bkSkip', !!D.skip_frames], ['#bkAuto', !!D.auto], ['#bkTime', D.time||'03:30'],
+    ['#ghRepo', G.repo||''], ['#ghAuto', !!G.auto], ['#ghTime', G.time||'03:00'], ['#cfgPort', String(C.port||8765)]];
+  return pairs.some(([sel, v]) => { const el = $(sel); if(!el) return false; return (el.type==='checkbox' ? el.checked : el.value.trim()) !== v; }); }
+let cfgT = 0, cfgBusy = false, cfgTimer = null;
+async function cfgWatch(force){
+  if(cfgBusy || (!force && Date.now() - cfgT < 2000)) return; cfgBusy = true;
+  try{ const old = S.cfg, c = await api('/api/config'); cfgT = Date.now();
+    const key = x => JSON.stringify({...x, state:null}), wasRun = k => !!old?.state?.[k]?.running, isRun = k => !!c.state?.[k]?.running;
+    const settingsChanged = !old || key(old) !== key(c), finished = ['db','code'].filter(k => wasRun(k) && !isRun(k)),
+      started = ['db','code'].filter(k => old && !wasRun(k) && isRun(k));
+    const dirty = bkDirty();           // 要在換掉 S.cfg 之前比（跟畫面當初顯示的值比）
+    S.cfg = c;
+    if(curModule().id === 'settings'){
+      const typing = document.activeElement?.matches?.('input,textarea,select');
+      if((settingsChanged || finished.length || started.length) && !dirty && !typing) render();
+      else ['db','code'].forEach(k => { const el = $('#bkStat_'+k), b = $('#bkBtn_'+k); if(el) el.innerHTML = bkStatHtml(k);
+        if(b){ b.disabled = isRun(k); b.textContent = isRun(k) ? '備份中…' : (k==='db'?'立即開始備份':'立即備份'); } });
+      finished.forEach(k => toast((k==='db'?'資料庫備份：':'程式碼備份：') + ((k==='db'?c.db_backup:c.code_backup).last_result||'結束')));
+      clearTimeout(cfgTimer);
+      if(isRun('db') || isRun('code')) cfgTimer = setTimeout(()=>cfgWatch(true), 3000);
+    }
+  }catch{} finally{ cfgBusy = false; }
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && curModule().id==='settings') cfgWatch(true); });
+window.addEventListener('focus', () => { if(curModule().id==='settings') cfgWatch(); });
+window.revealOut = async () => { try{ await post('/api/output/reveal'); toast('已在檔案總管開啟'); }catch(e){ toast(e.message); } };
+window.setDefaultPreset = async id => { S.presets.default = id; await post('/api/presets', S.presets).catch(e=>toast(e.message)); render(); };
+window.editPreset = id => {
+  const p = id ? presetById(id) : {id:'', name:'', icon:'✎', settings:{...(defPreset()?.settings||{})}};
+  modal(`<h3>${id?'編輯設定檔':'新增設定檔'}</h3>
+    <div class="row"><div style="width:70px"><label class="f">圖示</label><input type="text" id="pIcon" value="${esc(p.icon||'')}" maxlength="2"></div>
+      <div class="grow"><label class="f">名稱</label><input type="text" id="pName" value="${esc(p.name)}" placeholder="例如：英文影片"></div></div>
+    ${fieldsHtml(p.settings)}
+    <div class="btns">${id&&S.presets.presets.length>1?`<button class="btn danger" style="margin-right:auto" onclick="delPreset('${id}')">刪除</button>`:''}
+      <button class="btn" onclick="closeModal()">取消</button><button class="btn pri" onclick="savePreset('${id||''}')">儲存</button></div>`);
+  $('#mbox').style.maxWidth = '640px'; wireFields(p.settings);
+};
+window.savePreset = async id => {
+  const name = $('#pName').value.trim(); if(!name) return toast('請輸入名稱');
+  const data = {name, icon:$('#pIcon').value.trim(), settings:readFields()};
+  if(id) Object.assign(presetById(id), data); else S.presets.presets.push({id:'p'+Date.now().toString(36), ...data});
+  try{ await post('/api/presets', S.presets); }catch(e){ return toast(e.message); }
+  closeModal(); $('#mbox').style.maxWidth=''; toast('已儲存設定檔'); render();
+};
+window.delPreset = async id => {
+  if(!confirm('刪除這個設定檔？')) return;
+  S.presets.presets = S.presets.presets.filter(p=>p.id!==id);
+  if(S.presets.default===id) S.presets.default = S.presets.presets[0].id;
+  await post('/api/presets', S.presets).catch(e=>toast(e.message)); closeModal(); $('#mbox').style.maxWidth=''; render();
+};
+window.showRemote = async () => {
+  const r = await loadRemote(); renderRail();
+  const here = location.hostname.endsWith('.ts.net');
+  modal(r.ok ? `<div style="text-align:center"><h3>📱 遠端連線（Tailscale）</h3>
+    <div class="muted sm">${here ? '你現在就是透過 Tailscale 遠端連線。' : '手機或筆電登入同一個 Tailscale 帳號後，掃描或開啟這個網址：'}</div>
+    <img class="qr" src="/api/remote/qr.svg?t=${Date.now()}" alt="QR code"><div class="url">${esc(r.url)}</div></div>
+    <ol class="muted sm" style="padding-left:20px"><li>手機 / 筆電安裝 Tailscale App，登入跟這台電腦同一個帳號</li><li>確認 Tailscale 是「已連線」</li>
+      <li>掃 QR code 或開上面的網址（只有你的 tailnet 裝置能連，不對外公開）</li><li>這台電腦要開著，系統匣有 T 圖示</li></ol>
+    <div class="btns"><button class="btn" onclick="copyText('${esc(r.url)}')">複製網址</button><button class="btn pri" onclick="closeModal()">關閉</button></div>`
+  : `<h3>遠端連線尚未就緒</h3><div class="url err">${esc(r.error||'未知原因')}</div>
+    <ol class="muted sm" style="padding-left:20px"><li>確認這台電腦已安裝並登入 Tailscale</li><li>Tailscale 管理後台需開啟 MagicDNS 與 HTTPS Certificates</li><li>處理好後，從系統匣結束程式再重新開啟</li></ol>
+    <div class="btns"><button class="btn pri" onclick="closeModal()">關閉</button></div>`);
+};
+
+// ---------------------------------------------------------------- 介面自動更新
+// 手機從背景切回來時，如果介面已更新就自動重新載入（正在輸入時不打擾）
+let UI_VER = null;
+async function checkVersion(){
+  try{ const v = (await api('/api/version')).ui;
+    if(UI_VER === null){ UI_VER = v; return; }
+    const typing = ['INPUT','TEXTAREA'].includes(document.activeElement?.tagName) && document.activeElement.value;
+    if(v !== UI_VER && !typing && !$('#modal').classList.contains('show')) location.reload();
+  }catch{}
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ checkVersion(); loadJobs(); loadWatch(); loadStatus(); } });
+window.addEventListener('pageshow', e => { if(e.persisted){ checkVersion(); loadJobs(); } });
+
+// ---------------------------------------------------------------- 啟動
+(async () => {
+  checkVersion();
+  if(location.hash === '#remote'){ history.replaceState(null,'','#home'); setTimeout(showRemote, 300); }
+  parseHash();
+  render();
+  const [o] = await Promise.all([api('/api/options').catch(()=>null), loadPresets(), loadStatus(), loadRemote()]);
+  S.opts = o;
+  try{ const r = await api('/api/jobs?limit=' + S.jobLimit); S.jobs = r.jobs; S.q = r; }catch{}
+  S.jobs.filter(j=>j.status==='done').forEach(j=>notified.add(j.id));
+  loadBackfill(); setInterval(loadBackfill, 300000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) loadJobs(); });
+  await Promise.all([loadVideos(), loadReports(), loadWatch()]);
+  render();
+  loadJobs();
+  setInterval(loadStatus, 30000);
+})();
+</script>
+</body>
+</html>

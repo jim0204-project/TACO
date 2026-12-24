@@ -1,0 +1,154 @@
+{
+ "說明": "TACO 需要的外部程式、模型與套件。安裝腳本（安裝/install.ps1）和檢查腳本（安裝/檢查清單.py）都讀這個檔。程式多用了新的外部程式或模型時，要在這裡補上。",
+ "python": {
+  "最低": "3.11",
+  "最高": "3.13",
+  "建議": "3.11"
+ },
+ "程式": [
+  {
+   "id": "python",
+   "名稱": "Python 3.11",
+   "必要": true,
+   "指令": [
+    "py",
+    "python"
+   ],
+   "winget": "Python.Python.3.11",
+   "網址": "https://www.python.org/downloads/windows/",
+   "用途": "TACO 本身是 Python 程式。"
+  },
+  {
+   "id": "git",
+   "名稱": "Git",
+   "必要": false,
+   "指令": [
+    "git"
+   ],
+   "winget": "Git.Git",
+   "網址": "https://git-scm.com/download/win",
+   "用途": "之後更新 TACO、把程式碼備份到 GitHub 要用。不裝也能執行。"
+  },
+  {
+   "id": "ffmpeg",
+   "名稱": "FFmpeg",
+   "必要": true,
+   "指令": [
+    "ffmpeg",
+    "ffprobe"
+   ],
+   "winget": "Gyan.FFmpeg",
+   "網址": "https://www.gyan.dev/ffmpeg/builds/",
+   "用途": "處理影片和聲音（轉檔、抽畫面）。"
+  },
+  {
+   "id": "ollama",
+   "名稱": "Ollama",
+   "必要": true,
+   "指令": [
+    "ollama"
+   ],
+   "winget": "Ollama.Ollama",
+   "路徑": [
+    "%LOCALAPPDATA%\\Programs\\Ollama\\ollama.exe"
+   ],
+   "網址": "https://ollama.com/download/windows",
+   "用途": "在本機執行 AI 模型，用來整理摘要和點名紀錄。"
+  },
+  {
+   "id": "tailscale",
+   "名稱": "Tailscale",
+   "必要": false,
+   "指令": [
+    "tailscale"
+   ],
+   "winget": "Tailscale.Tailscale",
+   "路徑": [
+    "%ProgramFiles%\\Tailscale\\tailscale.exe"
+   ],
+   "網址": "https://tailscale.com/download/windows",
+   "用途": "遠端連線：出門在外用手機開 TACO。不需要遠端操作就不用裝。"
+  },
+  {
+   "id": "claude",
+   "名稱": "Claude Code",
+   "必要": false,
+   "指令": [
+    "claude"
+   ],
+   "winget": "Anthropic.ClaudeCode",
+   "網址": "https://claude.com/claude-code",
+   "用途": "選用：分析設定可以改用 Claude 寫摘要（需要 Claude 訂閱）。"
+  },
+  {
+   "id": "codex",
+   "名稱": "Codex CLI",
+   "必要": false,
+   "指令": [
+    "codex"
+   ],
+   "winget": "OpenAI.Codex",
+   "網址": "https://developers.openai.com/codex/cli",
+   "用途": "選用：分析設定可以改用 Codex 寫摘要（需要 ChatGPT 訂閱）。"
+  }
+ ],
+ "Windows內建": [
+  "powershell",
+  "robocopy",
+  "taskkill",
+  "schtasks",
+  "explorer.exe",
+  "explorer",
+  "winget",
+  "where",
+  "cmd",
+  "clip"
+ ],
+ "隨套件安裝": [
+  "yt-dlp",
+  "crv",
+  "tva_crv.exe",
+  "crv.exe"
+ ],
+ "模型": [
+  {
+   "名稱": "qwen3:14b",
+   "大小GB": 9.3,
+   "必要": true,
+   "用途": "摘要、點名紀錄、判斷是否跟市場有關（預設模型）。"
+  },
+  {
+   "名稱": "qwen2.5vl:7b",
+   "大小GB": 6.0,
+   "必要": false,
+   "用途": "描述影片畫面。談話節目用不到，可以不裝。"
+  },
+  {
+   "名稱": "bge-m3",
+   "大小GB": 1.2,
+   "必要": false,
+   "用途": "問答功能的搜尋索引。不用問答就不必裝。"
+  }
+ ],
+ "程式裡出現但不需要安裝的模型名稱": [
+  "qwen3-vl:8b",
+  "qwen3",
+  "qwen3-coder:30b",
+  "gpt-oss:20b",
+  "qwen3-14b-64k",
+  "gemma3"
+ ],
+ "顯示卡": {
+  "建議記憶體GB": 12,
+  "說明": "建議 NVIDIA 顯示卡、記憶體 12 GB 以上。沒有的話語音辨識和本機模型會改用 CPU，可以跑但慢很多；也可以改用 Claude Code 或 Codex 寫摘要。"
+ },
+ "套件對照": {
+  "PIL": "pillow",
+  "yaml": "PyYAML",
+  "opencc": "opencc-python-reimplemented",
+  "yt_dlp": "yt-dlp",
+  "faster_whisper": "faster-whisper",
+  "claude_real_video": "claude-real-video",
+  "Cryptodome": "pycryptodomex"
+ }
+}

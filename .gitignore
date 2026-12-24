@@ -1,0 +1,36 @@
+# 環境與快取
+.venv/
+__pycache__/
+.claude/
+# 分析結果、下載暫存、索引（很大，而且是資料不是程式）
+output/
+uploads/
+_已移除_YouTube版/
+*.sqlite
+# 執行狀態與紀錄
+queue.json
+queue.json.*
+ask_history.json
+watchdog.json
+data/failed.json
+*.log
+# 含 Telegram 金鑰，絕對不能進版本庫
+push.json
+# 舊版備份
+_備份/
+icon_bak/
+# 這台電腦自己的設定與狀態（換電腦由安裝腳本重新產生）
+config.json
+config.json.tmp
+watch.json
+watch.tmp
+data/excluded.json
+TACO.lnk
+# 機密資料清單（自動產生，只留在本機）
+機密資料.txt
+機密資料.tmp
+# 個人的追蹤清單、補做計畫、設計草圖（只留在本機）
+設定備份/
+data/mentions_plan.json
+docs/手機底部選單_模擬圖.png
+tva_refdata_update.py.停用

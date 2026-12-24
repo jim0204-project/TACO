@@ -400,6 +400,22 @@ def save_settings(patch: dict) -> dict:
         if new.get("auto", cur[key]["auto"]) and (new.get("time", cur[key]["time"]) != cur[key]["time"] or not cur[key]["auto"]):
             new["last_auto_day"] = due_day(t, -1)   # 剛開啟或剛改時間：從下一個時間點開始算
         out[key] = new
+    if isinstance(patch.get("quiet"), dict):   # 不跑分析的時段
+        q = patch["quiet"]
+        new = {k: bool(q[k]) for k in ("enabled", "skip_holidays") if k in q}
+        for k in ("from", "to"):
+            if k in q:
+                new[k] = config.valid_time(q[k], "")
+                if not new[k]:
+                    raise ValueError("時間格式不對，應該像 05:50")
+        if "days" in q:
+            new["days"] = sorted({int(d) for d in q["days"] if 0 <= int(d) <= 6})
+        full = cur["personal"]["quiet"] | new
+        if full["enabled"] and not full["days"]:
+            raise ValueError("請至少選一天")
+        if full["enabled"] and full["from"] == full["to"]:
+            raise ValueError("開始和結束時間不能一樣")
+        out["personal"] = {"quiet": new}
     if "port" in patch:
         port = int(patch["port"])
         if not 1024 <= port <= 65535:

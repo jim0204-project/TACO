@@ -417,7 +417,7 @@ function renderTabbar(cur, n, r){
     + `<div class="st" onclick="document.body.classList.remove('more');showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`);
   const pct = r ? Math.round((r.progress||0)*100) : 0;
   setH($('#minibar'), (r || n) && at !== 'queue' ? `<div class="ring" style="background:conic-gradient(var(--accent) 0 ${pct}%,var(--line) ${pct}% 100%)"><i>${r?pct+'%':'⏸'}</i></div>
-    <div class="t"><b>${S.status.paused?'⏸ 已暫停':r?'分析中':'準備中'}</b><span>${r?esc(jobName(r)):'排隊中'}</span></div>${n>1||!r?`<div class="q">排隊 ${r?n-1:n}</div>`:''}` : '');
+    <div class="t"><b>${S.status.paused?'⏸ 已暫停':r?'分析中':S.status.quiet?'🌙 不分析時段':'準備中'}</b><span>${r?esc(jobName(r)):'排隊中'}</span></div>${n>1||!r?`<div class="q">排隊 ${r?n-1:n}</div>`:''}` : '');
 }
 function renderRail(){
   const groups = {};
@@ -434,7 +434,7 @@ function renderRail(){
     ${r ? `<div class="mini" onclick="go('queue')"><div class="row"><b>${S.status.paused?'⏸ 已暫停（做完這支就停）':'分析中'}</b><span class="faint" style="margin-left:auto">${n>1?`還有 ${n-1} 支`:''}</span></div>
       <div class="pbar" style="margin:6px 0 4px"><i style="width:${Math.round(r.progress*100)}%"></i></div>
       <div class="ell muted">${esc(jobName(r))}</div><div class="ell faint">${esc(r.stage)}</div></div>`
-      : n ? `<div class="mini" onclick="go('queue')"><b>${S.status.paused?'⏸ 佇列已暫停':'準備中'}</b><div class="faint">排隊 ${n} 支</div></div>` : ''}
+      : n ? `<div class="mini" onclick="go('queue')"><b>${S.status.paused?'⏸ 佇列已暫停':S.status.quiet?'🌙 不分析時段':'準備中'}</b><div class="faint">排隊 ${n} 支</div></div>` : ''}
     <div class="status" onclick="showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`;
 }
 
@@ -634,7 +634,7 @@ register({id:'home', name:'總覽', icon:'🏠', group:'main', live:['jobs','vid
       <button class="btn pri" onclick="quickGo()">開始分析</button>
     </div>
     <div class="grid g4 kpis mb">
-      <div class="card kpi" onclick="go('queue')"><div class="l">佇列</div><div class="n">${qCount()} 支</div><div class="s">${S.status.paused?'⏸ 已暫停':r?'分析中':'閒置'}${nQ?`・排隊 ${nQ}`:''}${S.q.failed?`・<span style="color:var(--err)">失敗 ${S.q.failed}</span>`:''}</div></div>
+      <div class="card kpi" onclick="go('queue')"><div class="l">佇列</div><div class="n">${qCount()} 支</div><div class="s">${S.status.paused?'⏸ 已暫停':r?'分析中':S.status.quiet?'🌙 不分析時段':'閒置'}${nQ?`・排隊 ${nQ}`:''}${S.q.failed?`・<span style="color:var(--err)">失敗 ${S.q.failed}</span>`:''}</div></div>
       <div class="card kpi" onclick="go('library')"><div class="l">今天發布的追蹤影片</div><div class="n">${VL?todayVids.length+' 支':'…'}</div><div class="s">${VL?'已分析完成':'讀取中'}</div></div>
       <div class="card kpi" onclick="go('watch')"><div class="l">追蹤中</div><div class="n">${S.watch.channels.length} 個頻道</div><div class="s">${S.watch.categories.length} 個分類・每 ${S.watch.interval_min} 分鐘檢查</div></div>
       <div class="card kpi" onclick="go('library')"><div class="l">已分析影片</div><div class="n">${VL?S.videos.length:'…'}</div><div class="s">${VL?`最近 7 天 +${week}`:'讀取中'}</div></div>
@@ -642,7 +642,7 @@ register({id:'home', name:'總覽', icon:'🏠', group:'main', live:['jobs','vid
     <div class="grid g2">
       <div class="card"><h2>⏳ 正在分析<a class="more" onclick="go('queue')">看佇列 →</a></h2>
         ${r ? `<div class="row"><div class="grow"><div class="ell"><b>${esc(jobName(r))}</b></div><div class="muted sm ell">${esc(r.stage)}</div>
-          <div class="pbar" style="margin-top:6px"><i style="width:${Math.round(r.progress*100)}%"></i></div></div></div>` : `<div class="muted sm">${S.status.paused?'佇列已暫停':'目前沒有進行中的工作'}</div>`}
+          <div class="pbar" style="margin-top:6px"><i style="width:${Math.round(r.progress*100)}%"></i></div></div></div>` : `<div class="muted sm">${S.status.paused?'佇列已暫停':S.status.quiet?`🌙 現在是不分析時段（${esc(S.status.quiet)}），結束後自動繼續`:'目前沒有進行中的工作'}</div>`}
         ${pend.length ? `<div class="list" style="margin-top:10px">${pend.slice(0,3).map(j=>`<div class="it"><span class="grow ell">${esc(jobName(j))}</span><span class="faint sm">第 ${j.position} 個</span></div>`).join('')}
           ${nQ>3?`<div class="it faint sm">…還有 ${nQ-3} 支</div>`:''}</div>` : ''}</div>
       ${!anyRep && bf ? `<div class="card"><h2>⏪ 舊集數回補<a class="more" onclick="go('watch')">各頻道進度 →</a></h2>
@@ -775,7 +775,7 @@ register({id:'queue', name:'佇列', icon:'⏳', group:'main', live:['jobs'], ba
     <div class="phead"><div><h1>佇列</h1><div class="sub">${r?'進行中 1・':''}排隊 ${nQ}${S.status.paused?'・<b style="color:var(--warn)">已暫停</b>':''}</div></div>
       <div class="right"><button class="btn" onclick="togglePause()">${S.status.paused?'▶ 繼續佇列':'⏸ 暫停佇列'}</button>
         ${done.length+bad.length?`<button class="btn" onclick="clearDone()">清除已完成</button>`:''}</div></div>
-    ${S.status.paused?`<div class="note mb">佇列已暫停：進行中的那支會做完，排隊的影片會停在原位，按「繼續佇列」才會往下做。</div>`:''}
+    ${S.status.paused?`<div class="note mb">佇列已暫停：進行中的那支會做完，排隊的影片會停在原位，按「繼續佇列」才會往下做。</div>`:S.status.quiet?`<div class="note mb">🌙 現在是不分析時段（${esc(S.status.quiet)}），結束後自動繼續。可以到「設定 → 執行時段」修改。</div>`:''}
     <div class="tabs" id="qTabs"><button data-t="active" class="${QTAB==='active'?'on':''}">進行中與排隊（${qCount()}）</button>
       <button data-t="done" class="${QTAB==='done'?'on':''}">已完成（${done.length}）</button><button data-t="bad" class="${QTAB==='bad'?'on':''}">失敗 / 取消（${Math.max(S.q.failed||0, failed.length) + bad.filter(j=>j.status==='cancelled').length}）</button></div>
     ${QTAB==='active' ? `${r?jobCard(r):''}
@@ -1546,6 +1546,10 @@ window.pushFind = async () => {
 };
 window.cfgSave = async (patch, msg) => { try{ S.cfg = await post('/api/config', patch); toast(msg||'已儲存'); }catch(e){ toast(e.message); }
   render(); if('remote_enabled' in patch) setTimeout(async()=>{ await loadRemote(); render(); }, 6000); };
+window.qPick = days => { for(let i=0;i<7;i++) $('#qD'+i).checked = days.includes(i); };
+window.quietSave = async () => { const days = [0,1,2,3,4,5,6].filter(i => $('#qD'+i).checked);
+  try{ S.cfg = await post('/api/config', {quiet:{enabled:$('#qOn').checked, days, from:$('#qFrom').value, to:$('#qTo').value, skip_holidays:$('#qHol').checked}});
+    S.status = await api('/api/status'); toast('已儲存，馬上生效'); render(); }catch(e){ toast(e.message); } };
 window.bkSave = async kind => { const patch = kind==='db'
     ? {db_backup:{folder:$('#bkFolder').value.trim(), skip_frames:$('#bkSkip').checked, auto:$('#bkAuto').checked, time:$('#bkTime').value||'03:30'}}
     : {code_backup:{repo:$('#ghRepo').value.trim(), auto:$('#ghAuto').checked, time:$('#ghTime').value||'03:00'}};
@@ -1575,7 +1579,7 @@ window.glossApply = async () => {
 };
 register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
   render(sec){
-    const secs = [['presets','分析設定檔'],['glossary','詞彙表'],['push','報告推送'],['remote','遠端連線'],['backup','備份'],['system','系統'],['storage','儲存空間'],['modules','功能模組'],['about','關於']];
+    const secs = [['presets','分析設定檔'],['glossary','詞彙表'],['push','報告推送'],['quiet','執行時段'],['remote','遠端連線'],['backup','備份'],['system','系統'],['storage','儲存空間'],['modules','功能模組'],['about','關於']];
     sec = secs.some(s=>s[0]===sec) ? sec : 'presets';
     const R = S.rem || {};
     const body = {
@@ -1658,6 +1662,20 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
         ${(G.check||[]).length?`<div class="note" style="margin-top:8px"><b>安裝檔需要更新：</b><br>${G.check.map(esc).join('<br>')}</div>`:''}</div>
       <div class="card"><h2>🔑 機密資料清單</h2>
         <div class="muted sm">金鑰、token 這類資料（目前 ${C.secrets_count??0} 項）會自動整理在專案最上層的 <b>${esc(C.secrets_file||'機密資料.txt')}</b>。這個檔案不會上傳到 GitHub，但會跟著資料庫備份複製到備份資料夾；換電腦時照著它重新填。內容有變動時會自動更新。</div></div>`; })(),
+      quiet: (()=>{ const C = S.cfg || {}, Q = C.quiet || {}, M = C.market || {}, ds = Q.days || [0,1,2,3,4,5,6]; return `<div class="card"><h2>🌙 不跑分析的時段</h2>
+        <div class="muted sm mb">預設全天都會分析。想在固定時段把顯示卡讓給遊戲或其他程式，就在這裡設定；時段一到會暫停佇列，結束後自動繼續。</div>
+        <label class="chk"><input type="checkbox" id="qOn" ${Q.enabled?'checked':''}> 在下面的時段暫停分析</label>
+        <label class="f">星期</label>
+        <div class="row" style="gap:6px 14px;flex-wrap:wrap;align-items:center">${[...'一二三四五六日'].map((d,i)=>`<label class="chk"><input type="checkbox" id="qD${i}" ${ds.includes(i)?'checked':''}> ${d}</label>`).join('')}
+          <button class="btn s" onclick="qPick([0,1,2,3,4,5,6])">每天</button><button class="btn s" onclick="qPick([0,1,2,3,4])">平日</button><button class="btn s" onclick="qPick([5,6])">週末</button></div>
+        <label class="f">時段</label>
+        <div class="row" style="gap:8px;align-items:center"><input type="time" id="qFrom" value="${esc(Q.from||'05:50')}" style="width:auto"><span class="muted sm">到</span><input type="time" id="qTo" value="${esc(Q.to||'07:50')}" style="width:auto"></div>
+        <div class="hint">可以跨午夜，例如 22:00 到 06:00，星期以開始的那天為準。</div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="qHol" ${Q.skip_holidays?'checked':''}> 台股休市日不暫停（週末、國定假日照常分析）</label>
+        <div class="hint">今天台股${M.open_today?'有開市':'休市'}。休市日資料到 ${esc(M.until||'')} 為止，之後只會認得週末；颱風等臨時休市不會自動知道。</div>
+        <div class="note" style="margin-top:10px">如果存檔時正好在時段內，進行中的那一集會中斷，時段結束後從頭重做。</div>
+        <div class="btns" style="justify-content:flex-start"><button class="btn pri" onclick="quietSave()">儲存設定</button></div>
+        <div class="srow" style="margin-top:10px"><div class="grow"><b>目前狀態</b><span>${S.status.quiet?`暫停中（${esc(S.status.quiet)}）`:Q.enabled?'已設定，現在不在暫停時段':'全天都會分析'}</span></div></div></div>`; })(),
       system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🔌 埠號</h2>
         <div class="muted sm mb">TACO 網頁介面使用的埠號。跟其他程式衝突時才需要改；改完要從系統匣結束 TACO 再重新開啟才會生效，網址和遠端網址的埠號也會跟著變。</div>
         <div class="row" style="gap:8px;align-items:center"><input type="number" id="cfgPort" min="1024" max="65535" value="${C.port||8765}" style="width:120px">
@@ -1695,9 +1713,11 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
 function bkStatHtml(kind){ const C = S.cfg || {}, c = (kind==='db'?C.db_backup:C.code_backup) || {}, st = (C.state||{})[kind] || {};
   const mins = st.running && st.started ? Math.max(0, Math.round((Date.now()/1000 - st.started)/60)) : 0;
   return `<div class="grow"><b>${st.running?'進行中':'上次備份'}</b><span>${st.running?esc((st.stage||'準備中')+(mins?`（已 ${mins} 分鐘）`:'')):c.last?esc(c.last+'　'+(c.last_result||'')):'還沒備份過'}</span></div>`; }
-function bkDirty(){ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {};
+function bkDirty(){ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {}, Q = C.quiet || {};
   const pairs = [['#bkFolder', D.folder||''], ['#bkSkip', !!D.skip_frames], ['#bkAuto', !!D.auto], ['#bkTime', D.time||'03:30'],
-    ['#ghRepo', G.repo||''], ['#ghAuto', !!G.auto], ['#ghTime', G.time||'03:00'], ['#cfgPort', String(C.port||8765)]];
+    ['#ghRepo', G.repo||''], ['#ghAuto', !!G.auto], ['#ghTime', G.time||'03:00'], ['#cfgPort', String(C.port||8765)],
+    ['#qOn', !!Q.enabled], ['#qFrom', Q.from||'05:50'], ['#qTo', Q.to||'07:50'], ['#qHol', !!Q.skip_holidays],
+    ...[0,1,2,3,4,5,6].map(i => ['#qD'+i, (Q.days||[0,1,2,3,4,5,6]).includes(i)])];
   return pairs.some(([sel, v]) => { const el = $(sel); if(!el) return false; return (el.type==='checkbox' ? el.checked : el.value.trim()) !== v; }); }
 let cfgT = 0, cfgBusy = false, cfgTimer = null;
 async function cfgWatch(force){

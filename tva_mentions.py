@@ -966,11 +966,18 @@ def _status_dir(cat_name: str = "股票") -> Path:
     return report.cat_dir(cat_name) / DIR
 
 
+def is_trading_day(day: str) -> bool:
+    """台股這天有沒有開市；交易日資料沒涵蓋的日期只看是不是平日"""
+    days, a, b = trading_days()
+    return day in days if a <= day <= b else time.strptime(day, "%Y-%m-%d").tm_wday < 5
+
+
 def quiet_text() -> str:
     q = config.personal("quiet")
     if not q["enabled"]:
         return "無"
-    return f"{q['from']}–{q['to']}" + (f"（{q['reason']}）" if q["reason"] else "")
+    days = "" if len(set(q["days"])) == 7 else "每週" + "、".join("一二三四五六日"[d] for d in sorted(set(q["days"]))) + " "
+    return f"{days}{q['from']}–{q['to']}" + ("，台股休市日不暫停" if q["skip_holidays"] else "") + (f"（{q['reason']}）" if q["reason"] else "")
 
 
 def status_snapshot(cat_name: str = "股票") -> dict:

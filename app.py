@@ -429,7 +429,7 @@ def _worker_loop() -> None:
 
 # ------------------------------------------------------------------ 每日暫停時段
 # 每天暫停佇列、讓出本機模型的時段：在 config.json 的 personal.quiet，預設關閉
-QUIET_STATE = {"paused_day": "", "resumed_day": ""}
+QUIET_STATE = {"on": False}
 LAST_MENTION = {"title": "", "t": 0.0}
 
 
@@ -437,18 +437,28 @@ def quiet_cfg() -> dict:
     return config.personal("quiet")
 
 
+def quiet_at(c: dict, t: float) -> bool:
+    """t 這個時間要不要暫停。跨午夜的時段（例如 22:00–06:00）算在開始的那一天：星期和休市日都看那天"""
+    hm, a, b = time.strftime("%H:%M", time.localtime(t)), c["from"], c["to"]
+    if not c["enabled"] or not (a <= hm < b if a < b else hm >= a or hm < b):
+        return False
+    if a > b and hm < b:
+        t -= 86400
+    lt = time.localtime(t)
+    return lt.tm_wday in c["days"] and not (c["skip_holidays"] and not mentions.is_trading_day(time.strftime("%Y-%m-%d", lt)))
+
+
 def in_quiet() -> bool:
-    c = quiet_cfg()
-    return bool(c["enabled"]) and c["from"] <= time.strftime("%H:%M") < c["to"]
+    return quiet_at(quiet_cfg(), time.time())
 
 
 def quiet_guard() -> None:
     """到了暫停時段：中斷正在跑的工作（放回佇列最前面）、卸載本機模型、回報點名進度；時段結束自動繼續"""
     while True:
         try:
-            today = time.strftime("%Y-%m-%d")
-            if in_quiet() and QUIET_STATE["paused_day"] != today:
-                QUIET_STATE["paused_day"] = today
+            now = in_quiet()
+            if now and not QUIET_STATE["on"]:
+                QUIET_STATE["on"] = True
                 with QLOCK:
                     for jid in list(RUNNING):
                         job = JOBS.get(jid)
@@ -472,8 +482,8 @@ def quiet_guard() -> None:
                         push.send(html.escape(msg))
                 except Exception as e:
                     logline(f"quiet push failed: {e}")
-            elif not in_quiet() and QUIET_STATE["paused_day"] == today and QUIET_STATE["resumed_day"] != today:
-                QUIET_STATE["resumed_day"] = today
+            elif not now and QUIET_STATE["on"]:
+                QUIET_STATE["on"] = False
                 logline("quiet end: 佇列繼續")
                 with QLOCK:
                     QLOCK.notify_all()
@@ -1155,7 +1165,9 @@ def clear_finished(body: dict) -> dict:
 
 
 def config_view() -> dict:
-    return backup.public() | {"running_port": PORT}
+    q, today = quiet_cfg(), time.strftime("%Y-%m-%d")
+    return backup.public() | {"running_port": PORT, "quiet": {k: q[k] for k in ("enabled", "days", "from", "to", "skip_holidays")},
+                              "market": {"open_today": mentions.is_trading_day(today), "until": mentions.trading_days()[2]}}
 
 
 def save_config(body: dict) -> dict:
@@ -1242,7 +1254,7 @@ GET_JSON = {   # 網址 → 回傳內容
     "/api/failed": failed_view,
     "/api/backfill/status": lambda: next(iter(backfill_status().values()), {}),
     "/api/watch": watch.public,
-    "/api/status": lambda: {"paused": PAUSED, "remote": REMOTE.get("ok", False)},
+    "/api/status": lambda: {"paused": PAUSED, "remote": REMOTE.get("ok", False), "quiet": f"{quiet_cfg()['from']}–{quiet_cfg()['to']}" if in_quiet() else ""},
     "/api/presets": load_presets,
     "/api/glossary": core.load_glossary,
     "/api/push": push.public,

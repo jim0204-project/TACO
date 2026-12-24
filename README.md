@@ -6,17 +6,18 @@
 
 ## 安裝到新電腦
 
-1. 取得程式碼：到 GitHub 倉庫頁按 Code → Download ZIP 解壓縮，或用 `git clone`。
-2. 雙擊 **`安裝TACO.bat`**。它會：
+1. 下載 **`下載並安裝TACO.bat`** 這一個檔案，雙擊執行。它會問你要裝在哪個資料夾，從 GitHub 下載最新版，不需要 Git 或 GitHub 帳號。
+   （也可以按 Code → Download ZIP 解壓縮，再雙擊裡面的 `安裝TACO.bat`。）
+2. 下載後會自動開始安裝：
    - 檢查需要的程式（Python、FFmpeg、Ollama；選用的 Git、Tailscale、Claude Code、Codex），缺的可以選「自動安裝」或「給我下載網址」
    - 建立獨立的 Python 環境並安裝套件
    - 詢問要下載哪些 AI 模型
    - 讓你決定埠號（預設 8765）
    - 說明 Tailscale 是什麼、怎麼設定，由你決定要不要開遠端連線
-   - 詢問 GitHub 倉庫網址（程式碼備份用），可以直接按 Enter 跳過，之後到「設定 → 備份」再填
+   - 詢問你自己的 GitHub 倉庫網址（只有想自己改程式的人才需要），直接按 Enter 跳過就好
    - 建立啟動捷徑，可選「當掉自動重開」
 3. 只想看這台電腦缺什麼：在終端機執行 `安裝TACO.bat -CheckOnly`。
-4. 之後要更新程式：雙擊 **`更新TACO.bat`**（需要 Git）。
+4. 之後要更新程式：雙擊 **`更新TACO.bat`**（不需要 Git；分析結果、設定和自己的詞彙表都會保留）。
 
 金鑰類資料（例如 Telegram 推送）不會上傳到 GitHub，要照舊電腦的 `機密資料.txt` 重新填。
 分析資料（`output` 資料夾、`ask_index.sqlite`）不在 GitHub 上，要從資料庫備份複製回來。

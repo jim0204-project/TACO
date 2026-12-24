@@ -267,6 +267,34 @@ def _txt(p: subprocess.CompletedProcess) -> str:
     return (p.stdout + p.stderr).decode("utf-8", "replace").strip()
 
 
+# 倉庫可能是公開的：上傳＝發布，所以先檢查
+CODE_EXT = {".py", ".pyw", ".bat", ".ps1", ".html", ".css", ".js", ".md"}   # 新檔案只有這些類型會自動上傳
+LEAKS = [("金鑰", re.compile(r"\b\d{8,10}:AA[\w-]{30,}|sk-ant-[\w-]{10,}|\bgh[pousr]_\w{30,}|github_pat_\w{20,}|BEGIN [A-Z ]*PRIVATE KEY")),
+         ("電子郵件", re.compile(r"[\w.+-]+@(?!users\.noreply\.|example\.|anthropic\.com)[\w-]+\.(?:com|net|org|tw|io)\b", re.I)),
+         ("Tailscale 網址", re.compile(r"[\w-]+\.tail[0-9a-f]{4,}\.ts\.net", re.I)),
+         ("Windows 使用者資料夾", re.compile(r"[A-Z]:[\\/]+Users[\\/]+(?!Public|<|%|\{)[\w.-]+", re.I))]
+
+
+def find_leaks(names: list[str], root: Path = HERE) -> list[str]:
+    """檢查要上傳的檔案內容有沒有金鑰或個人資料；回傳「檔名（哪一類）」，不含內容本身"""
+    values = [it["value"] for it in find_secrets() if len(it["value"]) >= 6]
+    out = []
+    for n in names:
+        try:
+            raw = (root / n).read_bytes()
+        except OSError:
+            continue   # 這次是刪除
+        if b"\0" in raw[:8000]:
+            continue   # 圖片等二進位檔
+        text = raw.decode("utf-8", "replace")
+        kinds = [k for k, rx in LEAKS if rx.search(text)]
+        if any(v in text for v in values):
+            kinds.append("專案裡存的機密資料")
+        if kinds:
+            out.append(f"{n}（{'、'.join(kinds)}）")
+    return out
+
+
 def install_check() -> list[str]:
     """程式用到、但安裝清單沒列的套件或外部程式（有的話要更新安裝檔）"""
     try:
@@ -299,6 +327,15 @@ def run_code_backup(auto: bool = False) -> dict:
         if bad:
             _git("reset", "-q", "--", *bad)
             raise RuntimeError(f"偵測到機密檔案差點被提交，已停止：{bad}")
+        added = _git("diff", "--cached", "--name-only", "--diff-filter=A").stdout.decode("utf-8", "replace").split("\n")
+        held = [n for n in added if n.strip() and Path(n).suffix.lower() not in CODE_EXT]
+        if held:   # 不是程式碼的新檔案不自動上傳，要的話自己 git add 並提交
+            _git("reset", "-q", "--", *held)
+            staged = [n for n in staged if n not in held]
+        leaks = find_leaks(staged)
+        if leaks:
+            _git("reset", "-q")
+            raise RuntimeError("沒有上傳，這些檔案裡有個人資料：" + "、".join(leaks[:8]))
         msg = "沒有變動"
         if staged:
             c = _git("commit", "-q", "-m", f"自動備份 {_now()}（{len(staged)} 個檔案）")
@@ -321,6 +358,8 @@ def run_code_backup(auto: bool = False) -> dict:
             msg += "，已上傳到 GitHub"
         else:
             msg += "（只存在本機，還沒設定 GitHub 倉庫網址）"
+        if held:
+            msg += "；這些新檔案不是程式碼，沒有上傳：" + "、".join(held[:5]) + ("…" if len(held) > 5 else "")
         result, ok = "完成：" + msg, True
     except Exception as e:
         result = f"失敗：{e}"

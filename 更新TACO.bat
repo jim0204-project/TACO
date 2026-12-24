@@ -1,9 +1,4 @@
 @echo off
-rem Update TACO: pull the latest code from GitHub, then install any new Python packages.
+rem Update TACO to the latest version from GitHub. Works with or without Git.
 cd /d "%~dp0"
-git pull
-if errorlevel 1 (echo. & echo git pull failed. Check the message above. & pause & exit /b 1)
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
-echo.
-echo Done. Quit TACO from the system tray and start it again.
-pause
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0get-taco.ps1" -Update & exit /b

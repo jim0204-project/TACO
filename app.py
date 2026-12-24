@@ -189,6 +189,23 @@ def on_job_failed(job: core.Job) -> None:
         save_failed()
 
 
+def retry_mentions(job: core.Job) -> None:
+    """總結已完成、但點名紀錄沒寫完：晚點只重做點名（不重新下載、不重寫總結），排在前面第 6 個；再失敗就記進失敗清單"""
+    st = job.settings
+    d = core.video_dir(job.video_id)
+    info = core.ensure_video_info(d) if d else {}
+    again = new_job(core.Settings(source=mentions.PREFIX + job.video_id, label=f"點名｜{info.get('channel', '')}",
+                                  display_name=f"點名紀錄｜{info.get('title') or job.title}（自動重做）", attempt=1,
+                                  backfill=st.backfill, priority=st.priority, backend=st.backend, model=st.model, effort=st.effort),
+                    f"點名紀錄沒寫完（{job.mentions_error[:80]}），自動重做一次")
+    with QLOCK:
+        JOBS[again.id] = again
+        PENDING.insert(min(5, len(PENDING)), again.id)
+        save_queue()
+        QLOCK.notify_all()
+    logline(f"mentions retry {job.id} -> {again.id}: {job.mentions_error[:80]}")
+
+
 def on_job_done(job: core.Job) -> None:
     key = job_key(job.settings)
     with QLOCK:
@@ -384,6 +401,11 @@ def _worker_loop() -> None:
                     threading.Thread(target=auto_push, args=(job.video_id.removeprefix(report.PREFIX),), daemon=True).start()
             elif job.status == "done" and not is_mentions:
                 notify("影片分析完成", job.title or job.settings.display_name or job.video_id)
+            if job.status == "done" and job.mentions_error:
+                try:
+                    retry_mentions(job)
+                except Exception as e:
+                    logline(f"mentions retry failed: {e}")
             if job.status == "done" and not is_report:
                 try:
                     channel_done_check(job, is_mentions)

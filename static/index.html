@@ -786,7 +786,7 @@ register({id:'queue', name:'佇列', icon:'⏳', group:'main', live:['jobs'], ba
       ${!qCount()?`<div class="empty"><b>佇列是空的</b><button class="btn pri" onclick="go('new')">＋ 新增分析</button></div>`:''}`
     : QTAB==='done' ? (done.map(jobCard).join('') || '<div class="empty">還沒有完成的工作（只顯示這次開啟程式後的紀錄）</div>')
     : `${failed.length?`<div class="card mb"><h2>✕ 失敗清單（${failed.length}）<span class="more"><button class="btn s pri" onclick="failedAct('requeue','')">全部重新排入</button></span></h2>
-        <div class="hint">暫時性的錯誤（逾時、顯示卡記憶體不足、拆解工具當掉）會先自動重試一次；重試還是失敗、或抓不到聲音的集數會留在這裡。</div>
+        <div class="hint">暫時性的錯誤（逾時、AI 的回答寫不完、顯示卡記憶體不足、拆解工具當掉）會先自動重試一次；重試還是失敗、或抓不到聲音的集數會留在這裡。</div>
         <div class="list">${failed.map(f=>`<div class="it"><div class="grow"><div class="ell">${esc(f.label||f.key)}</div><div class="faint sm ell">${esc(f.time||'')}・${esc(f.error||'')}</div></div>
           <button class="btn s ghost" onclick="failedAct('requeue','${esc(f.key)}')">重排</button><button class="btn s ghost" onclick="failedAct('remove','${esc(f.key)}')">不再處理</button></div>`).join('')}</div></div>`:''}
       ${bad.filter(j=>!failed.length||j.status==='cancelled').map(jobCard).join('') || (failed.length?'':'<div class="empty">沒有失敗的工作</div>')}`}`;

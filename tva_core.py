@@ -441,6 +441,10 @@ class Cancelled(Exception):
     pass
 
 
+class Unfinished(RuntimeError):
+    """本地模型的回答寫到長度上限還沒寫完，重做一次也一樣：寫到一半的內容不採用"""
+
+
 # ------------------------------------------------------------------ settings
 @dataclass
 class Settings:
@@ -468,6 +472,28 @@ class Settings:
 
 
 # ------------------------------------------------------------------ ollama
+# 本地模型一次回答的長度上限（token）。正常的回答 99.9% 在 7,500 以內；沒有上限的話，模型偶爾會一直重複同樣的話，
+# 寫滿 30 分鐘才被中斷，這段時間顯示卡都被佔住。寫到上限（約 2 分半）還沒寫完就當作沒完成：馬上重做一次，再不行就算失敗。
+MAX_ANSWER = 10000
+MAX_CAPTION = 800      # 一張畫面的描述（正常不到 300 字）
+
+
+def ollama_answer(payload: dict, limit: int, check=None, note=None) -> str:
+    """問本地模型並拿回完整的回答；寫到長度上限還沒寫完就重做一次，還是不行就丟出 Unfinished"""
+    for again in (False, True):
+        if check:
+            check()
+        opts = {**payload["options"], "num_predict": limit}
+        if again:   # 換個寫法，避開剛才那個一直重複的迴圈
+            opts.update(temperature=0.6, repeat_penalty=1.1)
+        res = _post("/api/chat", {**payload, "options": opts})
+        if res.get("done_reason") != "length":
+            return strip_think(res["message"]["content"])
+        if note and not again:
+            note("AI 的回答寫到長度上限還沒寫完（多半是一直重複同樣的話），重做一次")
+    raise Unfinished(f"AI 的回答寫到長度上限（{limit:,}）還沒寫完，重做一次也一樣")
+
+
 def _post(path: str, payload: dict, timeout: int = 1800) -> dict:
     req = urllib.request.Request(OLLAMA_HOST + path, data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
@@ -537,16 +563,18 @@ class LLM:
             "stream": False, "think": self.st.effort == "deep", "keep_alive": KEEP_ALIVE,
             "options": {"num_ctx": num_ctx, "temperature": 0.3},
         }
+        # 「深入」會先寫思考過程，也算在長度裡，所以放寬一倍
+        limit = min(MAX_ANSWER * (2 if payload["think"] else 1), num_ctx)
+        say = lambda msg: self.job.say("  " + msg)
         try:
-            res = _post("/api/chat", payload)
+            return ollama_answer(payload, limit, self.job.check, say)
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")
             if "think" in body.lower():
                 payload.pop("think")
-                res = _post("/api/chat", payload)
+                return ollama_answer(payload, limit, self.job.check, say)
             else:
                 raise RuntimeError(f"Ollama 錯誤 {e.code}: {body}") from e
-        return strip_think(res["message"]["content"])
 
     def _run_cli(self, cmd: list[str], prompt: str, outfile: Path | None = None) -> str:
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -607,6 +635,7 @@ class Job:
     title: str = ""
     error: str = ""
     created: float = field(default_factory=time.time)
+    mentions_error: str = ""        # 總結已完成、但點名紀錄沒寫完的原因（app.py 會另外排一個只補點名的工作）
     procs: list = field(default_factory=list, repr=False)
     cancel_flag: threading.Event = field(default_factory=threading.Event, repr=False)
 
@@ -934,7 +963,7 @@ def translate_segments(job: Job, llm: LLM, segs: list[dict], p0: float, p1: floa
         src = "\n".join(f"{bi * batch + i}|{s['text'].strip()}" for i, s in enumerate(part))
         try:
             res = llm.chat(TRANSLATE_SYS, src)
-        except Cancelled:
+        except (Cancelled, Unfinished):
             raise
         except Exception as e:
             job.say(f"  此段翻譯失敗：{e}")
@@ -978,13 +1007,15 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
         img = base64.b64encode((fp(out, "frames") / f["file"]).read_bytes()).decode()
         prompt = "描述這張影片畫面。" + (f"（此刻旁白：「{near}」）" if near else "")
         try:
-            res = _post("/api/chat", {
+            text = ollama_answer({
                 "model": model, "stream": False, "keep_alive": KEEP_ALIVE,
                 "messages": [{"role": "system", "content": VISION_SYS},
                              {"role": "user", "content": prompt, "images": [img]}],
-                "options": {"num_ctx": 4096, "temperature": 0.2}})
-            text = to_trad(strip_think(res["message"]["content"]).replace("\n", " "), phrases=False)
-        except Exception as e:
+                "options": {"num_ctx": 4096, "temperature": 0.2}}, MAX_CAPTION, job.check)
+            text = to_trad(text.replace("\n", " "), phrases=False)
+        except Cancelled:
+            raise
+        except Exception as e:   # 一張畫面描述不出來：略過那一張，不影響整支影片
             text = f"(無法描述：{e})"
         caps.append({"file": f["file"], "t": t, "caption": text})
         cache_f.write_text(json.dumps({"model": model, "captions": caps}, ensure_ascii=False,
@@ -1322,6 +1353,8 @@ def run_job(job: Job) -> None:
             except Cancelled:
                 raise
             except Exception as e:
+                if isinstance(e, Unfinished):
+                    job.mentions_error = str(e)
                 job.say(f"點名紀錄產生失敗：{e}")
         mb = delete_video_files(out)
         if mb:

@@ -1408,6 +1408,12 @@ def main() -> None:
     except Exception as e:
         logline(f"secrets file error: {e}")
     threading.Thread(target=backup.scheduler, daemon=True, name="backup-scheduler").start()
+    try:   # 一定要在佇列開始跑之前
+        n, size = core.clean_leftovers()
+        if n:
+            logline(f"cleaned {n} leftover temp files ({size / 1048576:.0f} MB)")
+    except Exception as e:
+        logline(f"clean leftovers failed: {e}")
     load_failed()
     restore_queue()
     threading.Thread(target=worker, daemon=True).start()

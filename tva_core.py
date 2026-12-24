@@ -342,6 +342,32 @@ def video_dirs() -> list[Path]:
     return found
 
 
+TEMP_AUDIO = re.compile(r"(audio|ra)_[0-9a-f]{10}([_.].*)?")   # prepare_audio、recover_audio 產生的檔名（audio_／ra_＋工作 id）
+TEMP_MEDIA = {".mp4", ".webm", ".mkv", ".m4a", ".mp3", ".wav", ".part", ".ytdl"}
+
+
+def clean_leftovers() -> tuple[int, int]:
+    """刪掉分析到一半被中斷而留下的暫存影音檔，回傳（個數, bytes）。只能在還沒開始跑佇列時呼叫。
+    只刪：uploads 裡程式自己命名的音檔、output 影片資料夾裡的 source*.影音檔 和 audio.wav。使用者上傳的檔案不碰。"""
+    up = HERE / "uploads"
+    found = [f for f in up.iterdir() if TEMP_AUDIO.fullmatch(f.name)] if up.exists() else []
+    for d in video_dirs():
+        found += [f for f in d.iterdir() if f.name == "audio.wav" or (f.name.startswith("source.") and f.suffix.lower() in TEMP_MEDIA)]
+    n = size = 0
+    for f in found:
+        try:
+            if f.is_dir():   # ra_<id>_out：補抓聲音時的暫存輸出
+                shutil.rmtree(f)
+            else:
+                b = f.stat().st_size
+                f.unlink()
+                size += b
+            n += 1
+        except OSError:
+            pass   # 還被其他程式開著：下次啟動再清
+    return n, size
+
+
 def video_dir(vid: str) -> Path | None:
     """把網頁傳來的影片 ID 轉回資料夾，並確認不會跑出 output 之外"""
     d = (OUTPUT / vid).resolve()

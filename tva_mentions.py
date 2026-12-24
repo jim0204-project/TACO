@@ -112,7 +112,7 @@ def us_tickers() -> dict:
     global _us
     if _us is None:
         try:
-            _us = json.loads((DATA / "us_tickers.json").read_text(encoding="utf-8"))["tickers"]
+            _us = core.read_json(DATA / "us_tickers.json")["tickers"]
         except Exception:
             _us = {}
     return _us
@@ -148,7 +148,7 @@ def trading_days() -> tuple[set, str, str]:
     global _cal
     if _cal is None:
         try:
-            c = json.loads((DATA / "tw_calendar.json").read_text(encoding="utf-8"))
+            c = core.read_json(DATA / "tw_calendar.json")
             _cal = (set(c["trading_days"]), c["from"], c["to"])
         except Exception:
             _cal = (set(), "9999", "0000")
@@ -202,7 +202,7 @@ def alias_table() -> dict:
     except OSError:
         return {"tw": {}, "us": {}, "other": {}, "not_company": set(), "people": set()}
     if _alias["mtime"] != mt:
-        d = json.loads(ALIAS_FILE.read_text(encoding="utf-8"))
+        d = core.read_json(ALIAS_FILE)
         _alias["data"] = {
             "tw": {norm(k): v for k, v in d.get("tw", {}).items()},
             "us": {norm(k): v for k, v in d.get("us", {}).items()},
@@ -787,7 +787,7 @@ def save_episode(cat_name: str, date: str, entry: dict) -> Path:
     f = day_file(cat_name, date)
     with LOCK:
         f.parent.mkdir(parents=True, exist_ok=True)
-        prev = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        prev = core.read_json(f) if f.exists() else None
         version = (prev.get("版本", 1) + 1) if prev else 1
         if prev:
             od = f.parent / OLD
@@ -812,7 +812,7 @@ def remove_episode(d: Path, cat: dict) -> bool:
     with LOCK:
         if not f.exists():
             return False
-        prev = json.loads(f.read_text(encoding="utf-8"))
+        prev = core.read_json(f)
         eps = [e for e in prev.get("集數", []) if e.get("id") != vid]
         if len(eps) == len(prev.get("集數", [])):
             return False
@@ -846,8 +846,7 @@ PREFIX = "mentions:"
 
 def run_job(job) -> None:
     """佇列工作 mentions:<影片 id>：用本機保留的逐字稿補產生點名紀錄（不重新轉錄、不重寫摘要與日報）"""
-    job.status = "running"
-    try:
+    with core.job_guard(job):
         vid = job.settings.source[len(PREFIX):]
         d = core.video_dir(vid)
         if not d or not core.fp(d, "result.json").exists():
@@ -863,8 +862,8 @@ def run_job(job) -> None:
         segs = []
         tf = core.fp(d, "transcript.json")
         if tf.exists():
-            segs = json.loads(tf.read_text(encoding="utf-8")).get("segments", [])
-        result = json.loads(core.fp(d, "result.json").read_text(encoding="utf-8"))
+            segs = core.read_json(tf).get("segments", [])
+        result = core.read_json(core.fp(d, "result.json"))
         if not segs:
             segs = result.get("segments", [])
         if not segs:
@@ -882,13 +881,6 @@ def run_job(job) -> None:
         job.status = "done"
         job.say(f"點名 {st['點名']} 筆（代號無法辨識 {st['代號無法辨識']}、未通過出處核對而捨棄 {st['AI 列出但未通過出處核對']}）"
                 f"｜業配：{entry['業配或付費合作']} → {f.relative_to(core.OUTPUT)}", "完成", 1.0)
-    except core.Cancelled:
-        job.status = "cancelled"
-        job.say("已取消", "已取消")
-    except Exception as e:
-        job.status = "error"
-        job.error = str(e)
-        job.say(f"錯誤：{e}", "發生錯誤")
 
 
 # ------------------------------------------------------------------ 依頻道彙整、進度
@@ -900,7 +892,7 @@ def _all_episodes(cat_name: str = "股票") -> list[dict]:
     eps = []
     for f in sorted(d.glob("????-??-??.json")):
         try:
-            eps += json.loads(f.read_text(encoding="utf-8")).get("集數", [])
+            eps += core.read_json(f).get("集數", [])
         except Exception:
             pass
     return eps
@@ -942,7 +934,7 @@ def export_channel(channel: str, cat_name: str = "股票") -> Path | None:
 def progress_text(last: dict | None = None) -> str:
     """補點名進度：第幾集／總集數、各頻道完成數、最後完成的一集"""
     try:
-        plan = json.loads(PLAN_FILE.read_text(encoding="utf-8"))
+        plan = core.read_json(PLAN_FILE)
     except Exception:
         return ""
     have = {e.get("id") for e in _all_episodes(plan.get("category", "股票"))}
@@ -985,7 +977,7 @@ def status_snapshot(cat_name: str = "股票") -> dict:
     eps = _all_episodes(cat_name)
     have = {e.get("id") for e in eps}
     try:
-        plan = json.loads(PLAN_FILE.read_text(encoding="utf-8"))
+        plan = core.read_json(PLAN_FILE)
     except Exception:
         plan = {"channels": {}}
     chans = {}
@@ -1022,7 +1014,7 @@ def write_status(event: str = "", cat_name: str = "股票") -> dict:
         f = d / STATUS_NAME
         old = {}
         try:
-            old = json.loads(f.read_text(encoding="utf-8"))
+            old = core.read_json(f)
         except Exception:
             pass
         st = status_snapshot(cat_name)
@@ -1036,7 +1028,7 @@ def write_status(event: str = "", cat_name: str = "股票") -> dict:
         if event and config.personal("outbox"):
             ob = d / OUTBOX_NAME
             try:
-                box = json.loads(ob.read_text(encoding="utf-8"))
+                box = core.read_json(ob)
             except Exception:
                 box = []
             box.append({"時間": st["更新時間"], "事件": event, "進度": f"{st['回補進度']['已完成']}/{st['回補進度']['總數']}",

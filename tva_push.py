@@ -31,14 +31,13 @@ SECTIONS = [
     ("conclusion", "一句話結論", ("一句話結論",)),
     ("updates", "本版更新（重新產生時）", ("本版更新",)),
 ]
-SECTION_KEYS = [k for k, _, _ in SECTIONS] + ["link"]
 DEFAULT_SECTIONS = ["overview", "conclusion", "link"]
 
 
 # ------------------------------------------------------------------ 設定
 def load() -> dict:
     try:
-        d = json.loads(FILE.read_text(encoding="utf-8"))
+        d = core.read_json(FILE)
     except Exception:
         d = {}
     tg = d.get("telegram") or {}
@@ -184,7 +183,7 @@ def push_report(rid: str, base_url: str = "", manual: bool = False) -> dict:
     p = report.report_path(rid)
     if not p or not p.exists():
         return {"sent": False, "reason": "找不到這份報告"}
-    r = json.loads(p.read_text(encoding="utf-8"))
+    r = core.read_json(p)
     cat = watch.get_cat(r.get("category_id", "")) or {}
     weekly = report.is_week(p.stem)
     if not manual:

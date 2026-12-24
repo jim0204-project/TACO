@@ -19,12 +19,17 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Callable
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "output"
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def write_atomic(path: Path, text: str) -> None:
@@ -97,7 +102,7 @@ DEFAULT_GLOSSARY = {
 
 def load_glossary() -> dict:
     try:
-        g = json.loads(GLOSSARY_FILE.read_text(encoding="utf-8"))
+        g = read_json(GLOSSARY_FILE)
     except Exception:
         g = DEFAULT_GLOSSARY
         write_atomic(GLOSSARY_FILE, json.dumps(g, ensure_ascii=False, indent=1))
@@ -352,7 +357,7 @@ def find_video_dir(key: str) -> Path | None:
         mf = fp(d, "meta.json")
         if mf.exists():
             try:
-                if json.loads(mf.read_text(encoding="utf-8")).get("key") == key:
+                if read_json(mf).get("key") == key:
                     return d
             except Exception:
                 pass
@@ -374,7 +379,7 @@ def resolve_out_dir(st: "Settings", job: "Job | None" = None) -> tuple[Path, dic
     old = find_video_dir(key)
     if is_url and not meta and old:  # 讀不到標題就沿用原本的資料夾
         mf = fp(old, "meta.json")
-        info = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {"key": key}
+        info = read_json(mf) if mf.exists() else {"key": key}
         return old, info
     if meta:
         ch = safe_name(meta.get("channel", ""), 40) or OTHER_DIR
@@ -603,6 +608,26 @@ class Job:
                 "title": self.title, "error": self.error, "created": self.created, "log": self.log[-40:]}
 
 
+@contextmanager
+def job_guard(job: Job):
+    """包住一個佇列工作：開始時標成進行中；取消、排除、出錯時設定狀態和訊息，不讓例外跑出去"""
+    job.status = "running"
+    try:
+        yield
+    except Cancelled:
+        job.status = "cancelled"
+        job.say("已取消", "已取消")
+    except Exception as e:
+        if type(e).__name__ == "Excluded":  # 跟分類主題無關：不分析
+            job.status = "cancelled"
+            job.error = f"已排除（跟交易市場無關）：{e}"
+            job.say(job.error, "已排除")
+        else:
+            job.status = "error"
+            job.error = str(e)
+            job.say(f"錯誤：{e}", "發生錯誤")
+
+
 def kill_tree(p: subprocess.Popen) -> None:
     if p.poll() is not None:
         return
@@ -620,6 +645,30 @@ def find_crv() -> list[str]:
         return [str(py), str(HERE / "tva_crv.py")]  # 包一層：把詞彙表當成 Whisper 的 hotwords
     exe = HERE / ".venv" / "Scripts" / "crv.exe"
     return [str(exe)] if exe.exists() else ["crv"]
+
+
+def crv_env(st: "Settings") -> dict:
+    """讓 crv 用本專案 .venv 裡最新的 yt-dlp / deno，而不是系統上舊版的 yt-dlp；中文時帶入詞彙表"""
+    return dict(os.environ, HF_HUB_DISABLE_SYMLINKS_WARNING="1", PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1",
+                PATH=str(HERE / ".venv" / "Scripts") + os.pathsep + os.environ.get("PATH", ""),
+                TVA_HOTWORDS=" ".join(load_glossary()["terms"]) if st.lang in ("zh", "auto", "") else "")
+
+
+def download_audio(st: "Settings", out_tmpl: str, *extra: str) -> subprocess.CompletedProcess:
+    """用 yt-dlp 只下載原始語言的音軌"""
+    exe = HERE / ".venv" / "Scripts" / "yt-dlp.exe"
+    ck = ["--cookies-from-browser", st.cookies_browser] if st.cookies_browser else []
+    return subprocess.run([str(exe) if exe.exists() else "yt-dlp", *ck, "--no-playlist", "--no-warnings", *extra,
+                           "-f", "ba[format_note*=original]/ba/b", "-o", out_tmpl, st.source],
+                          capture_output=True, creationflags=NO_WINDOW, timeout=3600)
+
+
+def wrap_black_video(src: str, vid: Path, audio_map: str) -> subprocess.CompletedProcess:
+    """把音檔包成 1 fps 黑畫面的影片，拆解工具才能辨識語音"""
+    return subprocess.run([shutil.which("ffmpeg") or "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                           "-f", "lavfi", "-i", "color=c=black:s=320x180:r=1", "-i", src, "-map", "0:v", "-map", audio_map,
+                           "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-c:a", "aac", "-b:a", "96k",
+                           "-shortest", str(vid)], capture_output=True, creationflags=NO_WINDOW)
 
 
 def _watch_crv(job: Job, out: Path, done: threading.Event) -> None:
@@ -653,7 +702,7 @@ def run_crv(job: Job, out: Path) -> None:
     localize_files(out)  # 舊資料夾可能還是英文檔名
     pfile = fp(out, "crv_params.json")
     if fp(out, "frames.json").exists() and not st.redo and pfile.exists() \
-            and json.loads(pfile.read_text(encoding="utf-8")) == params:
+            and read_json(pfile) == params:
         job.say("沿用之前的拆解結果（相同來源與辨識設定）", "拆解影片", 0.35)
         return
     audio = is_audio(st)
@@ -676,12 +725,7 @@ def run_crv(job: Job, out: Path) -> None:
     if re.match(r"https?://", src):
         # 抽幀只用 640px 寬，不必下載 1080p/4K 原檔
         cmd += ["--yt-dlp-arg=-S", "--yt-dlp-arg=res:720"]
-    # 讓 crv 用本專案 .venv 裡最新的 yt-dlp / deno，而不是系統上舊版的 yt-dlp
-    scripts = str(HERE / ".venv" / "Scripts")
-    env = dict(os.environ, HF_HUB_DISABLE_SYMLINKS_WARNING="1", PYTHONIOENCODING="utf-8",
-               PYTHONUNBUFFERED="1", PATH=scripts + os.pathsep + os.environ.get("PATH", ""),
-               TVA_HOTWORDS=" ".join(load_glossary()["terms"]) if st.lang in ("zh", "auto", "") else "")
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=crv_env(st),
                          creationflags=NO_WINDOW)
     job.procs.append(p)
     done_flag = threading.Event()
@@ -715,11 +759,8 @@ def recover_audio(job: Job, out: Path) -> bool:
     base = tmpdir / f"ra_{job.id}"
     tmp_files: list[Path] = []
     job.say("拆解結果沒有聲音：改成只下載音軌，重新做語音辨識", "補抓聲音", 0.34)
-    exe = HERE / ".venv" / "Scripts" / "yt-dlp.exe"
-    ck = ["--cookies-from-browser", st.cookies_browser] if st.cookies_browser else []
-    p = subprocess.run([str(exe) if exe.exists() else "yt-dlp", *ck, "--no-playlist", "--no-warnings", "-f", "ba[format_note*=original]/ba/b",
-                        "-o", str(base) + ".%(ext)s", st.source], capture_output=True, creationflags=NO_WINDOW, timeout=3600)
-    got = [f for f in tmpdir.glob(base.name + ".*")]
+    p = download_audio(st, str(base) + ".%(ext)s")
+    got = list(tmpdir.glob(base.name + ".*"))
     tmp_files += got
     tmp = tmpdir / f"ra_{job.id}_out"
     try:
@@ -728,24 +769,16 @@ def recover_audio(job: Job, out: Path) -> bool:
             return False
         vid = base.with_name(base.name + "_v.mp4")
         tmp_files.append(vid)
-        ff = shutil.which("ffmpeg") or "ffmpeg"
-        q = subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=1",
-                            "-i", str(got[0]), "-map", "0:v", "-map", "1:a:0", "-c:v", "libx264", "-preset", "ultrafast",
-                            "-tune", "stillimage", "-c:a", "aac", "-b:a", "96k", "-shortest", str(vid)],
-                           capture_output=True, creationflags=NO_WINDOW)
+        q = wrap_black_video(str(got[0]), vid, "1:a:0")
         if q.returncode != 0 or not vid.exists():
             job.say("下載到的檔案也沒有聲音")
             return False
         cmd = find_crv() + [str(vid), "-o", str(tmp), "--whisper-model", st.whisper, "--lang", st.lang,
                             "--fps-floor", "36000", "--max-frames", "3", "--overwrite"]
-        scripts = str(HERE / ".venv" / "Scripts")
-        env = dict(os.environ, HF_HUB_DISABLE_SYMLINKS_WARNING="1", PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1",
-                   PATH=scripts + os.pathsep + os.environ.get("PATH", ""),
-                   TVA_HOTWORDS=" ".join(load_glossary()["terms"]) if st.lang in ("zh", "auto", "") else "")
-        r = subprocess.run(cmd, capture_output=True, env=env, creationflags=NO_WINDOW)
+        r = subprocess.run(cmd, capture_output=True, env=crv_env(st), creationflags=NO_WINDOW)
         localize_files(tmp)
         tj = fp(tmp, "transcript.json")
-        if r.returncode != 0 or not tj.exists() or not json.loads(tj.read_text(encoding="utf-8")).get("segments"):
+        if r.returncode != 0 or not tj.exists() or not read_json(tj).get("segments"):
             job.say("補做語音辨識失敗")
             return False
         shutil.copy2(tj, fp(out, "transcript.json"))
@@ -771,11 +804,7 @@ def prepare_audio(job: Job, tmp_files: list[Path]) -> str:
     if re.match(r"https?://", src) and not direct_audio(st):
         # 只抓聲音的網址影片（YouTube 談話節目）：用 yt-dlp 只下載原始語言的音軌
         job.say("只下載聲音（這個頻道設定成不分析畫面）", "下載聲音", 0.04)
-        exe = HERE / ".venv" / "Scripts" / "yt-dlp.exe"
-        ck = ["--cookies-from-browser", st.cookies_browser] if st.cookies_browser else []
-        p = subprocess.run([str(exe) if exe.exists() else "yt-dlp", *ck, "--no-playlist", "--no-warnings", "--encoding", "utf-8",
-                            "-f", "ba[format_note*=original]/ba/b", "-o", str(base) + "_a.%(ext)s", src],
-                           capture_output=True, creationflags=NO_WINDOW, timeout=3600)
+        p = download_audio(st, str(base) + "_a.%(ext)s", "--encoding", "utf-8")
         got = list(tmpdir.glob(base.name + "_a.*"))
         tmp_files.extend(got)
         if p.returncode != 0 or not got:
@@ -805,11 +834,7 @@ def prepare_audio(job: Job, tmp_files: list[Path]) -> str:
     vid = base.with_suffix(".mp4")
     tmp_files.append(vid)
     job.say("把音檔包成影片格式（沒有畫面，只為了讓拆解工具辨識語音）", "準備音檔", 0.09)
-    ff = shutil.which("ffmpeg") or "ffmpeg"
-    p = subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=1",
-                        "-i", src, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "ultrafast",
-                        "-tune", "stillimage", "-c:a", "aac", "-b:a", "96k", "-shortest", str(vid)],
-                       capture_output=True, creationflags=NO_WINDOW)
+    p = wrap_black_video(src, vid, "1:a")
     if p.returncode != 0 or not vid.exists():
         raise RuntimeError("音檔轉換失敗：" + p.stderr.decode("utf-8", "replace")[-300:])
     return str(vid)
@@ -819,8 +844,8 @@ def load_crv(out: Path) -> tuple[list[dict], list[dict], str, str]:
     segs = []
     tj = fp(out, "transcript.json")
     if tj.exists():
-        segs = json.loads(tj.read_text(encoding="utf-8")).get("segments", [])
-    frames = json.loads(fp(out, "frames.json").read_text(encoding="utf-8"))["frames"]
+        segs = read_json(tj).get("segments", [])
+    frames = read_json(fp(out, "frames.json"))["frames"]
     source, tsrc = "", ""
     mf = fp(out, "MANIFEST.txt")
     if mf.exists():
@@ -908,7 +933,7 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
     cache_f = fp(out, "frame_captions.json")
     cached = {}
     if cache_f.exists():
-        data = json.loads(cache_f.read_text(encoding="utf-8"))
+        data = read_json(cache_f)
         if data.get("model") == model:
             cached = {c["file"]: c for c in data["captions"]}
     if not frames or n <= 0:
@@ -1155,14 +1180,13 @@ def ground_check(job: Job, llm: LLM, reduce_sys: str, meta: str, notes_md: str, 
 # --------------------------------------------------------------- pipeline
 def run_job(job: Job) -> None:
     st = job.settings
-    job.status = "running"
-    try:
+    with job_guard(job):
         src_dir = Path(st.source)
         if src_dir.is_dir() and (fp(src_dir, "frames.json").exists() or (src_dir / "frames.json").exists()):
             out = src_dir
             localize_files(out)
             mf = fp(out, "meta.json")
-            info = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+            info = read_json(mf) if mf.exists() else {}
         else:
             if RELEVANCE_HOOK:
                 RELEVANCE_HOOK(job, "title")  # 下載前：標題跟分類主題無關就不分析
@@ -1255,7 +1279,7 @@ def run_job(job: Job) -> None:
         rf = fp(out, "result.json")
         if rf.exists():  # 重新分析：舊版保留在 舊版/ 資料夾，不覆蓋
             try:
-                old = json.loads(rf.read_text(encoding="utf-8"))
+                old = read_json(rf)
                 ov = int(old.get("version", 1))
                 (out / "舊版").mkdir(exist_ok=True)
                 write_atomic(out / "舊版" / f"{rf.stem}_第{ov}版.json", json.dumps(old, ensure_ascii=False, indent=1))
@@ -1278,18 +1302,6 @@ def run_job(job: Job) -> None:
             job.say(f"已刪除影片檔（釋放 {mb} MB），只保留分析結果")
         job.status = "done"
         job.say("完成！", "完成", 1.0)
-    except Cancelled:
-        job.status = "cancelled"
-        job.say("已取消", "已取消")
-    except Exception as e:
-        if type(e).__name__ == "Excluded":  # 跟分類主題無關：不分析
-            job.status = "cancelled"
-            job.error = f"已排除（跟交易市場無關）：{e}"
-            job.say(job.error, "已排除")
-            return
-        job.status = "error"
-        job.error = str(e)
-        job.say(f"錯誤：{e}", "發生錯誤")
 
 
 def keep_old_text(out: Path) -> None:
@@ -1298,7 +1310,7 @@ def keep_old_text(out: Path) -> None:
     if not rf.exists():
         return
     try:
-        ov = int(json.loads(rf.read_text(encoding="utf-8")).get("version", 1))
+        ov = int(read_json(rf).get("version", 1))
     except Exception:
         ov = 1
     for key in ("SUMMARY.md", "NOTES.md"):
@@ -1313,14 +1325,14 @@ def keep_old_text(out: Path) -> None:
 def ensure_video_info(d: Path) -> dict:
     """舊的分析資料夾沒有頻道 ID / 發布時間時，補抓一次寫回 影片資訊.json"""
     mf = fp(d, "meta.json")
-    meta = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+    meta = read_json(mf) if mf.exists() else {}
     if (meta.get("published") and meta.get("channel_id")) or meta.get("kind") == "podcast":
         return meta
     url = meta.get("url", "")
     if not url:
         rf = fp(d, "result.json")
         if rf.exists():
-            url = json.loads(rf.read_text(encoding="utf-8")).get("source", "")
+            url = read_json(rf).get("source", "")
     if not re.match(r"https?://", url or ""):
         return meta
     m = fetch_meta(Settings(source=url))
@@ -1335,7 +1347,7 @@ def ensure_video_info(d: Path) -> dict:
 def set_hidden(d: Path, hidden: bool = True) -> None:
     """只從網頁清單隱藏，不刪資料夾；之後重新分析同一支影片會自動再出現"""
     mf = fp(d, "meta.json")
-    meta = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {"key": d.name}
+    meta = read_json(mf) if mf.exists() else {"key": d.name}
     meta["hidden"] = hidden
     write_atomic(mf, json.dumps(meta, ensure_ascii=False))
 
@@ -1374,8 +1386,8 @@ def _video_item(d: Path, rf: Path, mf: Path, has_meta) -> dict | None:
     if True:
         if True:
             try:
-                r = json.loads(rf.read_text(encoding="utf-8"))
-                meta = json.loads(mf.read_text(encoding="utf-8")) if has_meta else {}
+                r = read_json(rf)
+                meta = read_json(mf) if has_meta else {}
                 if meta.get("hidden"):
                     return None  # 使用者選了「只從清單移除」，資料夾還在
                 name = meta.get("name", "")

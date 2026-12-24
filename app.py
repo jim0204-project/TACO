@@ -68,7 +68,7 @@ DEFAULT_PRESETS = [
 
 def load_presets() -> dict:
     try:
-        d = json.loads(PRESETS_FILE.read_text(encoding="utf-8"))
+        d = core.read_json(PRESETS_FILE)
         if d.get("presets"):
             return d
     except Exception:
@@ -100,6 +100,8 @@ def search_videos(q: str) -> list[dict]:
             hits.append({"id": core.vid_of(d), "where": where or "標題", "snippet": snip})
     return hits
 LOG_FILE = core.HERE / "tva_app.log"
+
+NOT_EPISODE = (report.PREFIX, mentions.PREFIX, rel.PREFIX)   # 報告、補點名、篩選：不是分析影片的工作
 
 RECOMMEND = {
     "text": {"ollama": "qwen3:14b", "claude": "sonnet", "codex": ""},
@@ -149,7 +151,7 @@ def job_key(st: core.Settings) -> str:
 
 def load_failed() -> None:
     try:
-        FAILED[:] = json.loads(FAILED_FILE.read_text(encoding="utf-8"))
+        FAILED[:] = core.read_json(FAILED_FILE)
     except Exception:
         FAILED[:] = []
 
@@ -170,8 +172,7 @@ def on_job_failed(job: core.Job) -> None:
     if st.attempt < 1 and not any(k in err for k in NO_RETRY):
         st2 = copy.deepcopy(st)
         st2.attempt = st.attempt + 1
-        again = core.Job(id=uuid.uuid4().hex[:10], settings=st2)
-        again.say(f"上次失敗（{err[:80]}），自動重試一次")
+        again = new_job(st2, f"上次失敗（{err[:80]}），自動重試一次")
         with QLOCK:
             JOBS[again.id] = again
             PENDING.insert(min(5, len(PENDING)), again.id)
@@ -209,11 +210,9 @@ def requeue_failed(key: str = "") -> int:
         for f in pick:
             if f["key"] in have:
                 continue
-            fields = {k: v for k, v in (f.get("settings") or {}).items() if k in core.Settings.__dataclass_fields__}
-            st = core.Settings(**fields)
+            st = settings_from(f.get("settings"))
             st.attempt, st.redo = 1, False   # 手動重排的不再自動重試，再失敗就回到清單
-            job = core.Job(id=uuid.uuid4().hex[:10], settings=st)
-            job.say(f"從失敗清單重新排入：{st.label or st.source}")
+            job = new_job(st, f"從失敗清單重新排入：{st.label or st.source}")
             JOBS[job.id] = job
             PENDING.insert(prio_slot(), job.id)
             n += 1
@@ -237,9 +236,34 @@ def save_queue() -> None:
         logline(f"save queue failed: {e}")
 
 
-def enqueue(st: core.Settings, note: str = "已加入佇列", save: bool = True) -> core.Job:
+def new_job(st: core.Settings, msg: str) -> core.Job:
     job = core.Job(id=uuid.uuid4().hex[:10], settings=st)
-    job.say(f"{note}：{st.display_name or st.source}")
+    job.say(msg)
+    return job
+
+
+def settings_from(d: dict | None, **extra) -> core.Settings:
+    """從 dict 還原分析設定，不認得的欄位略過"""
+    return core.Settings(**{k: v for k, v in (d or {}).items() if k in core.Settings.__dataclass_fields__}, **extra)
+
+
+def fill_model(st: core.Settings) -> core.Settings:
+    if st.backend == "ollama" and not st.model:
+        st.model = RECOMMEND["text"]["ollama"]
+    return st
+
+
+def move_to(job: core.Job, slot) -> None:
+    """把剛排入的工作移到 slot() 算出的位置（先移出再算，位置才正確）"""
+    with QLOCK:
+        if job.id in PENDING:
+            PENDING.remove(job.id)
+            PENDING.insert(slot(), job.id)
+            save_queue()
+
+
+def enqueue(st: core.Settings, note: str = "已加入佇列", save: bool = True) -> core.Job:
+    job = new_job(st, f"{note}：{st.display_name or st.source}")
     with QLOCK:
         JOBS[job.id] = job
         PENDING.append(job.id)
@@ -274,12 +298,11 @@ def restore_queue() -> None:
     if not QUEUE_FILE.exists():
         return
     try:
-        items = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
+        items = core.read_json(QUEUE_FILE)
     except Exception:
         return
     for it in items:
-        fields = {k: v for k, v in it.items() if k in core.Settings.__dataclass_fields__}
-        enqueue(core.Settings(**fields), "從上次未完成的佇列恢復", save=False)
+        enqueue(settings_from(it), "從上次未完成的佇列恢復", save=False)
     with QLOCK:
         save_queue()
     if items:
@@ -300,7 +323,7 @@ def prune_queue() -> int:
         for jid in list(PENDING):
             job = JOBS.get(jid)
             st = job.settings if job else None
-            if not st or st.relevance_ok or st.redo or st.source.startswith((report.PREFIX, mentions.PREFIX, rel.PREFIX)):
+            if not st or st.relevance_ok or st.redo or st.source.startswith(NOT_EPISODE):
                 continue
             cat = rel.cat_for(st)
             if not rel.enabled(cat):
@@ -409,8 +432,7 @@ def quiet_guard() -> None:
                         job = JOBS.get(jid)
                         if not job:
                             continue
-                        again = core.Job(id=uuid.uuid4().hex[:10], settings=copy.deepcopy(job.settings))
-                        again.say("暫停時段被中斷，時段結束後重新開始")
+                        again = new_job(copy.deepcopy(job.settings), "暫停時段被中斷，時段結束後重新開始")
                         JOBS[again.id] = again
                         PENDING.insert(0, again.id)
                         job.cancel()
@@ -481,7 +503,7 @@ def backfill_status() -> dict:
     with QLOCK:
         jobs = [JOBS[j].settings for j in RUNNING + PENDING if j in JOBS]
     for st in jobs:
-        if st.priority or is_final_redo_st(st) or st.source.startswith((report.PREFIX, mentions.PREFIX, rel.PREFIX)):
+        if st.priority or is_final_redo_st(st) or st.source.startswith(NOT_EPISODE):
             continue
         d = _job_pub_day(st)
         if d and not (lo <= d <= hi):
@@ -558,14 +580,50 @@ def already_queued_or_done(vid: str) -> bool:
 
 
 def watch_enqueue(st: core.Settings, note: str) -> None:
-    if st.backend == "ollama" and not st.model:
-        st.model = RECOMMEND["text"]["ollama"]
-    job = enqueue(st, note)
-    with QLOCK:  # 每天的新集數插到最前面；回補的舊集數排在最後（「統一規則」整批重做之前）
-        if job.id in PENDING:
-            PENDING.remove(job.id)
-            PENDING.insert(prio_slot() if st.priority else tail_slot(), job.id)
-            save_queue()
+    job = enqueue(fill_model(st), note)
+    # 每天的新集數插到最前面；回補的舊集數排在最後（「統一規則」整批重做之前）
+    move_to(job, prio_slot if st.priority else tail_slot)
+
+
+def check_async(cid: str) -> None:
+    threading.Thread(target=watch.check_channel, args=(cid, watch_enqueue, already_queued_or_done), daemon=True).start()
+
+
+def bulk_backfill(items: list[dict]) -> dict:
+    """一次排入大量舊集數；已經在佇列裡或分析過的略過"""
+    with QLOCK:
+        have = set()
+        for jid in RUNNING + PENDING:
+            if j := JOBS.get(jid):
+                have |= {core.slug_for(j.settings.source), (j.settings.meta or {}).get("key")}
+    done = set()  # 已分析完成的集數（一次讀好，不要每集重掃資料夾）
+    for d in core.video_dirs():
+        if core.fp(d, "result.json").exists():
+            mf = core.fp(d, "meta.json")
+            try:
+                done.add(core.read_json(mf).get("key") if mf.exists() else d.name)
+            except Exception:
+                pass
+    jobs = []
+    for it in items:
+        k = it.get("key")
+        if not k or k in have:
+            continue
+        have.add(k)
+        if k in done and not it.get("redo"):
+            continue
+        st = fill_model(settings_from(it.get("st")))
+        st.priority, st.redo = bool(it.get("priority")), bool(it.get("redo"))
+        st.backfill = not st.priority
+        jobs.append(new_job(st, f"回補舊集數：{st.label or st.source}"))
+    with QLOCK:
+        for j in jobs:
+            JOBS[j.id] = j
+            PENDING.insert(prio_slot() if j.settings.priority else tail_slot(), j.id)
+        save_queue()
+        QLOCK.notify_all()
+    logline(f"backfill bulk: queued {len(jobs)} of {len(items)}")
+    return {"ok": True, "queued": len(jobs), "given": len(items)}
 
 
 def _report_slot(cat_id: str, date: str, only_prio: bool = False) -> int:
@@ -633,7 +691,7 @@ WATCHDOG_FILE = core.HERE / "watchdog.json"  # 自動重開開關（taco_watchdo
 
 def watchdog_state() -> dict:
     try:
-        on = bool(json.loads(WATCHDOG_FILE.read_text(encoding="utf-8")).get("enabled", True))
+        on = bool(core.read_json(WATCHDOG_FILE).get("enabled", True))
     except Exception:
         on = True
     lf = core.HERE / "taco_watchdog.log"
@@ -658,11 +716,8 @@ def start_report(cat_id: str, date: str, check: bool = True) -> threading.Thread
             if any(JOBS[j].settings.source == st.source for j in PENDING if j in JOBS):
                 return  # 同一份報告已經在排隊
         job = enqueue(st, "排入每日報告")
-        with QLOCK:  # 不用排在不相干的工作後面：只等這個分類、這一天還沒分析完的新集數
-            if job.id in PENDING:
-                PENDING.remove(job.id)
-                PENDING.insert(max(_report_slot(cat_id, date, True), prio_slot()) if st.priority else _report_slot(cat_id, date), job.id)
-                save_queue()
+        # 不用排在不相干的工作後面：只等這個分類、這一天還沒分析完的新集數
+        move_to(job, lambda: max(_report_slot(cat_id, date, True), prio_slot()) if st.priority else _report_slot(cat_id, date))
         logline(f"report queued {cat['name']} {date} at position {PENDING.index(job.id) + 1 if job.id in PENDING else '?'}")
     t = threading.Thread(target=run, daemon=True)
     t.start()
@@ -691,9 +746,11 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- helpers
     def _json(self, obj, code=200):
-        data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self._send(json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8", code)
+
+    def _send(self, data: bytes, ctype: str, code: int = 200):
         self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -748,14 +805,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/watch/add":
                 ch = watch.add_channel(body.get("url", ""), body)
-                threading.Thread(target=watch.check_channel,
-                                 args=(ch["id"], watch_enqueue, already_queued_or_done), daemon=True).start()
+                check_async(ch["id"])
                 return self._json({"ok": True, "name": ch["name"]})
             if path == "/api/watch/check_all":
                 for c in list(watch.STATE["channels"]):
                     if c.get("enabled", True):
-                        threading.Thread(target=watch.check_channel,
-                                         args=(c["id"], watch_enqueue, already_queued_or_done), daemon=True).start()
+                        check_async(c["id"])
                 return self._json({"ok": True})
             if path == "/api/watch/interval":
                 with watch.LOCK:
@@ -770,55 +825,10 @@ class Handler(BaseHTTPRequestHandler):
                 st = core.Settings(source=rel.PREFIX + "all", label="篩選已分析集數", display_name="篩選已分析集數（跟交易市場無關的標成非市場內容）",
                                    backend="ollama", model="qwen3:14b", effort="fast", vision_model="")
                 job = enqueue(st)
-                with QLOCK:
-                    if job.id in PENDING:
-                        PENDING.remove(job.id)
-                        PENDING.insert(0, job.id)
-                        save_queue()
+                move_to(job, lambda: 0)
                 return self._json({"ok": True, "id": job.id})
             if path == "/api/backfill/bulk":  # 一次排入大量回補舊集數（新 → 舊），排在「統一規則」整批重做之前，最後才存一次佇列
-                items = body.get("items") or []
-                with QLOCK:
-                    have = set()
-                    for jid in RUNNING + PENDING:
-                        j = JOBS.get(jid)
-                        if j:
-                            have.add(core.slug_for(j.settings.source)); have.add((j.settings.meta or {}).get("key"))
-                done = set()  # 已分析完成的集數（一次讀好，不要每集重掃資料夾）
-                for d in core.video_dirs():
-                    if not core.fp(d, "result.json").exists():
-                        continue
-                    mf = core.fp(d, "meta.json")
-                    try:
-                        done.add(json.loads(mf.read_text(encoding="utf-8")).get("key") if mf.exists() else d.name)
-                    except Exception:
-                        pass
-                new = []
-                for it in items:
-                    k = it.get("key")
-                    if not k or k in have:
-                        continue
-                    have.add(k)
-                    if k in done and not it.get("redo"):
-                        continue
-                    fields = {a: v for a, v in (it.get("st") or {}).items() if a in core.Settings.__dataclass_fields__}
-                    st = core.Settings(**fields)
-                    st.backfill, st.priority = not it.get("priority"), bool(it.get("priority"))
-                    st.redo = bool(it.get("redo"))
-                    if st.backend == "ollama" and not st.model:
-                        st.model = RECOMMEND["text"]["ollama"]
-                    new.append(st)
-                jobs = [core.Job(id=uuid.uuid4().hex[:10], settings=st) for st in new]
-                for j in jobs:
-                    j.say(f"回補舊集數：{j.settings.label or j.settings.source}")
-                with QLOCK:
-                    for j in jobs:
-                        JOBS[j.id] = j
-                        PENDING.insert(prio_slot() if j.settings.priority else tail_slot(), j.id)
-                    save_queue()
-                    QLOCK.notify_all()
-                logline(f"backfill bulk: queued {len(jobs)} of {len(items)}")
-                return self._json({"ok": True, "queued": len(jobs), "given": len(items)})
+                return self._json(bulk_backfill(body.get("items") or []))
             if path == "/api/failed/requeue":
                 return self._json({"ok": True, "queued": requeue_failed(body.get("key") or "")})
             if path == "/api/failed/remove":
@@ -830,8 +840,7 @@ class Handler(BaseHTTPRequestHandler):
                 hit = rel.pop_excluded(body.get("key", ""))
                 if not hit:
                     return self._json({"error": "找不到這一集"}, 404)
-                fields = {k: v for k, v in (hit.get("settings") or {}).items() if k in core.Settings.__dataclass_fields__}
-                st = core.Settings(**fields)
+                st = settings_from(hit.get("settings"))
                 st.relevance_ok = True
                 if hit.get("video_id"):  # 逐字稿已經有了：留在原資料夾，取消標記後重新分析
                     d = core.video_dir(hit["video_id"])
@@ -841,7 +850,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True})
             m = re.match(r"^/api/videos/(.+)/ontopic$", path)
             if m:
-                d = self._video_dir(urllib.parse.unquote(m.group(1)))
+                d = core.video_dir(urllib.parse.unquote(m.group(1)))
                 if not d:
                     return self._json({"error": "not found"}, 404)
                 rel.mark_dir(d, "", off=False)
@@ -866,8 +875,7 @@ class Handler(BaseHTTPRequestHandler):
             if m:
                 cid, action = m.groups()
                 if action == "check":
-                    threading.Thread(target=watch.check_channel,
-                                     args=(cid, watch_enqueue, already_queued_or_done), daemon=True).start()
+                    check_async(cid)
                 elif action == "update":
                     watch.update_channel(cid, body)
                 else:
@@ -877,10 +885,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": str(e)}, 400)
         return self._json({"error": "not found"}, 404)
 
-    def _video_dir(self, vid: str) -> Path | None:
-        return core.video_dir(vid)
-
     # ---- routes
+    def _query(self, key: str) -> str:
+        return urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get(key, [""])[0]
+
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
         if path in ("/", "/index.html"):
@@ -890,134 +898,61 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/static/"):
             p = (STATIC / path[len("/static/"):]).resolve()
             return self._file(p) if p.parent == STATIC.resolve() else self._json({}, 404)
-        if path == "/api/options":
-            return self._json(options())
-        if path == "/api/videos":
-            return self._json(core.list_videos())
-        if path == "/api/remote":
-            return self._json(REMOTE)
-        if path == "/api/autorestart":
-            return self._json(watchdog_state())
-        if path == "/api/version":  # 介面檔案的修改時間，網頁用來判斷要不要自動重新載入
-            return self._json({"ui": int((STATIC / "index.html").stat().st_mtime)})
+        if path in GET_JSON:
+            return self._json(GET_JSON[path]())
         if path == "/api/remote/qr.svg":
-            data = remote_qr_svg()
-            self.send_response(200)
-            self.send_header("Content-Type", "image/svg+xml")
-            self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(data)
-            return
+            return self._send(remote_qr_svg(), "image/svg+xml")
         if path == "/api/jobs":
-            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-            with QLOCK:
-                if qs.get("all"):  # 完整清單（很大，只給維護用）
-                    active = [JOBS[i] for i in RUNNING + PENDING if i in JOBS]
-                    ids = {j.id for j in active}
-                    finished = sorted((j for j in JOBS.values() if j.id not in ids), key=lambda j: -j.created)[:20]
-                    return self._json([job_view(j) for j in active + finished])
-                # 網頁用：進行中＋排隊的前 N 筆＋最近完成 20 筆，其餘只給數量（整個佇列有好幾 MB，不能每秒傳）
-                limit = max(10, min(2000, int((qs.get("limit") or ["50"])[0] or 50)))
-                run = [JOBS[i] for i in RUNNING if i in JOBS]
-                pend = [i for i in PENDING if i in JOBS]
-                ids = set(RUNNING) | set(PENDING)
-                finished = sorted((j for j in JOBS.values() if j.id not in ids), key=lambda j: -j.created)[:20]
-                by_id, by_name = {}, {}
-                for i in RUNNING + pend:
-                    st = JOBS[i].settings if i in JOBS else None
-                    if not st or st.source.startswith((report.PREFIX, mentions.PREFIX, rel.PREFIX)):
-                        continue
-                    cid = (st.meta or {}).get("channel_id")
-                    if cid:
-                        by_id[cid] = by_id.get(cid, 0) + 1
-                    else:
-                        nm = (st.label or "").split("｜")[0]
-                        by_name[nm] = by_name.get(nm, 0) + 1
-                views = [j.public() | {"position": 0} for j in run]
-                views += [JOBS[i].public() | {"position": n + 1} for n, i in enumerate(pend[:limit])]
-                views += [j.public() | {"position": 0} for j in finished]
-                return self._json({"jobs": views, "queued": len(pend), "running": len(run), "by_id": by_id, "by_name": by_name,
-                                   "failed": len(FAILED)})
-        if path == "/api/failed":
-            with QLOCK:
-                return self._json([{k: v for k, v in f.items() if k != "settings"} for f in FAILED])
-        if path == "/api/backfill/status":
-            return self._json(next(iter(backfill_status().values()), {}))
-        if path == "/api/watch":
-            return self._json(watch.public())
-        if path == "/api/status":
-            return self._json({"paused": PAUSED, "remote": REMOTE.get("ok", False)})
-        if path == "/api/presets":
-            return self._json(load_presets())
-        if path == "/api/glossary":
-            return self._json(core.load_glossary())
-        if path == "/api/push":
-            return self._json(push.public())
-        if path == "/api/config":
-            return self._json(backup.public() | {"running_port": PORT})
-        if path == "/api/ask/status":
-            return self._json(ask.status())
-        if path == "/api/ask/history":
-            return self._json(ask.history_list())
-        m = re.match(r"^/api/ask/history/(\w+)$", path)
-        if m:
-            c = ask.history_get(m.group(1))
-            return self._json(c) if c else self._json({"error": "找不到這段對話"}, 404)
+            return self._json(jobs_all() if self._query("all") else jobs_page(int(self._query("limit") or 50)))
         if path == "/api/search":
-            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("q", [""])[0]
-            return self._json(search_videos(q))
-        if path == "/api/reports":
-            return self._json(report.list_reports())
-        if path == "/api/excluded":
-            return self._json(rel.list_excluded())
-        m = re.match(r"^/api/reports/([^/]+)(/download)?$", path)
-        if m:
-            rid = urllib.parse.unquote(m.group(1))
-            f = report.report_path(rid)
-            if not f or not f.exists():
-                return self._json({"error": "找不到這份報告"}, 404)
-            if m.group(2):
-                return self._file(report.md_path(f))
-            v = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("v", [""])[0]
-            r = report.old_version(rid, int(v)) if v.isdigit() else None
-            if v and not r:
-                return self._json({"error": "找不到這個版本"}, 404)
-            cur = json.loads(f.read_text(encoding="utf-8"))
-            r = r or cur
-            r["id"] = rid
-            r["latest_version"] = cur.get("version", 1)
-            r["history"] = cur.get("history", [])
-            r["is_old"] = bool(v)
-            return self._json(r)
-        m = re.match(r"^/api/jobs/([\w-]+)$", path)
-        if m:
-            j = JOBS.get(m.group(1))
+            return self._json(search_videos(self._query("q")))
+        if m := re.match(r"^/api/ask/history/(\w+)$", path):
+            c = ask.history_get(m[1])
+            return self._json(c) if c else self._json({"error": "找不到這段對話"}, 404)
+        if m := re.match(r"^/api/reports/([^/]+)(/download)?$", path):
+            return self._report(urllib.parse.unquote(m[1]), bool(m[2]))
+        if m := re.match(r"^/api/jobs/([\w-]+)$", path):
+            j = JOBS.get(m[1])
             return self._json(job_view(j) if j else {"error": "no job"}, 200 if j else 404)
-        m = re.match(r"^/api/videos/([^/]+)$", path)
+        if m := re.match(r"^/api/videos/([^/]+)$", path):
+            return self._video(core.video_dir(urllib.parse.unquote(m[1])))
+        m = re.match(r"^/media/([^/]+)/(frames)/([\w.-]+)$", path) \
+            or re.match(r"^/api/videos/([^/]+)/(download)/(SUMMARY\.md|NOTES\.md|transcript\.txt)$", path)
         if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            if d:
-                core.localize_files(d)  # 舊資料夾的英文檔名順便改成中文
-            if d and core.fp(d, "result.json").exists():
-                r = json.loads(core.fp(d, "result.json").read_text(encoding="utf-8"))
-                r["id"] = core.vid_of(d)  # 資料夾可能被改名 / 搬到頻道資料夾
-                mf = core.fp(d, "meta.json")
-                if mf.exists():
-                    meta = json.loads(mf.read_text(encoding="utf-8"))
-                    r["name"] = meta.get("name") or r.get("name", "")
-                    r["channel"] = meta.get("channel") or r.get("channel", "")
-                return self._json(r)
-            return self._json({"error": "not found"}, 404)
-        m = re.match(r"^/media/([^/]+)/frames/([\w.-]+)$", path)
-        if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            return self._file(core.fp(d, "frames") / m.group(2)) if d else self._json({}, 404)
-        m = re.match(r"^/api/videos/([^/]+)/download/(SUMMARY\.md|NOTES\.md|transcript\.txt)$", path)
-        if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            return self._file(core.fp(d, m.group(2))) if d else self._json({}, 404)
+            d = core.video_dir(urllib.parse.unquote(m[1]))
+            if not d:
+                return self._json({}, 404)
+            return self._file(core.fp(d, "frames") / m[3] if m[2] == "frames" else core.fp(d, m[3]))
         self._json({"error": "not found"}, 404)
+
+    def _report(self, rid: str, download: bool):
+        f = report.report_path(rid)
+        if not f or not f.exists():
+            return self._json({"error": "找不到這份報告"}, 404)
+        if download:
+            return self._file(report.md_path(f))
+        v = self._query("v")
+        r = report.old_version(rid, int(v)) if v.isdigit() else None
+        if v and not r:
+            return self._json({"error": "找不到這個版本"}, 404)
+        cur = core.read_json(f)
+        r = r or cur
+        r.update(id=rid, latest_version=cur.get("version", 1), history=cur.get("history", []), is_old=bool(v))
+        return self._json(r)
+
+    def _video(self, d: Path | None):
+        if d:
+            core.localize_files(d)  # 舊資料夾的英文檔名順便改成中文
+        if not d or not core.fp(d, "result.json").exists():
+            return self._json({"error": "not found"}, 404)
+        r = core.read_json(core.fp(d, "result.json"))
+        r["id"] = core.vid_of(d)  # 資料夾可能被改名 / 搬到頻道資料夾
+        mf = core.fp(d, "meta.json")
+        if mf.exists():
+            meta = core.read_json(mf)
+            r["name"] = meta.get("name") or r.get("name", "")
+            r["channel"] = meta.get("channel") or r.get("channel", "")
+        return self._json(r)
 
     def _origin_ok(self) -> bool:
         """會改資料的請求：只接受從 TACO 自己的網頁送出的。別的網站（瀏覽器會帶 Origin）一律拒絕；
@@ -1059,191 +994,268 @@ class Handler(BaseHTTPRequestHandler):
         if not self._origin_ok():
             return
         path = urllib.parse.urlparse(self.path).path
-        if path == "/api/jobs":
-            body = self._body_json()
-            # 可一次加入多支：sources = [{"source": ..., "display_name": ...}, ...]
-            sources = body.pop("sources", None) or [{"source": body.get("source", ""),
-                                                     "display_name": body.get("display_name", "")}]
-            sources = [s for s in sources if (s.get("source") or "").strip()]
-            if not sources:
-                return self._json({"error": "請貼上網址或選擇影片檔"}, 400)
-            fields = {k: v for k, v in body.items()
-                      if k in core.Settings.__dataclass_fields__ and k not in ("source", "display_name")}
-            jobs = []
-            for s in sources:
-                st = core.Settings(**fields, source=s["source"].strip(),
-                                   display_name=(s.get("display_name") or "").strip())
-                st.vision_frames = int(st.vision_frames or 0)
-                if st.backend == "ollama" and not st.model:
-                    st.model = RECOMMEND["text"]["ollama"]
-                jobs.append(job_view(enqueue(st)))
-            return self._json(jobs)
         if path.startswith(("/api/watch", "/api/relevance", "/api/excluded", "/api/backfill", "/api/failed")) or path.endswith("/ontopic"):
             return self._watch_post(path)  # 追蹤、分類、無關集數過濾
-        if path == "/api/queue/pause":
-            global PAUSED
-            with QLOCK:
-                PAUSED = bool(self._body_json().get("paused"))
-                QLOCK.notify_all()
-            return self._json({"paused": PAUSED})
-        if path == "/api/queue/clear":
-            with QLOCK:
-                for jid in [j for j, job in JOBS.items() if job.status in ("done", "error", "cancelled")]:
-                    JOBS.pop(jid, None)
-            return self._json({"ok": True})
-        if path == "/api/glossary":
-            return self._json(core.save_glossary(self._body_json()))
+        if path == "/api/backup/pick" and (self.headers.get("Host") or "").split(":")[0] not in ("127.0.0.1", "localhost"):
+            return self._json({"error": "選資料夾的視窗只會出現在 TACO 那台電腦上；遠端操作請直接輸入路徑"}, 400)
+        if path in POST_JSON:
+            fn, catch = POST_JSON[path]
+            try:
+                return self._json(fn(self._body_json()))
+            except catch as e:   # 訊息直接顯示在網頁上
+                return self._json({"error": str(e)}, 400)
         if path == "/api/ask":
-            body = self._body_json()
-            q = (body.get("q") or "").strip()
-            if not q:
-                return self._json({"error": "請輸入問題"}, 400)
-            pr = load_presets()
-            pid = body.get("preset") or pr.get("default")
-            ps = next((x for x in pr["presets"] if x["id"] == pid), pr["presets"][0])["settings"]
-            st = core.Settings(source="ask", backend=ps.get("backend", "ollama"), model=ps.get("model") or "qwen3:14b",
-                               effort=ps.get("effort", "normal"))
-            scope = {k: v for k, v in (body.get("scope") or {}).items() if v}
-            try:
-                return self._json(ask.ask_and_save(q, scope, body.get("conv_id", ""), st))
-            except Exception as e:
-                logline(f"ask failed: {e}")
-                return self._json({"error": f"回答失敗：{e}"}, 500)
-        m = re.match(r"^/api/ask/history/(\w+)/delete$", path)
-        if m:
-            ask.history_delete(m.group(1))
+            return self._ask(self._body_json())
+        if m := re.match(r"^/api/ask/history/(\w+)/delete$", path):
+            ask.history_delete(m[1])
             return self._json({"ok": True})
-        if path == "/api/push":
-            r = push.save(self._body_json())
-            backup.refresh_secrets()   # 金鑰有變，更新「機密資料.txt」
-            return self._json(r)
-        if path == "/api/config":
-            try:
-                body = self._body_json()
-                was = config.load().get("remote_enabled", True)
-                backup.save_settings(body)
-                now = config.load().get("remote_enabled", True)
-                if "remote_enabled" in body and was != now:   # 開關遠端連線馬上生效
-                    if now:
-                        threading.Thread(target=start_remote, daemon=True).start()
-                    else:
-                        REMOTE["enabled"] = REMOTE.get("ok", False) or REMOTE.get("enabled", False)
-                        stop_remote()
-                        REMOTE.update(ok=False, url="", error="遠端連線已關閉（設定 → 遠端連線 可以開啟）")
-                return self._json(backup.public() | {"running_port": PORT})
-            except Exception as e:
-                return self._json({"error": str(e)}, 400)
-        if path == "/api/backup/pick":
-            if (self.headers.get("Host") or "").split(":")[0] not in ("127.0.0.1", "localhost"):
-                return self._json({"error": "選資料夾的視窗只會出現在 TACO 那台電腦上；遠端操作請直接輸入路徑"}, 400)
-            try:
-                folder = backup.pick_folder(str(self._body_json().get("current") or ""))
-                logline(f"backup folder picker: {'picked ' + folder if folder else 'closed without choosing'}")
-                return self._json({"folder": folder})
-            except Exception as e:
-                return self._json({"error": str(e)}, 400)
-        if path == "/api/backup/db/stop":
-            return self._json({"ok": backup.stop_db_backup()})
-        if path in ("/api/backup/db/run", "/api/backup/code/run"):
-            kind = "db" if "/db/" in path else "code"
-            if backup.STATE[kind]["running"]:
-                return self._json({"error": "備份正在進行中"}, 400)
-            if kind == "db":
-                try:
-                    backup.check_folder(config.load()["db_backup"]["folder"])
-                except Exception as e:
-                    return self._json({"error": str(e)}, 400)
-            threading.Thread(target=backup.run_db_backup if kind == "db" else backup.run_code_backup, daemon=True).start()
-            return self._json({"ok": True})
-        if path == "/api/autorestart":
-            core.write_atomic(WATCHDOG_FILE, json.dumps({"enabled": bool(self._body_json().get("enabled"))}))
-            return self._json(watchdog_state())
-        if path in ("/api/push/test", "/api/push/chats", "/api/push/report"):
-            body = self._body_json()
-            try:
-                if path == "/api/push/chats":
-                    return self._json({"chats": push.find_chats(body.get("token", ""))})
-                if path == "/api/push/test":
-                    push.send("🦥 <b>TACO</b>\n推送設定成功，之後日報／週報會傳到這裡。")
-                    return self._json({"ok": True})
-                r = push.push_report(body.get("id", ""), REMOTE.get("url", ""), manual=True)
-                return self._json(r) if r.get("sent") else self._json({"error": r["reason"]}, 400)
-            except Exception as e:
-                return self._json({"error": str(e)}, 400)
-        if path == "/api/ask/reindex":
-            threading.Thread(target=ask.sync, kwargs={"force": True}, daemon=True).start()
-            return self._json({"ok": True})
-        if path == "/api/glossary/apply":
-            return self._json(core.refix_all())
-        if path == "/api/presets":
-            body = self._body_json()
-            if not isinstance(body.get("presets"), list) or not body["presets"]:
-                return self._json({"error": "設定檔格式不正確"}, 400)
-            core.write_atomic(PRESETS_FILE, json.dumps(body, ensure_ascii=False, indent=1))
-            return self._json({"ok": True})
-        if path == "/api/reports/generate":
-            body = self._body_json()
-            cat = watch.get_cat(body.get("category_id", ""))
-            date = body.get("date") or time.strftime("%Y-%m-%d")
-            if body.get("weekly") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-                date = report.WEEK_PREFIX + date  # 週報：以「結束日」為準，涵蓋到那天為止的 7 天
-            if not cat or not re.fullmatch(r"(週報_)?\d{4}-\d{2}-\d{2}", date):
-                return self._json({"error": "分類或日期不正確"}, 400)
-            start_report(cat["id"], date, check=bool(body.get("check", True)))
-            return self._json({"ok": True})
-        m = re.match(r"^/api/reports/([^/]+)/delete$", path)
-        if m:
-            if report.delete_report(urllib.parse.unquote(m.group(1))):
-                return self._json({"ok": True})
-            return self._json({"error": "找不到這份報告"}, 404)
+        if m := re.match(r"^/api/reports/([^/]+)/delete$", path):
+            ok = report.delete_report(urllib.parse.unquote(m[1]))
+            return self._json({"ok": True}) if ok else self._json({"error": "找不到這份報告"}, 404)
         m = re.match(r"^/api/jobs/([\w-]+)/(cancel|top)$", path)
-        if m and m.group(1) in JOBS:
-            jid, action = m.groups()
-            job = JOBS[jid]
-            with QLOCK:
-                if action == "top" and jid in PENDING:
-                    PENDING.remove(jid)
-                    PENDING.insert(0, jid)
-                elif action == "cancel":
-                    if jid in PENDING:
-                        PENDING.remove(jid)
-                        job.status = "cancelled"
-                        job.say("已從佇列移除", "已取消")
-                    job.cancel()
-                save_queue()
+        if m and m[1] in JOBS:
+            job_action(*m.groups())
             return self._json({"ok": True})
-        m = re.match(r"^/api/videos/([^/]+)/reveal$", path)
-        if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            if d and self.client_address[0] in ("127.0.0.1", "::1"):
-                os.startfile(str(d))  # 只在本機操作時開檔案總管
-                return self._json({"ok": True})
-            return self._json({"error": "只能在這台電腦上開啟資料夾"}, 400)
-        if path == "/api/output/reveal":
-            if self.client_address[0] in ("127.0.0.1", "::1"):
-                os.startfile(str(core.OUTPUT))
-                return self._json({"ok": True})
-            return self._json({"error": "只能在這台電腦上開啟資料夾"}, 400)
-        m = re.match(r"^/api/videos/([^/]+)/hide$", path)
-        if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            if d:
-                core.set_hidden(d, True)
-                return self._json({"ok": True})
-        m = re.match(r"^/api/videos/([^/]+)/delete$", path)
-        if m:
-            d = self._video_dir(urllib.parse.unquote(m.group(1)))
-            if d:
-                shutil.rmtree(d, ignore_errors=True)
-                core._cleanup_parent(d)  # 頻道資料夾空了就一起刪掉
-                return self._json({"ok": True})
-        self._json({"error": "not found"}, 404)
+        m = re.match(r"^/api/videos/([^/]+)/(reveal|hide|delete)$", path)
+        d = core.video_dir(urllib.parse.unquote(m[1])) if m else core.OUTPUT if path == "/api/output/reveal" else None
+        if path.endswith("/reveal") and (m or d):
+            if not d or self.client_address[0] not in ("127.0.0.1", "::1"):
+                return self._json({"error": "只能在這台電腦上開啟資料夾"}, 400)
+            os.startfile(str(d))  # 只在本機操作時開檔案總管
+            return self._json({"ok": True})
+        if not d:
+            return self._json({"error": "not found"}, 404)
+        if m[2] == "hide":
+            core.set_hidden(d, True)
+        else:
+            shutil.rmtree(d, ignore_errors=True)
+            core._cleanup_parent(d)  # 頻道資料夾空了就一起刪掉
+        return self._json({"ok": True})
+
+    def _ask(self, body: dict):
+        q = (body.get("q") or "").strip()
+        if not q:
+            return self._json({"error": "請輸入問題"}, 400)
+        pr = load_presets()
+        pid = body.get("preset") or pr.get("default")
+        ps = next((x for x in pr["presets"] if x["id"] == pid), pr["presets"][0])["settings"]
+        st = core.Settings(source="ask", backend=ps.get("backend", "ollama"), model=ps.get("model") or "qwen3:14b",
+                           effort=ps.get("effort", "normal"))
+        scope = {k: v for k, v in (body.get("scope") or {}).items() if v}
+        try:
+            return self._json(ask.ask_and_save(q, scope, body.get("conv_id", ""), st))
+        except Exception as e:
+            logline(f"ask failed: {e}")
+            return self._json({"error": f"回答失敗：{e}"}, 500)
+
+
+# ------------------------------------------------------------------ 各請求的內容
+def jobs_all() -> list[dict]:
+    """完整清單（很大，只給維護用）"""
+    with QLOCK:
+        active = [JOBS[i] for i in RUNNING + PENDING if i in JOBS]
+        return [job_view(j) for j in active + _finished()]
+
+
+def _finished() -> list[core.Job]:
+    ids = set(RUNNING) | set(PENDING)
+    return sorted((j for j in JOBS.values() if j.id not in ids), key=lambda j: -j.created)[:20]
+
+
+def jobs_page(limit: int) -> dict:
+    """網頁用：進行中＋排隊的前 N 筆＋最近完成 20 筆，其餘只給數量（整個佇列有好幾 MB，不能每秒傳）"""
+    limit = max(10, min(2000, limit))
+    with QLOCK:
+        run = [i for i in RUNNING if i in JOBS]
+        pend = [i for i in PENDING if i in JOBS]
+        by_id, by_name = {}, {}
+        for i in run + pend:
+            st = JOBS[i].settings
+            if st.source.startswith(NOT_EPISODE):
+                continue
+            cid = (st.meta or {}).get("channel_id")
+            box, k = (by_id, cid) if cid else (by_name, (st.label or "").split("｜")[0])
+            box[k] = box.get(k, 0) + 1
+        views = [JOBS[i].public() | {"position": 0} for i in run]
+        views += [JOBS[i].public() | {"position": n + 1} for n, i in enumerate(pend[:limit])]
+        views += [j.public() | {"position": 0} for j in _finished()]
+        return {"jobs": views, "queued": len(pend), "running": len(run), "by_id": by_id, "by_name": by_name, "failed": len(FAILED)}
+
+
+def failed_view() -> list[dict]:
+    with QLOCK:
+        return [{k: v for k, v in f.items() if k != "settings"} for f in FAILED]
+
+
+def add_jobs(body: dict) -> list[dict]:
+    """可一次加入多支：sources = [{"source": ..., "display_name": ...}, ...]"""
+    sources = body.pop("sources", None) or [{"source": body.get("source", ""), "display_name": body.get("display_name", "")}]
+    sources = [s for s in sources if (s.get("source") or "").strip()]
+    if not sources:
+        raise ValueError("請貼上網址或選擇影片檔")
+    fields = {k: v for k, v in body.items() if k not in ("source", "display_name")}
+    jobs = []
+    for s in sources:
+        st = settings_from(fields, source=s["source"].strip(), display_name=(s.get("display_name") or "").strip())
+        st.vision_frames = int(st.vision_frames or 0)
+        jobs.append(job_view(enqueue(fill_model(st))))
+    return jobs
+
+
+def job_action(jid: str, action: str) -> None:
+    job = JOBS[jid]
+    with QLOCK:
+        if action == "top" and jid in PENDING:
+            PENDING.remove(jid)
+            PENDING.insert(0, jid)
+        elif action == "cancel":
+            if jid in PENDING:
+                PENDING.remove(jid)
+                job.status = "cancelled"
+                job.say("已從佇列移除", "已取消")
+            job.cancel()
+        save_queue()
+
+
+def set_paused(body: dict) -> dict:
+    global PAUSED
+    with QLOCK:
+        PAUSED = bool(body.get("paused"))
+        QLOCK.notify_all()
+    return {"paused": PAUSED}
+
+
+def clear_finished(body: dict) -> dict:
+    with QLOCK:
+        for jid in [j for j, job in JOBS.items() if job.status in ("done", "error", "cancelled")]:
+            JOBS.pop(jid, None)
+    return {"ok": True}
+
+
+def config_view() -> dict:
+    return backup.public() | {"running_port": PORT}
+
+
+def save_config(body: dict) -> dict:
+    was = config.load().get("remote_enabled", True)
+    backup.save_settings(body)
+    now = config.load().get("remote_enabled", True)
+    if "remote_enabled" in body and was != now:   # 開關遠端連線馬上生效
+        if now:
+            threading.Thread(target=start_remote, daemon=True).start()
+        else:
+            REMOTE["enabled"] = REMOTE.get("ok", False) or REMOTE.get("enabled", False)
+            stop_remote()
+            REMOTE.update(ok=False, url="", error="遠端連線已關閉（設定 → 遠端連線 可以開啟）")
+    return config_view()
+
+
+def save_push(body: dict) -> dict:
+    r = push.save(body)
+    backup.refresh_secrets()   # 金鑰有變，更新「機密資料.txt」
+    return r
+
+
+def push_test(body: dict) -> dict:
+    push.send("🦥 <b>TACO</b>\n推送設定成功，之後日報／週報會傳到這裡。")
+    return {"ok": True}
+
+
+def push_report_now(body: dict) -> dict:
+    r = push.push_report(body.get("id", ""), REMOTE.get("url", ""), manual=True)
+    if not r.get("sent"):
+        raise RuntimeError(r["reason"])
+    return r
+
+
+def pick_backup_folder(body: dict) -> dict:
+    folder = backup.pick_folder(str(body.get("current") or ""))
+    logline(f"backup folder picker: {'picked ' + folder if folder else 'closed without choosing'}")
+    return {"folder": folder}
+
+
+def run_backup(kind: str) -> dict:
+    if backup.STATE[kind]["running"]:
+        raise RuntimeError("備份正在進行中")
+    if kind == "db":
+        backup.check_folder(config.load()["db_backup"]["folder"])
+    threading.Thread(target=backup.run_db_backup if kind == "db" else backup.run_code_backup, daemon=True).start()
+    return {"ok": True}
+
+
+def set_watchdog(body: dict) -> dict:
+    core.write_atomic(WATCHDOG_FILE, json.dumps({"enabled": bool(body.get("enabled"))}))
+    return watchdog_state()
+
+
+def reindex(body: dict) -> dict:
+    threading.Thread(target=ask.sync, kwargs={"force": True}, daemon=True).start()
+    return {"ok": True}
+
+
+def save_presets(body: dict) -> dict:
+    if not isinstance(body.get("presets"), list) or not body["presets"]:
+        raise ValueError("設定檔格式不正確")
+    core.write_atomic(PRESETS_FILE, json.dumps(body, ensure_ascii=False, indent=1))
+    return {"ok": True}
+
+
+def generate_report(body: dict) -> dict:
+    cat = watch.get_cat(body.get("category_id", ""))
+    date = body.get("date") or time.strftime("%Y-%m-%d")
+    if body.get("weekly") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        date = report.WEEK_PREFIX + date  # 週報：以「結束日」為準，涵蓋到那天為止的 7 天
+    if not cat or not re.fullmatch(r"(週報_)?\d{4}-\d{2}-\d{2}", date):
+        raise ValueError("分類或日期不正確")
+    start_report(cat["id"], date, check=bool(body.get("check", True)))
+    return {"ok": True}
+
+
+GET_JSON = {   # 網址 → 回傳內容
+    "/api/options": lambda: options(),
+    "/api/videos": core.list_videos,
+    "/api/remote": lambda: REMOTE,
+    "/api/autorestart": watchdog_state,
+    "/api/version": lambda: {"ui": int((STATIC / "index.html").stat().st_mtime)},  # 網頁用來判斷要不要自動重新載入
+    "/api/failed": failed_view,
+    "/api/backfill/status": lambda: next(iter(backfill_status().values()), {}),
+    "/api/watch": watch.public,
+    "/api/status": lambda: {"paused": PAUSED, "remote": REMOTE.get("ok", False)},
+    "/api/presets": load_presets,
+    "/api/glossary": core.load_glossary,
+    "/api/push": push.public,
+    "/api/config": config_view,
+    "/api/ask/status": ask.status,
+    "/api/ask/history": ask.history_list,
+    "/api/reports": report.list_reports,
+    "/api/excluded": rel.list_excluded,
+}
+POST_JSON = {   # 網址 → (處理函式, 哪些錯誤要把訊息顯示給使用者)
+    "/api/jobs": (add_jobs, ValueError),
+    "/api/queue/pause": (set_paused, ()),
+    "/api/queue/clear": (clear_finished, ()),
+    "/api/glossary": (core.save_glossary, ()),
+    "/api/glossary/apply": (lambda body: core.refix_all(), ()),
+    "/api/push": (save_push, ()),
+    "/api/push/test": (push_test, Exception),
+    "/api/push/chats": (lambda body: {"chats": push.find_chats(body.get("token", ""))}, Exception),
+    "/api/push/report": (push_report_now, Exception),
+    "/api/config": (save_config, Exception),
+    "/api/backup/pick": (pick_backup_folder, Exception),
+    "/api/backup/db/stop": (lambda body: {"ok": backup.stop_db_backup()}, ()),
+    "/api/backup/db/run": (lambda body: run_backup("db"), Exception),
+    "/api/backup/code/run": (lambda body: run_backup("code"), Exception),
+    "/api/autorestart": (set_watchdog, ()),
+    "/api/ask/reindex": (reindex, ()),
+    "/api/presets": (save_presets, ValueError),
+    "/api/reports/generate": (generate_report, ValueError),
+}
 
 
 def codex_models() -> list[str]:
     f = Path.home() / ".codex" / "models_cache.json"
     try:
-        d = json.loads(f.read_text(encoding="utf-8"))
+        d = core.read_json(f)
         ms = d.get("models", []) if isinstance(d, dict) else d
         names = [m.get("slug") or m.get("id") for m in ms if isinstance(m, dict)]
         return [n for n in names if n and "review" not in n and "reserve" not in n]
@@ -1335,34 +1347,10 @@ def make_icon():
     size = 64
     try:  # TACO logo
         return Image.open(STATIC / "logo.png").convert("RGBA").resize((size, size), Image.LANCZOS)
-    except Exception:
-        pass
-    try:  # 樹懶 🦥（Windows 彩色 emoji 字型）
-        img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.rounded_rectangle((1, 1, size - 1, size - 1), radius=14, fill=(243, 234, 217, 255))
-        f = ImageFont.truetype("seguiemj.ttf", 40)
-        box = d.textbbox((0, 0), "🦥", font=f, embedded_color=True)
-        d.text(((size - (box[2] - box[0])) / 2 - box[0], (size - (box[3] - box[1])) / 2 - box[1]), "🦥",
-               font=f, embedded_color=True)
+    except Exception:  # 圖檔讀不到：藍底白字 T
+        img = Image.new("RGBA", (size, size), (37, 99, 235, 255))
+        ImageDraw.Draw(img).text((size / 2, size / 2), "T", font=ImageFont.load_default(46), fill="white", anchor="mm")
         return img
-    except Exception:
-        pass
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((2, 2, size - 2, size - 2), radius=14, fill=(37, 99, 235, 255))
-    font = None
-    for f in ("segoeuib.ttf", "arialbd.ttf", "arial.ttf"):
-        try:
-            font = ImageFont.truetype(f, 46)
-            break
-        except OSError:
-            continue
-    font = font or ImageFont.load_default()
-    box = d.textbbox((0, 0), "T", font=font)
-    w, h = box[2] - box[0], box[3] - box[1]
-    d.text(((size - w) / 2 - box[0], (size - h) / 2 - box[1]), "T", font=font, fill="white")
-    return img
 
 
 def shutdown(server: ThreadingHTTPServer) -> None:

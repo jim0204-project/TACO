@@ -119,18 +119,6 @@ details.fold[open]>summary h2{margin-bottom:12px}details.fold[open]>summary h2::
 /* 內容庫 */
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .filters select{width:auto}
-.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.vcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
-.vcard:hover{border-color:var(--accent)}
-.vcard .cover{aspect-ratio:16/9;background:linear-gradient(135deg,var(--c,#64748b),#1f2937);position:relative;color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:13px}
-.vcard .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vcard .cover.pod img{object-fit:contain;background:#111}
-.vcard .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);font-size:11px;padding:1px 6px;border-radius:5px;font-weight:600;color:#fff}
-.vcard .x{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;opacity:0;font-size:13px}
-.vcard:hover .x{opacity:1}
-.vcard .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
-.vcard .ti{font-weight:600;font-size:14px;line-height:1.4}
-.vcard .snip{font-size:12px;background:var(--warn-soft);border-radius:6px;padding:4px 7px}
 
 /* 影片 / 報告內容 */
 .oneliner{font-size:17px;font-weight:600;line-height:1.55}
@@ -283,8 +271,6 @@ pre.log{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto;margi
   .vline{display:none}
   .list .it{gap:10px}.list .it .thumb{width:64px;height:40px}
   .chtable .hm{display:none}
-  .vcards{grid-template-columns:minmax(0,1fr)}
-  .vcard .x{opacity:1}
   .tr{grid-template-columns:52px 1fr}.tr .zh{grid-column:2}
   .tools input{max-width:none}
   .quick{flex-wrap:wrap;padding:10px}.quick input{flex-basis:calc(100% - 40px);border-bottom:1px solid var(--line)}.quick select{margin-left:auto}
@@ -1223,7 +1209,6 @@ window.showWatchAdd = catId => {
   $('#wUrl').oninput = upd; upd();
   setTimeout(()=>$('#wUrl').focus(), 50);
 };
-window.showPodAdd = window.showWatchAdd;
 window.watchAdd = async () => {
   const url = $('#wUrl').value.trim(); if(!url) return toast('請貼上網址');
   if(srcOfUrl(url)==='facebook') return toast('Facebook 粉專目前沒辦法自動追蹤');

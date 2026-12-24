@@ -152,7 +152,7 @@ def ai_judge(llm, cat: dict, title: str, text: str = "", channel: str = "") -> d
 # ------------------------------------------------------------------ 排除紀錄
 def _load() -> list[dict]:
     try:
-        return json.loads(REG.read_text(encoding="utf-8"))
+        return core.read_json(REG)
     except Exception:
         return []
 
@@ -238,7 +238,7 @@ def check(job, stage: str, info: dict | None = None, segs: list[dict] | None = N
 
 def mark_dir(d, reason: str, off: bool = True) -> None:
     mf = core.fp(d, "meta.json")
-    meta = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {"key": d.name}
+    meta = core.read_json(mf) if mf.exists() else {"key": d.name}
     if off:
         meta["off_topic"] = {"reason": reason, "time": time.strftime("%Y-%m-%d %H:%M")}
     else:
@@ -247,22 +247,13 @@ def mark_dir(d, reason: str, off: bool = True) -> None:
     core.write_atomic(mf, json.dumps(meta, ensure_ascii=False))
 
 
-def is_off(d) -> bool:
-    mf = core.fp(d, "meta.json")
-    try:
-        return bool(json.loads(mf.read_text(encoding="utf-8")).get("off_topic"))
-    except Exception:
-        return False
-
-
 # ------------------------------------------------------------------ 篩選已分析的集數（佇列工作 relscan:）
 PREFIX = "relscan:"
 
 
 def run_scan(job, on_off=None) -> None:
     """已分析過、屬於開啟過濾的分類的集數：關鍵字＋AI（標題＋一句話摘要，一次 12 集）判斷，無關的標成非市場內容"""
-    job.status = "running"
-    try:
+    with core.job_guard(job):
         job.title = "篩選已分析集數裡跟交易市場無關的"
         todo = []
         for d in core.video_dirs():
@@ -270,14 +261,14 @@ def run_scan(job, on_off=None) -> None:
             if not rf.exists():
                 continue
             mf = core.fp(d, "meta.json")
-            meta = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+            meta = core.read_json(mf) if mf.exists() else {}
             if meta.get("off_topic") or meta.get("on_topic_confirmed") or meta.get("hidden"):
                 continue
             ch = next((c for c in watch.STATE.get("channels", []) if c["id"] == meta.get("channel_id")), None)
             cat = watch.get_cat(ch.get("category", "")) if ch else None
             if not enabled(cat):
                 continue
-            r = json.loads(rf.read_text(encoding="utf-8"))
+            r = core.read_json(rf)
             sm = r.get("summary", {})
             title = meta.get("title") or sm.get("title", d.name)
             pts = "；".join(str(x) for x in (sm.get("key_points") or [])[:12])
@@ -316,13 +307,6 @@ def run_scan(job, on_off=None) -> None:
                     job.say(f"（移出點名紀錄失敗：{e}）")
         job.status = "done"
         job.say(f"完成：檢查 {len(todo)} 集，標成非市場內容 {len(off)} 集", "完成", 1.0)
-    except core.Cancelled:
-        job.status = "cancelled"
-        job.say("已取消", "已取消")
-    except Exception as e:
-        job.status = "error"
-        job.error = str(e)
-        job.say(f"錯誤：{e}", "發生錯誤")
 
 
 def seed() -> None:

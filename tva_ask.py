@@ -18,7 +18,6 @@ import time
 import urllib.request
 import uuid
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 
@@ -95,7 +94,7 @@ def _src(v: dict) -> str:
 
 def _video_chunks(v: dict) -> list[dict]:
     rf = core.fp(core.OUTPUT / v["id"], "result.json")
-    r = json.loads(rf.read_text(encoding="utf-8"))
+    r = core.read_json(rf)
     base = {"kind": "seg", "ref": v["id"], "channel": v.get("channel", ""), "channel_id": v.get("channel_id", ""),
             "cat": "", "title": v.get("title", ""), "date": core.local_date(v.get("published") or v.get("created") or 0),
             "url": v.get("url", ""), "src": _src(v)}
@@ -126,7 +125,7 @@ def _video_chunks(v: dict) -> list[dict]:
 
 def _report_chunks(rp: dict) -> list[dict]:
     p = report.report_path(rp["id"])
-    r = json.loads(p.read_text(encoding="utf-8"))
+    r = core.read_json(p)
     md = re.sub(r"\n## 本版更新（.*?(?=\n## )", "\n", r.get("report_md", ""), flags=re.S)
     label = ("週報 " + r.get("start", "") + "～" + r.get("date", "")) if rp.get("kind") == "week" else ("日報 " + r.get("date", ""))
     base = {"kind": "rep", "ref": rp["id"], "channel": f"📊 {r.get('category', '')}{label}", "channel_id": "",
@@ -244,7 +243,7 @@ def search(q: str, scope: dict, k: int = 14) -> list[dict]:
     if scope.get("report"):
         p = report.report_path(scope["report"])
         if p and p.exists():
-            rep_vids = {v["id"] for v in json.loads(p.read_text(encoding="utf-8")).get("videos", [])}
+            rep_vids = {v["id"] for v in core.read_json(p).get("videos", [])}
     for i, m in enumerate(meta):
         cat = m["cat"] or cat_of.get(m["channel_id"], "")
         if scope.get("video") and (m["ref"] != scope["video"] or m["kind"] == "sum"):
@@ -344,7 +343,7 @@ def ask(q: str, scope: dict, history: list[dict], st: core.Settings) -> dict:
 # ------------------------------------------------------------------ 對話紀錄
 def _hist() -> list[dict]:
     try:
-        return json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        return core.read_json(HISTORY_FILE)
     except Exception:
         return []
 

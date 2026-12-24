@@ -165,7 +165,7 @@ def export_base(key: str) -> str:
 
 def md_path(json_path: Path) -> Path:
     """資料 json → 使用者看的最新版報告 md（output/報告/分類/日期_vN.md）"""
-    r = json.loads(json_path.read_text(encoding="utf-8"))
+    r = core.read_json(json_path)
     return json_path.parent.parent / f"{export_base(json_path.stem)}_v{int(r.get('version', 1))}.md"
 
 
@@ -174,7 +174,7 @@ def old_version(rid: str, v: int) -> dict | None:
     if not p:
         return None
     f = old_dir(p.parent.parent) / f"{p.stem}_第{int(v)}版.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    return core.read_json(f) if f.exists() else None
 
 
 def delete_report(rid: str) -> bool:
@@ -205,7 +205,7 @@ def rename_cat_dir(old: str, new: str) -> None:
         data_dir(a).rename(data_dir(b))
     for f in list(data_dir(b).glob("*.json")) + list(old_dir(b).glob("*.json")):  # 報告裡記的分類名稱也改
         try:
-            r = json.loads(f.read_text(encoding="utf-8"))
+            r = core.read_json(f)
             r["category"], r["id"] = new, f"{b.name}/{r.get('key') or r.get('date', f.stem[:10])}"
             core.write_atomic(f, json.dumps(r, ensure_ascii=False, indent=1))
         except Exception:
@@ -220,7 +220,7 @@ def list_reports() -> list[dict]:
         return items
     for f in [*REPORTS.glob(f"*/{DATA_DIR}/????-??-??.json"), *REPORTS.glob(f"*/{DATA_DIR}/{WEEK_PREFIX}????-??-??.json")]:
         try:
-            r = json.loads(f.read_text(encoding="utf-8"))
+            r = core.read_json(f)
             items.append({k: r.get(k) for k in ("category", "category_id", "date", "title", "created")}
                          | {"kind": "week" if is_week(f.stem) else "day", "start": r.get("start", ""),
                             "count": len(r.get("videos", [])), "version": r.get("version", 1),
@@ -244,7 +244,7 @@ def collect(cat_id: str, date: str) -> list[dict]:
             continue  # 非市場內容不進報告
         if meta.get("channel_id") not in chans or core.local_date(meta.get("published", 0)) != date:
             continue
-        r = json.loads(rf.read_text(encoding="utf-8"))
+        r = core.read_json(rf)
         vids.append({"id": core.vid_of(d), "channel": meta.get("channel") or chans[meta["channel_id"]]["name"],
                      "title": meta.get("title") or r["summary"].get("title", d.name),
                      "name": meta.get("name") or d.name, "url": meta.get("url") or r.get("source", ""),
@@ -436,8 +436,7 @@ def make_settings(cat: dict, date: str) -> core.Settings:
 
 
 def run_report_job(job: core.Job) -> None:
-    job.status = "running"
-    try:
+    with core.job_guard(job):
         cat_id, date = job.settings.source[len(PREFIX):].split("|", 1)
         cat = watch.get_cat(cat_id)
         if not cat:
@@ -506,13 +505,6 @@ def run_report_job(job: core.Job) -> None:
         full = (f"{md}\n\n---\n## 本日納入的影片（{len(vids)} 支）\n{listing}\n\n"
                 f"> 分類：{cat['name']}｜影片發布日期：{date}｜產生時間：{time.strftime('%Y-%m-%d %H:%M')}｜{engine}｜{extra['mode']}\n")
         save_report(job, llm, cat, cat_id, date, md, full, title, engine, vids, keep, extra)
-    except core.Cancelled:
-        job.status = "cancelled"
-        job.say("已取消", "已取消")
-    except Exception as e:
-        job.status = "error"
-        job.error = str(e)
-        job.say(f"錯誤：{e}", "發生錯誤")
 
 
 def save_report(job, llm, cat: dict, cat_id: str, date: str, md: str, full: str, title: str, engine: str,
@@ -523,7 +515,7 @@ def save_report(job, llm, cat: dict, cat_id: str, date: str, md: str, full: str,
     od.mkdir(parents=True, exist_ok=True)
     rid = f"{d.name}/{date}"
     jf = dd / f"{date}.json"
-    prev = json.loads(jf.read_text(encoding="utf-8")) if jf.exists() else None
+    prev = core.read_json(jf) if jf.exists() else None
     version = (prev.get("version", 1) + 1) if prev else 1
     changes = {}
     if prev:
@@ -569,7 +561,7 @@ def run_weekly(job: core.Job, cat: dict, key: str) -> None:
         vids += dv
         rp = report_path(reps[d]["id"]) if d in reps else None
         if rp and rp.exists():
-            r = json.loads(rp.read_text(encoding="utf-8"))
+            r = core.read_json(rp)
             body = re.sub(r"\n## 本版更新（.*?(?=\n## )", "\n", r.get("report_md", ""), flags=re.S)
             blocks.append((d, f"## {md_day(d)} 日報（{len(r.get('videos', []))} 支）\n{body}"))
         elif dv:

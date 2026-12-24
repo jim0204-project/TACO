@@ -23,7 +23,6 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import fields as dc_fields
-from pathlib import Path
 
 import tva_core as core
 
@@ -46,7 +45,7 @@ def load() -> None:
     global STATE
     if WATCH_FILE.exists():
         try:
-            STATE = json.loads(WATCH_FILE.read_text(encoding="utf-8"))
+            STATE = core.read_json(WATCH_FILE)
         except Exception:
             pass
     STATE.setdefault("interval_min", 30)

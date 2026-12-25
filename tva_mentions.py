@@ -224,26 +224,102 @@ def not_company(name: str) -> str:
     return ""
 
 
-# 簡稱剛好是另一家公司名稱的開頭：比對簡稱前先把較長的名稱遮掉，「南亞科」不能算成提到「南亞」
-LONGER_NAMES = {"南亞": "南亞科"}
+# ---- 最長名稱優先：「華新科」不能算成提到「華新」、「中華電」不能算成提到「華電」
+_longer = {"mtime": None, "data": {}}
 
 
-def mask_longer(name: str, text: str) -> str:
-    """把 text（繁體）裡比 name 更長的另一家公司名稱遮成等長的空字元，位置不變"""
-    k = LONGER_NAMES.get(name)
-    return text.replace(k, "\0" * len(k)) if k else text
+def longer_names(code: str) -> list[tuple[str, str]]:
+    """名稱裡包含這家公司名稱（或簡稱）的其他台股：[(較長的名稱, 代號)]，長的在前；不是台股就沒有"""
+    tw = ground.tw_stocks()
+    if code not in tw:
+        return []
+    a = alias_table()
+    if _longer["mtime"] != _alias["mtime"]:
+        _longer.update(mtime=_alias["mtime"], data={})
+    if code not in _longer["data"]:
+        short = code_names(code)
+        every = [(norm(v["name"]).rstrip("*"), c) for c, v in tw.items()] + [(k, c) for k, c in a["tw"].items() if c in tw]
+        _longer["data"][code] = sorted({(n, c) for n, c in every if c != code and n not in short and any(k in n for k in short)},
+                                       key=lambda t: (-len(t[0]), t))
+    return _longer["data"][code]
 
 
-def mentions_any(keys, text: str) -> bool:
-    """text 有沒有提到 keys（正規化後的各種說法）其中之一；只出現較長的另一家公司名稱不算"""
-    t = core.to_trad(text or "", phrases=False).replace("臺", "台")
-    return any(k in norm(mask_longer(k, t)) for k in keys)
+def mask_longer(code: str, text: str) -> str:
+    """把 text（繁體）裡較長的其他公司名稱遮成等長的空字元，位置不變"""
+    for n, _ in longer_names(code):
+        text = text.replace(n, "\0" * len(n))
+    return text
 
 
-def longer_company(name: str, quote: str) -> str:
-    """原句只講到較長的那家公司（只講「南亞科」、沒有另外講「南亞」）→ 回傳那家公司的名稱，否則空字串"""
-    k = LONGER_NAMES.get(name)
-    return k if k and mentions_any({k}, quote) else ""
+def plain(text: str) -> str:
+    return core.to_trad(text or "", phrases=False).replace("臺", "台")
+
+
+def mentions_any(code: str, keys, text: str) -> bool:
+    """text 有沒有提到這家公司（keys：正規化後的各種說法）；只出現名稱更長的另一家公司不算"""
+    t = norm(mask_longer(code, plain(text)))
+    return any(k in t for k in keys)
+
+
+def longer_company(code: str, text: str) -> str:
+    """text 裡名稱更長的另一家公司 → 代號；沒有、超過一家、或只是特別股名稱（富邦特選…）→ 空字串"""
+    t, hit = plain(text), set()
+    for n, c in longer_names(code):
+        if n in t:
+            hit.add(c)
+            t = t.replace(n, "\0" * len(n))
+    c = hit.pop() if len(hit) == 1 else ""
+    return c if c and ground.tw_stocks()[c].get("type") != "PREFERRED" else ""
+
+
+def record_keys(m: dict) -> set[str]:
+    """一筆點名的公司有哪些說法；講者說法本身就是另一家較長的名稱時不算"""
+    code, said = m["個股代號"], m["講者說法"]
+    return {k for k in code_names(code) | {norm(code)} | (set() if longer_company(code, said) else {norm(said)}) if len(k) >= 2}
+
+
+_checked = {}   # 核對過的（代號、說法、原句）→ 結果；狀態檔每集都會更新，不用每次重算全部
+
+
+def code_check(m: dict) -> tuple[str, str]:
+    """核對一筆點名的代號 →（"改", 正確代號）、（"人工確認", 較長名稱的代號）或（"", ""）"""
+    alias_table()
+    k = (_alias["mtime"], m["個股代號"], m["講者說法"], m["逐字稿原句"])
+    if k not in _checked:
+        _checked[k] = _code_check(m)
+    return _checked[k]
+
+
+def _code_check(m: dict) -> tuple[str, str]:
+    code, quote = m["個股代號"], m["逐字稿原句"]
+    names = [n for n, _ in longer_names(code)]
+    if not names or not any(n in plain(quote) for n in names):
+        # 名稱被空白斷開（「長榮 航太」「華電 網立」）：分不出是哪一家
+        return ("人工確認", "") if any(n in norm(quote) for n in names) else ("", "")
+    other = longer_company(code, quote)
+    if other and not mentions_any(code, record_keys(m), quote):
+        return "改", other
+    return "人工確認", other
+
+
+def merge_same(ms: list[dict]) -> list[dict]:
+    """代號、原句、看法都相同的合併成一筆：留資訊較完整的，把另一筆的主題併進去；「無法辨識」要名稱也相同才算同一家"""
+    groups = {}
+    for m in ms:
+        who = norm(m["個股名稱"]) if m["個股代號"] == "無法辨識" else ""
+        groups.setdefault((m["個股代號"], who, m["逐字稿原句"], m["看法"]), []).append(m)
+    out = []
+    for g in groups.values():
+        best = max(g, key=lambda m: ((m["期間"] != "沒說") + (m["說話者"] != "無法判斷") + bool(m["主題或產業"]), len(m["講者說法"])))
+        if len(g) > 1:
+            topic = best["主題或產業"]
+            for m in g:
+                for part in re.split(r"[、，,/；;]", m["主題或產業"]):
+                    if part.strip() and part.strip() not in topic:
+                        topic = f"{topic}、{part.strip()}" if topic else part.strip()
+            best = best | {"主題或產業": topic}
+        out.append(best)
+    return out
 
 
 def resolve(name: str, code: str, market: str, transcript_norm: str) -> tuple[str, str, str]:
@@ -269,8 +345,10 @@ def resolve(name: str, code: str, market: str, transcript_norm: str) -> tuple[st
     if m and not c:
         c, n = m.group(1), m.group(2)
     if c in tw:
+        if n not in idx and longer_company(c, n):  # 「統一超商」給了 1216 → 其實是 2912 統一超
+            c = longer_company(c, n)
         official = norm(tw[c]["name"])
-        if not n or n == norm(c) or n == official or official.startswith(n) or mask_longer(official, n).startswith(official):
+        if not n or n == norm(c) or n == official or official.startswith(n) or mask_longer(c, n).startswith(official):
             return c, tw[c]["name"], "台股"
     if n in idx:
         cc = idx[n]
@@ -326,8 +404,10 @@ def dict_candidates(text: str) -> list[str]:
         nm = v["name"].replace("臺", "台")
         if len(nm) < 2 or nm in AMBIG or v.get("type", "").startswith("ETF_BOND"):
             continue
-        tm = mask_longer(nm, t)
-        if nm in found or nm not in tm:
+        if nm in found or nm not in t:
+            continue
+        tm = mask_longer(code, t)
+        if nm not in tm:
             continue
         if len(nm) == 2 and not re.search(rf"{re.escape(nm)}.{{0,6}}(股|檔|公司|營收|股價|漲|跌|EPS|財報|法說|訂單|毛利)|(股票|個股|這檔|這家).{{0,4}}{re.escape(nm)}", tm):
             continue  # 兩個字的名稱常是一般用語（世界、全家），前後要有股票相關字眼才算
@@ -394,7 +474,7 @@ class Locator:
         return None
 
 
-def trim_quote(seg_text: str, name: str, ai_quote: str, limit: int = 120) -> str:
+def trim_quote(seg_text: str, name: str, ai_quote: str, code: str = "", limit: int = 120) -> str:
     """逐字稿一段太長時，只留提到這家公司的那一句（前後以空白、標點切開，原文不改字）"""
     t = seg_text.strip()
     if len(t) <= limit:
@@ -402,7 +482,7 @@ def trim_quote(seg_text: str, name: str, ai_quote: str, limit: int = 120) -> str
     pieces = re.split(r"(?<=[\s，。！？；,!?;])", t)
     tt = core.to_trad(t, phrases=False)
     nt = core.to_trad(name, phrases=False)
-    pos = mask_longer(nt, tt).find(nt) if name else -1
+    pos = mask_longer(code, tt).find(nt) if name else -1
     if pos < 0 and ai_quote:
         q = norm(ai_quote)[:6]
         pos = next((i for i in range(len(t)) if norm(t[i:i + 12]).startswith(q)), -1) if q else -1
@@ -705,7 +785,8 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
         missing.append(cand)
     for k, cand in enumerate(missing[:40]):
         parts = cand.split(" ", 1)
-        hits = [i for i, t_ in enumerate(trad_segs) if any(p_ in mask_longer(p_, t_) for p_ in parts)]
+        cc = parts[0] if len(parts) > 1 else tw_name_index().get(norm(cand), "")
+        hits = [i for i, t_ in enumerate(trad_segs) if any(p_ in mask_longer(cc, t_) for p_ in parts)]
         if not hits:
             continue
         job.say(f"點名紀錄：確認名單比對到的「{cand}」", f"點名確認 {k + 1}/{len(missing)}", p1 - 0.02)
@@ -740,12 +821,13 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
         keys |= code_names(code)
 
         def says(t: str) -> bool:
-            return mentions_any(keys, t)
+            return mentions_any(code, keys, t)
 
-        other = "" if says(quote) else longer_company(official, quote)
-        if other:  # AI 寫「南亞」，但原句講的是「南亞科」：改標南亞科
-            name = other
-            code, official, market = resolve(name, "", "台股", tnorm)
+        said = name
+        other = "" if says(quote) else longer_company(code, quote)
+        if other:  # AI 寫「華新」，但原句講的是「華新科」：代號和名稱改成華新科
+            code, official = other, ground.tw_stocks()[other]["name"]
+            name = official
         elif not says(quote):
             # 原句裡沒有這家公司：改用前後兩句內真的提到它的那一句，都沒有就不記
             j = max(0, sum(1 for s_ in segs if s_["start"] <= sec) - 1)
@@ -755,7 +837,7 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
                 dropped.append({"name": name, "quote": quote, "原因": "原句與前後兩句都沒有提到這家公司"})
                 continue
             quote, sec = alt.get("text", "").strip(), alt["start"]
-        quote = trim_quote(quote, name, str(x.get("quote") or ""))
+        quote = trim_quote(quote, name, str(x.get("quote") or ""), code)
         short = official.split("（")[0]
         if code != "無法辨識" and market == "台股" and norm(name) in AMBIG and not has_stock_context(name, quote, code):
             dropped.append({"name": name, "quote": quote, "原因": f"「{name}」是一般用語或和外國公司同名，原句沒有股票脈絡"})
@@ -779,7 +861,7 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
             continue
         # 對不到代號：代號標「無法辨識」，名稱保留講者在逐字稿裡的原始說法（簡稱、英文名），不留空
         extra = {"候選名稱": candidates(name)} if code == "無法辨識" else {}
-        picked[key] = {"個股代號": code, "個股名稱": official if code != "無法辨識" else name, "講者說法": name, "市場": market,
+        picked[key] = {"個股代號": code, "個股名稱": official if code != "無法辨識" else name, "講者說法": said, "市場": market,
                        "主題或產業": str(x.get("topic") or "").strip(), "看法": view, "期間": horizon,
                        "說話者": spk, "是否業配": ad_flag(sec), "逐字稿原句": quote,
                        "影片時間點": core.fmt_ts(sec), "時間秒": round(sec, 1), **extra}
@@ -789,6 +871,8 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
         view_fixed = verify_views(llm, mentions, segs, channel, date, who)
     else:
         view_fixed = 0
+    mentions = merge_same(mentions)  # 看法核對後可能變成同代號、同原句、同看法
+    unresolved = sum(m["個股代號"] == "無法辨識" for m in mentions)
     st = job.settings
     return {
         "id": job.video_id, "頻道": channel, "集數標題": title,
@@ -1041,6 +1125,28 @@ def status_snapshot(cat_name: str = "股票") -> dict:
 EXTRA_STATUS = None  # app 設定：回傳要另外寫進狀態.json 的欄位（例如回補進度）
 
 
+REVIEW_NAME = "代號待人工確認.csv"
+
+
+def write_review(cat_name: str = "股票") -> int:
+    """原句同時有短名稱和較長名稱（南亞、南亞科）而標成短的那家：不自動改，列進 代號待人工確認.csv"""
+    import csv
+    import io
+    tw, buf, n = ground.tw_stocks(), io.StringIO(), 0
+    w = csv.writer(buf)
+    w.writerow(["原始發布時間", "頻道", "集數標題", "影片時間點", "目前代號", "目前名稱", "原句裡較長的名稱", "看法", "逐字稿原句"])
+    for e in _all_episodes(cat_name):
+        for m in e.get("點名清單", []):
+            if code_check(m)[0] == "人工確認":
+                t = plain(m["逐字稿原句"])
+                longer = "、".join(dict.fromkeys(f"{c} {tw[c]['name']}" for k, c in longer_names(m["個股代號"]) if k in t or k in norm(t)))
+                w.writerow([e.get("原始發布時間", ""), e.get("頻道", ""), e.get("集數標題", ""), m["影片時間點"],
+                            m["個股代號"], m["個股名稱"], longer, m["看法"], m["逐字稿原句"]])
+                n += 1
+    core.write_atomic(_status_dir(cat_name) / REVIEW_NAME, "\ufeff" + buf.getvalue())
+    return n
+
+
 def write_status(event: str = "", cat_name: str = "股票") -> dict:
     """更新 _點名資料/狀態.json；有 event（頻道完成、一批完成）就加進通知待送"""
     with LOCK:
@@ -1060,6 +1166,10 @@ def write_status(event: str = "", cat_name: str = "股票") -> dict:
                 pass
         st["最近事件"] = (([{"時間": st["更新時間"], "事件": event}] if event else []) + old.get("最近事件", []))[:30]
         core.write_atomic(f, json.dumps(st, ensure_ascii=False, indent=1))
+        try:
+            write_review(cat_name)
+        except Exception:
+            pass  # 例如檔案正用 Excel 開著：下一集做完再寫
         if event and config.personal("outbox"):
             ob = d / OUTBOX_NAME
             try:

@@ -224,6 +224,28 @@ def not_company(name: str) -> str:
     return ""
 
 
+# 簡稱剛好是另一家公司名稱的開頭：比對簡稱前先把較長的名稱遮掉，「南亞科」不能算成提到「南亞」
+LONGER_NAMES = {"南亞": "南亞科"}
+
+
+def mask_longer(name: str, text: str) -> str:
+    """把 text（繁體）裡比 name 更長的另一家公司名稱遮成等長的空字元，位置不變"""
+    k = LONGER_NAMES.get(name)
+    return text.replace(k, "\0" * len(k)) if k else text
+
+
+def mentions_any(keys, text: str) -> bool:
+    """text 有沒有提到 keys（正規化後的各種說法）其中之一；只出現較長的另一家公司名稱不算"""
+    t = core.to_trad(text or "", phrases=False).replace("臺", "台")
+    return any(k in norm(mask_longer(k, t)) for k in keys)
+
+
+def longer_company(name: str, quote: str) -> str:
+    """原句只講到較長的那家公司（只講「南亞科」、沒有另外講「南亞」）→ 回傳那家公司的名稱，否則空字串"""
+    k = LONGER_NAMES.get(name)
+    return k if k and mentions_any({k}, quote) else ""
+
+
 def resolve(name: str, code: str, market: str, transcript_norm: str) -> tuple[str, str, str]:
     """→（代號, 正式名稱, 市場）；對不到就（"無法辨識", 講者說法, 市場）"""
     tw, idx = ground.tw_stocks(), tw_name_index()
@@ -248,7 +270,7 @@ def resolve(name: str, code: str, market: str, transcript_norm: str) -> tuple[st
         c, n = m.group(1), m.group(2)
     if c in tw:
         official = norm(tw[c]["name"])
-        if not n or n == norm(c) or n == official or official.startswith(n) or n.startswith(official):
+        if not n or n == norm(c) or n == official or official.startswith(n) or mask_longer(official, n).startswith(official):
             return c, tw[c]["name"], "台股"
     if n in idx:
         cc = idx[n]
@@ -304,9 +326,10 @@ def dict_candidates(text: str) -> list[str]:
         nm = v["name"].replace("臺", "台")
         if len(nm) < 2 or nm in AMBIG or v.get("type", "").startswith("ETF_BOND"):
             continue
-        if nm in found or nm not in t:
+        tm = mask_longer(nm, t)
+        if nm in found or nm not in tm:
             continue
-        if len(nm) == 2 and not re.search(rf"{re.escape(nm)}.{{0,6}}(股|檔|公司|營收|股價|漲|跌|EPS|財報|法說|訂單|毛利)|(股票|個股|這檔|這家).{{0,4}}{re.escape(nm)}", t):
+        if len(nm) == 2 and not re.search(rf"{re.escape(nm)}.{{0,6}}(股|檔|公司|營收|股價|漲|跌|EPS|財報|法說|訂單|毛利)|(股票|個股|這檔|這家).{{0,4}}{re.escape(nm)}", tm):
             continue  # 兩個字的名稱常是一般用語（世界、全家），前後要有股票相關字眼才算
         found.append(nm)
     for alias in [*US_ALIAS, *OTHER_ALIAS]:
@@ -378,7 +401,8 @@ def trim_quote(seg_text: str, name: str, ai_quote: str, limit: int = 120) -> str
         return t
     pieces = re.split(r"(?<=[\s，。！？；,!?;])", t)
     tt = core.to_trad(t, phrases=False)
-    pos = tt.find(core.to_trad(name, phrases=False)) if name else -1
+    nt = core.to_trad(name, phrases=False)
+    pos = mask_longer(nt, tt).find(nt) if name else -1
     if pos < 0 and ai_quote:
         q = norm(ai_quote)[:6]
         pos = next((i for i in range(len(t)) if norm(t[i:i + 12]).startswith(q)), -1) if q else -1
@@ -681,7 +705,7 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
         missing.append(cand)
     for k, cand in enumerate(missing[:40]):
         parts = cand.split(" ", 1)
-        hits = [i for i, t_ in enumerate(trad_segs) if any(p_ in t_ for p_ in parts)]
+        hits = [i for i, t_ in enumerate(trad_segs) if any(p_ in mask_longer(p_, t_) for p_ in parts)]
         if not hits:
             continue
         job.say(f"點名紀錄：確認名單比對到的「{cand}」", f"點名確認 {k + 1}/{len(missing)}", p1 - 0.02)
@@ -716,9 +740,13 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
         keys |= code_names(code)
 
         def says(t: str) -> bool:
-            return any(k in norm(t) for k in keys)
+            return mentions_any(keys, t)
 
-        if not says(quote):
+        other = "" if says(quote) else longer_company(official, quote)
+        if other:  # AI 寫「南亞」，但原句講的是「南亞科」：改標南亞科
+            name = other
+            code, official, market = resolve(name, "", "台股", tnorm)
+        elif not says(quote):
             # 原句裡沒有這家公司：改用前後兩句內真的提到它的那一句，都沒有就不記
             j = max(0, sum(1 for s_ in segs if s_["start"] <= sec) - 1)
             near = [segs[x_] for x_ in sorted(range(max(0, j - 2), min(len(segs), j + 3)), key=lambda x_: abs(x_ - j))]

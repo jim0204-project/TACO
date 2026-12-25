@@ -244,10 +244,46 @@ def longer_names(code: str) -> list[tuple[str, str]]:
     return _longer["data"][code]
 
 
+# 空格後面只剩一個字時，跟下一個字合起來是這些詞就不算公司名稱（「台塑 化工股」不是台塑化）
+SPLIT_WORDS = set("""科技 科學 化工 化學 化妝 化纖 化肥 鋼鐵 鋼材 鋼價 鋼筋 網路 網通 網站 網友 建設 建材 建商 建築 建議 電子 電信 電機 電力 電動 電池
+電腦 電視 電商 電價 電源 電廠 金融 金控 金額 金屬 金價 金管 航空 航運 航線 航海 超過 超級 超越 超強 超漲 超跌 證券 證實 證明 實際 實在 實力 實業 實現
+光電 光學 光通 光是 生技 生物 生產 生意 通訊 通路 通過 通膨 通通 國際 國家 國內 國外 工業 工程 工具 特別 特殊 特色 創新 創高 創下 達到 達成""".split())
+
+
+def spaced(name: str, text: str) -> tuple[list[str], bool]:
+    """name 中間被空格斷開的寫法（「長榮 航太」）→（確定是這個名稱的寫法, 有沒有分不出來的）"""
+    if len(name) < 3 or not re.search(r"\s", text):
+        return [], False
+    sure, unsure = [], False
+    for m in re.finditer(r"\s*".join(map(re.escape, name)), text):
+        parts = m.group().split()
+        if len(parts) < 2:
+            continue
+        if len(parts[0]) >= 2 and (len(parts[-1]) >= 2 or parts[-1] + text[m.end():m.end() + 1] not in SPLIT_WORDS):
+            sure.append(m.group())
+        else:
+            unsure = True
+    return sure, unsure
+
+
+def has_name(name: str, text: str) -> bool:
+    """text 有沒有這個名稱；中間有空格的也認得"""
+    return name in text or bool(spaced(name, text)[0])
+
+
+def _mask(name: str, text: str) -> tuple[str, bool]:
+    """→（把 name 遮成等長空字元後的 text, 有沒有出現）"""
+    found = False
+    for w in [name, *spaced(name, text)[0]]:
+        if w in text:
+            text, found = text.replace(w, "\0" * len(w)), True
+    return text, found
+
+
 def mask_longer(code: str, text: str) -> str:
     """把 text（繁體）裡較長的其他公司名稱遮成等長的空字元，位置不變"""
     for n, _ in longer_names(code):
-        text = text.replace(n, "\0" * len(n))
+        text = _mask(n, text)[0]
     return text
 
 
@@ -265,9 +301,9 @@ def longer_company(code: str, text: str) -> str:
     """text 裡名稱更長的另一家公司 → 代號；沒有、超過一家、或只是特別股名稱（富邦特選…）→ 空字串"""
     t, hit = plain(text), set()
     for n, c in longer_names(code):
-        if n in t:
+        t, found = _mask(n, t)
+        if found:
             hit.add(c)
-            t = t.replace(n, "\0" * len(n))
     c = hit.pop() if len(hit) == 1 else ""
     return c if c and ground.tw_stocks()[c].get("type") != "PREFERRED" else ""
 
@@ -293,8 +329,8 @@ def code_check(m: dict) -> tuple[str, str]:
 def _code_check(m: dict) -> tuple[str, str]:
     code, quote = m["個股代號"], m["逐字稿原句"]
     names = [n for n, _ in longer_names(code)]
-    if not names or not any(n in plain(quote) for n in names):
-        # 名稱被空白斷開（「長榮 航太」「華電 網立」）：分不出是哪一家
+    if not names or not any(has_name(n, plain(quote)) for n in names):
+        # 名稱被空格斷開，而且分不出是哪一家（「台塑 化工股」）
         return ("人工確認", "") if any(n in norm(quote) for n in names) else ("", "")
     other = longer_company(code, quote)
     if other and not mentions_any(code, record_keys(m), quote):
@@ -393,6 +429,7 @@ def looks_like_product(name: str) -> bool:
 def dict_candidates(text: str) -> list[str]:
     """逐字稿裡出現的台股正式名稱、美股常見名稱、用數字講的代號（字典比對；2 字的常用詞要有股票相關字眼）"""
     t = core.to_trad(text, phrases=False).replace("臺", "台")
+    tight = re.sub(r"\s", "", t)
     found = []
     for code in re.findall(r"(?<![\d.])(00\d{2,4}[A-Z]?|[1-9]\d{3})(?![\d.%％年月日號點萬億元塊])", t):
         info = ground.tw_stocks().get(code)
@@ -404,10 +441,12 @@ def dict_candidates(text: str) -> list[str]:
         nm = v["name"].replace("臺", "台")
         if len(nm) < 2 or nm in AMBIG or v.get("type", "").startswith("ETF_BOND"):
             continue
-        if nm in found or nm not in t:
+        if nm in found:
             continue
+        if nm not in t and not (len(nm) >= 4 and nm in tight and any(len(w.split()[-1]) >= 2 for w in spaced(nm, t)[0])):
+            continue  # 中間有空格的，前後都至少兩個字才列入（「長榮 航太」；「台灣 大盤」不是台灣大）
         tm = mask_longer(code, t)
-        if nm not in tm:
+        if not has_name(nm, tm):
             continue
         if len(nm) == 2 and not re.search(rf"{re.escape(nm)}.{{0,6}}(股|檔|公司|營收|股價|漲|跌|EPS|財報|法說|訂單|毛利)|(股票|個股|這檔|這家).{{0,4}}{re.escape(nm)}", tm):
             continue  # 兩個字的名稱常是一般用語（世界、全家），前後要有股票相關字眼才算
@@ -786,7 +825,7 @@ def extract(job, llm, info: dict, segs: list[dict], p0: float = 0.9, p1: float =
     for k, cand in enumerate(missing[:40]):
         parts = cand.split(" ", 1)
         cc = parts[0] if len(parts) > 1 else tw_name_index().get(norm(cand), "")
-        hits = [i for i, t_ in enumerate(trad_segs) if any(p_ in mask_longer(cc, t_) for p_ in parts)]
+        hits = [i for i, t_ in enumerate(trad_segs) if any(has_name(p_, mask_longer(cc, t_)) for p_ in parts)]
         if not hits:
             continue
         job.say(f"點名紀錄：確認名單比對到的「{cand}」", f"點名確認 {k + 1}/{len(missing)}", p1 - 0.02)

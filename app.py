@@ -1345,7 +1345,27 @@ def _ts(*args: str, timeout: int = 20) -> subprocess.CompletedProcess:
                           creationflags=core.NO_WINDOW)
 
 
+REMOTE_LOCK = threading.Lock()
+
+
+def remote_guard() -> None:
+    """開啟遠端連線；沒接上就自動重試（重開機後 Tailscale 常比 TACO 晚準備好）：前 10 分鐘每 30 秒，之後每 5 分鐘"""
+    t0 = time.time()
+    while True:
+        try:
+            if not REMOTE.get("ok") and config.load().get("remote_enabled", True):
+                start_remote()
+        except Exception as e:
+            logline(f"remote guard error: {e}")
+        time.sleep(30 if time.time() - t0 < 600 else 300)
+
+
 def start_remote() -> None:
+    with REMOTE_LOCK:
+        _start_remote()
+
+
+def _start_remote() -> None:
     if not config.load().get("remote_enabled", True):
         REMOTE.update(ok=False, enabled=False, error="遠端連線已關閉（設定 → 遠端連線 可以開啟）")
         return
@@ -1489,7 +1509,7 @@ def main() -> None:
                      daemon=True).start()
     logline(f"started at {URL}")
     if "--no-remote" not in sys.argv:
-        threading.Thread(target=start_remote, daemon=True).start()
+        threading.Thread(target=remote_guard, daemon=True).start()
     if "--no-browser" not in sys.argv:
         webbrowser.open(URL)
 

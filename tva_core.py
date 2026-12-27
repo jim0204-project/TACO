@@ -480,20 +480,90 @@ MAX_ANSWER = 10000
 MAX_CAPTION = 800      # 一張畫面的描述（正常不到 300 字）
 
 
-def ollama_answer(payload: dict, limit: int, check=None, note=None) -> str:
+OLLAMA_LOCK = threading.Lock()
+_OLLAMA_TRY = [0.0]      # 上次由 TACO 啟動 Ollama 的時間
+
+
+def ollama_up() -> bool:
+    try:
+        with urllib.request.urlopen(OLLAMA_HOST + "/api/version", timeout=5) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def ollama_exe() -> str:
+    """這台電腦的 ollama.exe；Ollama 設在別台電腦、或沒有安裝就回傳空字串"""
+    if not re.match(r"https?://(127\.0\.0\.1|localhost)(:|/|$)", OLLAMA_HOST):
+        return ""
+    p = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama.exe"
+    return str(p) if p.exists() else shutil.which("ollama") or ""
+
+
+def ollama_start() -> bool:
+    """Ollama 沒在執行時，不開視窗把它啟動（重開機後不會自己起來）。已經在跑、或一分鐘內才啟動過就不動"""
+    with OLLAMA_LOCK:
+        exe = ollama_exe()
+        if not exe or time.time() - _OLLAMA_TRY[0] < 60 or ollama_up():
+            return False
+        _OLLAMA_TRY[0] = time.time()
+        subprocess.Popen([exe, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         creationflags=NO_WINDOW, close_fds=True)
+        return True
+
+
+def ollama_wait(job: "Job | None" = None) -> None:
+    """等 Ollama 可以用。佇列工作會一直等（可以取消），不會記成失敗；使用者當場要的（問答等）最多等一分鐘"""
+    t0, told, stage = time.time(), False, job.stage if job else ""
+    while not ollama_up():
+        if not ollama_exe() and "localhost" in OLLAMA_HOST.replace("127.0.0.1", "localhost"):
+            raise RuntimeError("找不到 Ollama，請先安裝（執行「安裝TACO.bat」）")
+        ollama_start()
+        if job:
+            job.check()
+            if not told:
+                told = True
+                job.say("Ollama 沒有在執行：正在啟動，等它準備好再繼續", "等待 Ollama 啟動")
+        if not (job and job.queued_work) and time.time() - t0 > 60:
+            raise RuntimeError("Ollama 沒有回應，已嘗試啟動但一分鐘內沒有成功")
+        time.sleep(2)
+    if told:
+        job.say("Ollama 已經可以使用，繼續", stage)
+
+
+def ollama_answer(payload: dict, limit: int, job: "Job | None" = None, note=None) -> str:
     """問本地模型並拿回完整的回答；寫到長度上限還沒寫完就重做一次，還是不行就丟出 Unfinished"""
     for again in (False, True):
-        if check:
-            check()
+        if job:
+            job.check()
         opts = {**payload["options"], "num_predict": limit}
         if again:   # 換個寫法，避開剛才那個一直重複的迴圈
             opts.update(temperature=0.6, repeat_penalty=1.1)
-        res = _post("/api/chat", {**payload, "options": opts})
+        res = ollama_call("/api/chat", {**payload, "options": opts}, job=job)
         if res.get("done_reason") != "length":
             return strip_think(res["message"]["content"])
         if note and not again:
             note("AI 的回答寫到長度上限還沒寫完（多半是一直重複同樣的話），重做一次")
     raise Unfinished(f"AI 的回答寫到長度上限（{limit:,}）還沒寫完，重做一次也一樣")
+
+
+def ollama_call(path: str, payload: dict, timeout: int = 1800, job: "Job | None" = None) -> dict:
+    """呼叫 Ollama；沒在執行就啟動並等它。回答到一半斷線（Ollama 被關掉或重開）最多重做 2 次"""
+    broken = 0
+    while True:
+        try:
+            return _post(path, payload, timeout)
+        except urllib.error.HTTPError:
+            raise
+        except OSError as e:       # URLError、ConnectionResetError、RemoteDisconnected 都算
+            why = getattr(e, "reason", e)
+            if not isinstance(why, ConnectionError):
+                raise
+            if not isinstance(why, ConnectionRefusedError):
+                broken += 1
+                if broken > 2:
+                    raise
+        ollama_wait(job)
 
 
 def _post(path: str, payload: dict, timeout: int = 1800) -> dict:
@@ -504,6 +574,11 @@ def _post(path: str, payload: dict, timeout: int = 1800) -> dict:
 
 
 def ollama_models() -> list[dict]:
+    if ollama_start():       # 剛開機、Ollama 還沒起來：打開網頁時也順便啟動，稍等一下
+        for _ in range(12):
+            if ollama_up():
+                break
+            time.sleep(0.5)
     try:
         with urllib.request.urlopen(OLLAMA_HOST + "/api/tags", timeout=5) as r:
             data = json.loads(r.read())["models"]
@@ -569,12 +644,12 @@ class LLM:
         limit = min(MAX_ANSWER * (2 if payload["think"] else 1), num_ctx)
         say = lambda msg: self.job.say("  " + msg)
         try:
-            return ollama_answer(payload, limit, self.job.check, say)
+            return ollama_answer(payload, limit, self.job, say)
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")
             if "think" in body.lower():
                 payload.pop("think")
-                return ollama_answer(payload, limit, self.job.check, say)
+                return ollama_answer(payload, limit, self.job, say)
             else:
                 raise RuntimeError(f"Ollama 錯誤 {e.code}: {body}") from e
 
@@ -1028,7 +1103,7 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
                 "model": model, "stream": False, "keep_alive": KEEP_ALIVE,
                 "messages": [{"role": "system", "content": VISION_SYS},
                              {"role": "user", "content": prompt, "images": [img]}],
-                "options": {"num_ctx": 4096, "temperature": 0.2}}, MAX_CAPTION, job.check)
+                "options": {"num_ctx": 4096, "temperature": 0.2}}, MAX_CAPTION, job)
             text = to_trad(text.replace("\n", " "), phrases=False)
         except Cancelled:
             raise

@@ -15,7 +15,6 @@ import re
 import sqlite3
 import threading
 import time
-import urllib.request
 import uuid
 from collections import Counter
 
@@ -28,7 +27,6 @@ import tva_watch as watch
 DB_FILE = core.HERE / "ask_index.sqlite"
 HISTORY_FILE = core.HERE / "ask_history.json"
 EMBED_MODEL = "bge-m3"
-OLLAMA = "http://127.0.0.1:11434"
 
 SYNC_LOCK = threading.Lock()
 HIST_LOCK = threading.Lock()
@@ -63,11 +61,8 @@ def _db() -> sqlite3.Connection:
 def embed(texts: list[str]) -> np.ndarray:
     out = []
     for i in range(0, len(texts), 32):
-        body = json.dumps({"model": EMBED_MODEL, "input": [t[:2000] for t in texts[i:i + 32]],
-                           "keep_alive": "2m"}).encode("utf-8")
-        req = urllib.request.Request(OLLAMA + "/api/embed", body, {"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=300) as r:
-            out += json.loads(r.read())["embeddings"]
+        out += core.ollama_call("/api/embed", {"model": EMBED_MODEL, "input": [t[:2000] for t in texts[i:i + 32]],
+                                               "keep_alive": "2m"}, 300)["embeddings"]
     a = np.asarray(out, dtype=np.float32)
     return a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
 

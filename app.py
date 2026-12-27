@@ -40,6 +40,7 @@ core.MENTIONS_HOOK = mentions.run_for_episode
 import tva_ask as ask
 import tva_push as push
 import tva_config as config
+import tva_idle as idle
 import tva_backup as backup
 
 HOST, PORT = "127.0.0.1", config.port()   # 埠號在 config.json（安裝時或設定頁可改，改了要重新啟動）
@@ -376,12 +377,13 @@ def worker() -> None:
 def _worker_loop() -> None:
     while True:
         with QLOCK:
-            while not PENDING or PAUSED or in_quiet():
+            while not PENDING or PAUSED or in_quiet() or idle.BUSY.is_set():
                 QLOCK.wait(30 if PENDING and not PAUSED else None)
             jid = PENDING.pop(0)
             RUNNING[:] = [jid]
             save_queue()
         job = JOBS[jid]
+        job.queued_work = True
         if not job.cancel_flag.is_set():
             logline(f"start job {job.id} {job.settings.source}")
             is_report = job.settings.source.startswith(report.PREFIX)
@@ -490,6 +492,17 @@ def quiet_guard() -> None:
         except Exception as e:
             logline(f"quiet guard error: {e}")
         time.sleep(15)
+
+
+def idle_changed(busy: bool) -> None:
+    logline("idle: " + ("有人在用電腦，分析先停下" if busy else "電腦閒置，分析繼續"))
+    with QLOCK:
+        QLOCK.notify_all()
+
+
+def running_jobs() -> list[core.Job]:
+    with QLOCK:
+        return [JOBS[i] for i in RUNNING if i in JOBS]
 
 
 BF_CACHE = {"t": 0.0, "videos": []}
@@ -1111,7 +1124,8 @@ def jobs_page(limit: int) -> dict:
         views = [JOBS[i].public() | {"position": 0} for i in run]
         views += [JOBS[i].public() | {"position": n + 1} for n, i in enumerate(pend[:limit])]
         views += [j.public() | {"position": 0} for j in _finished()]
-        return {"jobs": views, "queued": len(pend), "running": len(run), "by_id": by_id, "by_name": by_name, "failed": len(FAILED)}
+        return {"jobs": views, "queued": len(pend), "running": len(run), "by_id": by_id, "by_name": by_name, "failed": len(FAILED),
+                "idle": idle.BUSY.is_set()}
 
 
 def failed_view() -> list[dict]:
@@ -1166,7 +1180,7 @@ def clear_finished(body: dict) -> dict:
 
 def config_view() -> dict:
     q, today = quiet_cfg(), time.strftime("%Y-%m-%d")
-    return backup.public() | {"running_port": PORT, "quiet": {k: q[k] for k in ("enabled", "days", "from", "to", "skip_holidays")},
+    return backup.public() | {"running_port": PORT, "idle": config.personal("idle"), "quiet": {k: q[k] for k in ("enabled", "days", "from", "to", "skip_holidays")},
                               "market": {"open_today": mentions.is_trading_day(today), "until": mentions.trading_days()[2]}}
 
 
@@ -1254,7 +1268,7 @@ GET_JSON = {   # 網址 → 回傳內容
     "/api/failed": failed_view,
     "/api/backfill/status": lambda: next(iter(backfill_status().values()), {}),
     "/api/watch": watch.public,
-    "/api/status": lambda: {"paused": PAUSED, "remote": REMOTE.get("ok", False), "quiet": f"{quiet_cfg()['from']}–{quiet_cfg()['to']}" if in_quiet() else ""},
+    "/api/status": lambda: {"paused": PAUSED, "remote": REMOTE.get("ok", False), "quiet": f"{quiet_cfg()['from']}–{quiet_cfg()['to']}" if in_quiet() else "", "idle": idle.BUSY.is_set()},
     "/api/presets": load_presets,
     "/api/glossary": core.load_glossary,
     "/api/push": push.public,
@@ -1450,7 +1464,10 @@ def main() -> None:
         logline(f"clean leftovers failed: {e}")
     load_failed()
     restore_queue()
+    if idle.in_use():   # 佇列開始前先看一次，免得一開機就搶著跑
+        idle.BUSY.set()
     threading.Thread(target=worker, daemon=True).start()
+    threading.Thread(target=idle.guard, args=(running_jobs, idle_changed), daemon=True).start()
     threading.Thread(target=quiet_guard, daemon=True).start()
     watch.load()
     rel.seed()

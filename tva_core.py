@@ -24,6 +24,8 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Callable
 
+import tva_idle as idle
+
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "output"
 
@@ -637,6 +639,7 @@ class Job:
     created: float = field(default_factory=time.time)
     mentions_error: str = ""        # 總結已完成、但點名紀錄沒寫完的原因（app.py 會另外排一個只補點名的工作）
     procs: list = field(default_factory=list, repr=False)
+    queued_work: bool = False       # 佇列裡的工作（問答、測試等使用者當場要的不用等閒置）
     cancel_flag: threading.Event = field(default_factory=threading.Event, repr=False)
 
     def say(self, msg: str, stage: str | None = None, progress: float | None = None) -> None:
@@ -648,9 +651,13 @@ class Job:
             self.log.append(f"{time.strftime('%H:%M:%S')} {msg}")
             del self.log[:-300]
 
-    def check(self) -> None:
+    def check(self, wait: bool = True) -> None:
+        """取消了就停；佇列工作遇到有人在用電腦（設定有開）就在這裡等，閒置夠久再往下做"""
         if self.cancel_flag.is_set():
             raise Cancelled()
+        while wait and self.queued_work and idle.BUSY.is_set():
+            if self.cancel_flag.wait(1):
+                raise Cancelled()
 
     def cancel(self) -> None:
         self.cancel_flag.set()
@@ -780,8 +787,10 @@ def run_crv(job: Job, out: Path) -> None:
     if re.match(r"https?://", src):
         # 抽幀只用 640px 寬，不必下載 1080p/4K 原檔
         cmd += ["--yt-dlp-arg=-S", "--yt-dlp-arg=res:720"]
+    job.check()
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=crv_env(st),
                          creationflags=NO_WINDOW)
+    idle.adopt(p)
     job.procs.append(p)
     done_flag = threading.Event()
     threading.Thread(target=_watch_crv, args=(job, out, done_flag), daemon=True).start()
@@ -830,7 +839,15 @@ def recover_audio(job: Job, out: Path) -> bool:
             return False
         cmd = find_crv() + [str(vid), "-o", str(tmp), "--whisper-model", st.whisper, "--lang", st.lang,
                             "--fps-floor", "36000", "--max-frames", "3", "--overwrite"]
-        r = subprocess.run(cmd, capture_output=True, env=crv_env(st), creationflags=NO_WINDOW)
+        job.check()
+        r = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=crv_env(st), creationflags=NO_WINDOW)
+        idle.adopt(r)
+        job.procs.append(r)
+        try:
+            r.wait()
+        finally:
+            job.procs.remove(r)
+        job.check()
         localize_files(tmp)
         tj = fp(tmp, "transcript.json")
         if r.returncode != 0 or not tj.exists() or not read_json(tj).get("segments"):
@@ -875,7 +892,7 @@ def prepare_audio(job: Job, tmp_files: list[Path]) -> str:
         with urllib.request.urlopen(req, timeout=60) as r, dl.open("wb") as f:
             total = int(r.headers.get("Content-Length") or 0)
             while True:
-                job.check()
+                job.check(wait=False)       # 下載不會卡，中途停太久連線反而會斷
                 chunk = r.read(1 << 20)
                 if not chunk:
                     break

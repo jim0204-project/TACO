@@ -400,6 +400,14 @@ def save_settings(patch: dict) -> dict:
         if new.get("auto", cur[key]["auto"]) and (new.get("time", cur[key]["time"]) != cur[key]["time"] or not cur[key]["auto"]):
             new["last_auto_day"] = due_day(t, -1)   # 剛開啟或剛改時間：從下一個時間點開始算
         out[key] = new
+    if isinstance(patch.get("idle"), dict):    # 電腦閒置才分析
+        i = patch["idle"]
+        new = {"enabled": bool(i["enabled"])} if "enabled" in i else {}
+        if "minutes" in i:
+            new["minutes"] = int(i["minutes"] or 0)
+            if not 1 <= new["minutes"] <= 240:
+                raise ValueError("閒置分鐘數要在 1 到 240 之間")
+        out.setdefault("personal", {})["idle"] = new
     if isinstance(patch.get("quiet"), dict):   # 不跑分析的時段
         q = patch["quiet"]
         new = {k: bool(q[k]) for k in ("enabled", "skip_holidays") if k in q}
@@ -415,7 +423,7 @@ def save_settings(patch: dict) -> dict:
             raise ValueError("請至少選一天")
         if full["enabled"] and full["from"] == full["to"]:
             raise ValueError("開始和結束時間不能一樣")
-        out["personal"] = {"quiet": new}
+        out.setdefault("personal", {})["quiet"] = new
     if "port" in patch:
         port = int(patch["port"])
         if not 1024 <= port <= 65535:

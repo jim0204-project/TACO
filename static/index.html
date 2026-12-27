@@ -1565,7 +1565,7 @@ window.bkRun = async kind => { if(!(await bkSave(kind))) return;
   if(kind==='db'){ const D = S.cfg.db_backup; if(!confirm(`備份到：${D.folder}\n關鍵畫面截圖：${D.skip_frames?'略過':'一起備份（檔案很多、佔空間）'}\n\n確定開始嗎？`)) return; }
   try{ await post(`/api/backup/${kind}/run`, {}); }catch(e){ return toast(e.message); }
   toast(kind==='db'?'開始備份資料庫':'開始備份程式碼'); setTimeout(()=>cfgWatch(true), 800); };
-window.wdSet = async on => { try{ S.wd = await post('/api/autorestart', {enabled:on}); toast(on?'已開啟自動重開':'已關閉自動重開'); }catch(e){ toast(e.message); } render(); };
+window.wdSet = async p => { const W = S.wd || {}; try{ S.wd = await post('/api/autorestart', {enabled:W.enabled!==false, boot:W.boot!==false, ...p}); toast('已儲存，馬上生效'); }catch(e){ toast(e.message); } render(); };
 window.pushReport = async id => { try{ const r = await post('/api/push/report', {id}); toast(`已推送到 Telegram（${r.messages} 則）`); }catch(e){ toast(e.message); } };
 window.glossSave = async (quiet) => {
   const terms = $('#gTerms').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
@@ -1691,11 +1691,14 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
         <div class="row" style="gap:8px;align-items:center"><input type="number" id="cfgPort" min="1024" max="65535" value="${C.port||8765}" style="width:120px">
           <button class="btn" onclick="cfgSave({port:+$('#cfgPort').value}, '已儲存，重新啟動 TACO 後生效')">儲存</button>
           <span class="muted sm">目前使用中：${C.running_port||location.port||''}</span></div></div>
-      <div class="card"><h2>🛟 自動重開</h2>
-        <div class="muted sm mb">TACO 意外停掉時（視窗被關、程式當掉），每 3 分鐘檢查一次，沒回應就自動重新開啟，避免錯過早上的新集數。</div>
-        <label class="chk"><input type="checkbox" id="wdOn" ${W.enabled!==false?'checked':''} onchange="wdSet(this.checked)"> 開啟自動重開</label>
+      <div class="card"><h2>🛟 自動啟動</h2>
+        <div class="muted sm mb">Windows 每 3 分鐘檢查一次 TACO 有沒有在執行，避免錯過新集數。</div>
+        <label class="chk"><input type="checkbox" id="wdBoot" ${W.boot!==false?'checked':''} ${W.boot===undefined?'disabled':''} onchange="wdSet({boot:this.checked})"> 開機後自動檢查並啟動 TACO</label>
+        <div class="hint">登入 Windows 後約 3 分鐘內會啟動。${W.boot===undefined?'這個開關要等 TACO 重新啟動後才能調整。':''}</div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="wdOn" ${W.enabled!==false?'checked':''} onchange="wdSet({enabled:this.checked})"> 當掉時自動重開</label>
         <div class="hint">想手動結束 TACO、又不希望它幾分鐘後自己開回來，請先把這裡關掉。</div>
-        ${W.log?.length?`<label class="f">最近紀錄</label><div class="muted sm">${W.log.map(esc).join('<br>')}</div>`:'<div class="muted sm" style="margin-top:8px">目前還沒有自動重開過。</div>'}</div>`; })(),
+        ${W.task===false&&(W.boot||W.enabled)?`<div class="note" style="margin-top:8px">這台電腦還沒有建立 Windows 排程，上面的開關目前沒有作用。<button class="btn s" onclick="wdSet({})">建立排程</button></div>`:''}
+        ${W.log?.length?`<label class="f">最近紀錄</label><div class="muted sm">${W.log.map(esc).join('<br>')}</div>`:'<div class="muted sm" style="margin-top:8px">目前還沒有自動啟動過。</div>'}</div>`; })(),
       storage: `<div class="card"><h2>💾 儲存空間</h2>
         <div class="srow"><div class="grow"><b>輸出資料夾</b><span>output\\&lt;頻道&gt;\\&lt;影片標題&gt;\\；報告在 output\\報告\\&lt;分類&gt;\\</span></div><button class="btn s" onclick="revealOut()">開啟</button></div>
         <div class="srow"><div class="grow"><b>分析完刪除影片檔</b><span>只保留分析結果（總結、筆記、逐字稿、關鍵畫面）</span></div><span class="chip ok">開啟中</span></div>

@@ -731,17 +731,23 @@ def auto_rewrite(job: core.Job) -> None:
             start_report(cat["id"], wf.stem, check=False)
 
 
-WATCHDOG_FILE = core.HERE / "watchdog.json"  # 自動重開開關（taco_watchdog.pyw 每 3 分鐘讀一次），沒有檔案＝開啟
+WATCHDOG_FILE = core.HERE / "watchdog.json"  # 開機自動啟動（boot）、當掉自動重開（enabled）的開關，沒有檔案＝都開啟
+WATCHDOG_TASK = "TACO 自動重開"
+
+
+def watchdog_task() -> bool:
+    """每 3 分鐘檢查一次的 Windows 排程在不在；沒有它，兩個開關都不會有作用"""
+    return subprocess.run(["schtasks", "/Query", "/TN", WATCHDOG_TASK], capture_output=True, creationflags=core.NO_WINDOW).returncode == 0
 
 
 def watchdog_state() -> dict:
     try:
-        on = bool(core.read_json(WATCHDOG_FILE).get("enabled", True))
+        w = core.read_json(WATCHDOG_FILE)
     except Exception:
-        on = True
+        w = {}
     lf = core.HERE / "taco_watchdog.log"
     lines = lf.read_text(encoding="utf-8").splitlines()[-5:] if lf.exists() else []
-    return {"enabled": on, "log": lines[::-1]}
+    return {"enabled": bool(w.get("enabled", True)), "boot": bool(w.get("boot", True)), "task": watchdog_task(), "log": lines[::-1]}
 
 
 def start_report(cat_id: str, date: str, check: bool = True) -> threading.Thread:
@@ -1232,7 +1238,13 @@ def run_backup(kind: str) -> dict:
 
 
 def set_watchdog(body: dict) -> dict:
-    core.write_atomic(WATCHDOG_FILE, json.dumps({"enabled": bool(body.get("enabled"))}))
+    now = watchdog_state()
+    new = {k: bool(body[k]) if k in body else now[k] for k in ("enabled", "boot")}
+    if any(new.values()) and not now["task"]:   # 安裝時沒建立排程，或排程被刪掉了：補建
+        r = subprocess.run([sys.executable, str(core.HERE / "taco_watchdog.pyw"), "--install"], capture_output=True, creationflags=core.NO_WINDOW)
+        if r.returncode:
+            raise ValueError("Windows 排程建立失敗，設定沒有變更")
+    core.write_atomic(WATCHDOG_FILE, json.dumps(new))
     return watchdog_state()
 
 

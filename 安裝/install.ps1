@@ -209,11 +209,13 @@ function New-TacoShortcut($path) {
 New-TacoShortcut (Join-Path $Root 'TACO.lnk')
 Say '已建立啟動捷徑 TACO.lnk（在專案資料夾）。' Green
 if ((Ask '要在桌面也放一個捷徑嗎？ Y / N' 'Y') -match '^[Yy]') { New-TacoShortcut (Join-Path ([Environment]::GetFolderPath('Desktop')) 'TACO.lnk'); Say '桌面捷徑已建立。' Green }
-Say 'TACO 意外停掉時，可以讓 Windows 每 3 分鐘檢查一次並自動重新開啟。'
-if ((Ask '要開啟「當掉自動重開」嗎？ Y / N' 'Y') -match '^[Yy]') {
-    $tr = '"' + $pyw + '" "' + (Join-Path $Root 'taco_watchdog.pyw') + '"'
-    schtasks /Create /TN 'TACO 自動重開' /SC MINUTE /MO 3 /TR $tr /F | Out-Null
-    if ($LASTEXITCODE -eq 0) { Say '已建立 Windows 排程「TACO 自動重開」。' Green } else { Say '排程建立失敗，可以之後重新執行安裝TACO.bat 再試。' Yellow }
+Say 'Windows 可以每 3 分鐘檢查一次 TACO：開機後自動啟動，意外停掉時自動重新開啟。之後可以在 TACO「設定 → 系統」分別開關。'
+if ((Ask '要開啟「開機自動啟動」和「當掉自動重開」嗎？ Y / N' 'Y') -match '^[Yy]') {
+    & (Join-Path $Root '.venv\Scripts\python.exe') (Join-Path $Root 'taco_watchdog.pyw') --install
+    if ($LASTEXITCODE -eq 0) { Say '已建立 Windows 排程「TACO 自動重開」。' Green } else { Say '排程建立失敗，可以之後到 TACO「設定 → 系統」重新打開開關。' Yellow }
+} elseif (-not (Test-Path (Join-Path $Root 'watchdog.json'))) {
+    [IO.File]::WriteAllText((Join-Path $Root 'watchdog.json'), '{"enabled": false, "boot": false}', (New-Object Text.UTF8Encoding($false)))
+    Say '先不開啟。之後可以到 TACO「設定 → 系統」打開。'
 }
 
 Title '完成'

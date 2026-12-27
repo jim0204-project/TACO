@@ -26,6 +26,9 @@ DEFAULT = {
         # 不跑分析的時段（設定 → 執行時段）：預設關閉＝全天都分析。days：0＝週一…6＝週日；skip_holidays：台股休市日不暫停
         "quiet": {"enabled": False, "days": [0, 1, 2, 3, 4, 5, 6], "from": "05:50", "to": "07:50", "skip_holidays": False, "reason": ""},
         "idle": {"enabled": False, "minutes": 5},  # 電腦閒置（滑鼠鍵盤沒動）這麼多分鐘才分析；預設關閉
+        # Ollama 定時檢查：watch 開啟＝每分鐘看一次，沒開就啟動（關閉時只在分析需要時才啟動）。
+        # 有另一個程式也會負責啟動它時，填那個程式的埠號：它開著就先讓它啟動，等 yield_seconds 秒還沒好才由 TACO 啟動
+        "ollama": {"watch": False, "yield_port": 0, "yield_seconds": 120},
         "backfill": {"field": "", "from": "", "to": "", "started": "", "range_note": "", "note": ""},  # 要統計進度的回補範圍
         "outbox": False,          # 頻道完成、每 100 集時寫「通知待送.json」給其他程式讀
         "hosts": {},              # 頻道名稱 → 主持人名單（點名紀錄判斷說話者用）

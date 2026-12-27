@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import tempfile
 import threading
@@ -24,6 +25,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Callable
 
+import tva_config as config
 import tva_idle as idle
 
 HERE = Path(__file__).resolve().parent
@@ -482,14 +484,44 @@ MAX_CAPTION = 800      # 一張畫面的描述（正常不到 300 字）
 
 OLLAMA_LOCK = threading.Lock()
 _OLLAMA_TRY = [0.0]      # 上次由 TACO 啟動 Ollama 的時間
+_OLLAMA_DOWN = [0.0]     # 從什麼時候發現它沒開（0＝開著）
 
 
 def ollama_up() -> bool:
     try:
         with urllib.request.urlopen(OLLAMA_HOST + "/api/version", timeout=5) as r:
-            return r.status == 200
+            up = r.status == 200
     except Exception:
-        return False
+        up = False
+    _OLLAMA_DOWN[0] = 0.0 if up else _OLLAMA_DOWN[0] or time.time()
+    return up
+
+
+def ollama_yield() -> float:
+    """還要讓另一個程式優先啟動 Ollama 幾秒；沒有設定、或那個程式沒開著，就是 0（由 TACO 啟動）"""
+    c = config.personal("ollama")
+    left = _OLLAMA_DOWN[0] + c["yield_seconds"] - time.time() if _OLLAMA_DOWN[0] else 0
+    if not c["yield_port"] or left <= 0:
+        return 0
+    try:
+        socket.create_connection(("127.0.0.1", c["yield_port"]), timeout=2).close()
+        return left
+    except OSError:
+        return 0
+
+
+def ollama_guard(log=print) -> None:
+    """設定有開時，每分鐘看一次 Ollama 有沒有開著；開著就不管它"""
+    while True:
+        try:
+            if config.personal("ollama")["watch"] and ollama_exe() and not ollama_up():
+                if ollama_start():
+                    log("ollama: 沒有在執行，由 TACO 啟動")
+                elif ollama_yield():
+                    log("ollama: 沒有在執行，先讓優先的程式啟動")
+        except Exception as e:
+            log(f"ollama guard error: {e}")
+        time.sleep(60)
 
 
 def ollama_exe() -> str:
@@ -504,7 +536,7 @@ def ollama_start() -> bool:
     """Ollama 沒在執行時，不開視窗把它啟動（重開機後不會自己起來）。已經在跑、或一分鐘內才啟動過就不動"""
     with OLLAMA_LOCK:
         exe = ollama_exe()
-        if not exe or time.time() - _OLLAMA_TRY[0] < 60 or ollama_up():
+        if not exe or time.time() - _OLLAMA_TRY[0] < 60 or ollama_up() or ollama_yield():
             return False
         _OLLAMA_TRY[0] = time.time()
         subprocess.Popen([exe, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -513,7 +545,7 @@ def ollama_start() -> bool:
 
 
 def ollama_wait(job: "Job | None" = None) -> None:
-    """等 Ollama 可以用。佇列工作會一直等（可以取消），不會記成失敗；使用者當場要的（問答等）最多等一分鐘"""
+    """等 Ollama 可以用。佇列工作會一直等（可以取消），不會記成失敗；使用者當場要的（問答等）啟動後最多等一分鐘"""
     t0, told, stage = time.time(), False, job.stage if job else ""
     while not ollama_up():
         if not ollama_exe() and "localhost" in OLLAMA_HOST.replace("127.0.0.1", "localhost"):
@@ -524,8 +556,8 @@ def ollama_wait(job: "Job | None" = None) -> None:
             if not told:
                 told = True
                 job.say("Ollama 沒有在執行：正在啟動，等它準備好再繼續", "等待 Ollama 啟動")
-        if not (job and job.queued_work) and time.time() - t0 > 60:
-            raise RuntimeError("Ollama 沒有回應，已嘗試啟動但一分鐘內沒有成功")
+        if not (job and job.queued_work) and time.time() - t0 > 60 + config.personal("ollama")["yield_seconds"] * bool(config.personal("ollama")["yield_port"]):
+            raise RuntimeError("Ollama 沒有回應，已嘗試啟動但沒有成功")
         time.sleep(2)
     if told:
         job.say("Ollama 已經可以使用，繼續", stage)

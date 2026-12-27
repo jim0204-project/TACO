@@ -1501,6 +1501,7 @@ def main() -> None:
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=idle.guard, args=(running_jobs, idle_changed), daemon=True).start()
     threading.Thread(target=quiet_guard, daemon=True).start()
+    threading.Thread(target=core.ollama_guard, args=(logline,), daemon=True).start()
     watch.load()
     rel.seed()
     threading.Timer(60, prune_queue).start()  # 佇列恢復後：標題含排除關鍵字的先移出

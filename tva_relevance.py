@@ -186,6 +186,12 @@ class Excluded(Exception):
 
 
 # ------------------------------------------------------------------ 分析流程裡的兩道關卡（core.RELEVANCE_HOOK）
+def title_says(title: str) -> bool:
+    """標題有沒有實際內容。只有集數、日期、表情符號的（例如「EP727 | 🏈」）看不出主題，不能用標題判斷"""
+    t = re.sub(r"(?i)\b(ep|episode|vol|no|s\d+e)\s*[.#_-]?\s*\d+|第\s*\d+\s*[集期回話]", " ", title or "")
+    return len(re.findall(r"[^\W\d_]", t)) >= 2
+
+
 def check(job, stage: str, info: dict | None = None, segs: list[dict] | None = None, out=None) -> None:
     """不相關就丟出 Excluded；stage = 'title'（下載前）或 'transcript'（逐字稿出來後）"""
     st = job.settings
@@ -206,7 +212,8 @@ def check(job, stage: str, info: dict | None = None, segs: list[dict] | None = N
             reason = f"標題含排除關鍵字「{w}」"
             record(st, cat, title, "標題", reason)
             raise Excluded(reason)
-        if not title:
+        if not title_says(title):   # 等逐字稿出來再判斷
+            job.say("標題看不出主題，改用逐字稿判斷是否跟交易市場有關")
             return
         job.say("用標題判斷是否跟交易市場有關", "判斷是否相關", 0.005)
         r = ai_judge(core.LLM(st, job), cat, title, channel=chan)

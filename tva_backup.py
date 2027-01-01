@@ -305,6 +305,19 @@ def install_check() -> list[str]:
         return [f"安裝清單檢查沒有跑成功：{e}"]
 
 
+def refresh_images() -> list[str]:
+    """介面有變動時重畫 GitHub 介紹圖；畫不出來只提醒，不擋上傳"""
+    tool = HERE / "tools" / "make_images.py"
+    if not tool.exists():
+        return []
+    try:
+        r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-X", "utf8", str(tool)], cwd=HERE, capture_output=True,
+                           timeout=300, creationflags=0x08000000)
+        return [] if r.returncode == 0 else ["介紹圖沒有更新：" + _txt(r)[-150:]]
+    except Exception as e:
+        return [f"介紹圖沒有更新：{e}"]
+
+
 def run_code_backup(auto: bool = False) -> dict:
     st = STATE["code"]
     with _LOCK:
@@ -319,6 +332,8 @@ def run_code_backup(auto: bool = False) -> dict:
             raise RuntimeError("這個資料夾還不是 git 版本庫")
         refresh_secrets()
         warn = install_check()
+        st["stage"] = "更新介紹圖"
+        warn += refresh_images()
         st["stage"] = "提交變動"
         _git("add", "-A")
         staged = _git("diff", "--cached", "--name-only").stdout.decode("utf-8", "replace").split("\n")
@@ -424,6 +439,8 @@ def save_settings(patch: dict) -> dict:
         if full["enabled"] and full["from"] == full["to"]:
             raise ValueError("開始和結束時間不能一樣")
         out.setdefault("personal", {})["quiet"] = new
+    if patch.get("lang") in ("zh", "en"):    # 系統匣選單和通知的語言
+        out["lang"] = patch["lang"]
     if "port" in patch:
         port = int(patch["port"])
         if not 1024 <= port <= 65535:

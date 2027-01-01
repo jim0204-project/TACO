@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TACO</title>
+<script src="/static/i18n.js"></script>
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="TACO">
@@ -318,8 +319,8 @@ const today = () => ymd(new Date());
 const dayOf = ts => ts ? ymd(new Date(ts*1000)) : '';
 const ago = t => { if(!t) return '尚未檢查'; const m = Math.round((Date.now()/1000 - t)/60);
   return m < 1 ? '剛剛' : m < 60 ? `${m} 分鐘前` : m < 1440 ? `${Math.round(m/60)} 小時前` : `${Math.round(m/1440)} 天前`; };
-const hm = t => new Date(t*1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-const mdhm = t => new Date(t*1000).toLocaleString([], {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const hm = t => new Date(t*1000).toLocaleTimeString(LOCALE, {hour:'2-digit', minute:'2-digit'});
+const mdhm = t => new Date(t*1000).toLocaleString(LOCALE, {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2800); }
 async function api(path, opt={}){ const r = await fetch(path, opt); const j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.statusText); return j; }
 const post = (path, body) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
@@ -414,6 +415,7 @@ function renderTabbar(cur, n, r){
     + `<button class="${at==='settings'?'on':''}" onclick="go('settings')"><span class="ic">⚙</span>設定</button>`);
   setH($('#moresheet'), `<div class="grab"></div>` + MORE.map(([g,items])=>`<h4>${g}</h4><div class="g">${items.map(([id,ic,name])=>
       `<button class="${at===id?'on':''}" onclick="go('${id}')">${ic} ${name}${id==='queue'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('')}</div>`).join('')
+    + `<div class="st" data-noi18n onclick="setLang(LANG==='en'?'zh':'en')">🌐 ${LANG==='en'?'繁體中文':'English'}</div>`
     + `<div class="st" onclick="document.body.classList.remove('more');showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`);
   const pct = r ? Math.round((r.progress||0)*100) : 0;
   setH($('#minibar'), (r || n) && at !== 'queue' ? `<div class="ring" style="background:conic-gradient(var(--accent) 0 ${pct}%,var(--line) ${pct}% 100%)"><i>${r?pct+'%':'⏸'}</i></div>
@@ -435,6 +437,7 @@ function renderRail(){
       <div class="pbar" style="margin:6px 0 4px"><i style="width:${Math.round(r.progress*100)}%"></i></div>
       <div class="ell muted">${esc(jobName(r))}</div><div class="ell faint">${esc(r.stage)}</div></div>`
       : n ? `<div class="mini" onclick="go('queue')"><b>${S.status.paused?'⏸ 佇列已暫停':S.status.idle?'🖱 使用電腦中，先停下':S.status.quiet?'🌙 不分析時段':'準備中'}</b><div class="faint">排隊 ${n} 支</div></div>` : ''}
+    <div class="status" data-noi18n onclick="setLang(LANG==='en'?'zh':'en')">🌐 ${LANG==='en'?'繁體中文':'English'}</div>
     <div class="status" onclick="showRemote()"><span class="dot ${S.rem&&S.rem.ok?'on':''}"></span>${S.rem&&S.rem.ok?'遠端連線已開啟':'遠端連線未就緒'}</div>`;
 }
 
@@ -627,7 +630,7 @@ register({id:'home', name:'總覽', icon:'🏠', group:'main', live:['jobs','vid
     const p = defPreset();
     return `
     <div class="phead"><div><h1>${hi}${S.watch.channels.length && VL?`，今天發布的集數已分析 ${todayVids.length} 支`:''}</h1>
-      <div class="sub">${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',weekday:'short'})}${nextRep?`・下一份報告：📁 ${esc(nextRep.name)} ${esc(nextRep.report_time)}`:''}</div></div></div>
+      <div class="sub">${new Date().toLocaleDateString(LOCALE,{year:'numeric',month:'numeric',day:'numeric',weekday:'short'})}${nextRep?`・下一份報告：📁 ${esc(nextRep.name)} ${esc(nextRep.report_time)}`:''}</div></div></div>
     <div class="quick">
       <span style="font-size:18px">🔗</span><input id="qUrl" type="text" placeholder="貼上 YouTube / Instagram / TikTok 網址（可多個，用空白分開）" onkeydown="if(event.key==='Enter')quickGo()">
       <select id="qPreset" title="分析設定檔">${S.presets.presets.map(x=>`<option value="${x.id}" ${x.id===p?.id?'selected':''}>${esc(x.icon||'')} ${esc(x.name)}</option>`).join('')}</select>
@@ -1686,7 +1689,10 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
         <div class="note" style="margin-top:10px">如果存檔時正好在時段內，進行中的那一集會中斷，時段結束後從頭重做。</div>
         <div class="btns" style="justify-content:flex-start"><button class="btn pri" onclick="quietSave()">儲存設定</button></div>
         <div class="srow" style="margin-top:10px"><div class="grow"><b>目前狀態</b><span>${S.status.quiet?`暫停中（${esc(S.status.quiet)}）`:Q.enabled?'已設定，現在不在暫停時段':'全天都會分析'}</span></div></div></div>`; })(),
-      system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🔌 埠號</h2>
+      system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🌐 介面語言</h2>
+        <div class="seg" data-noi18n><button class="${LANG==='zh'?'on':''}" onclick="setLang('zh')">繁體中文</button><button class="${LANG==='en'?'on':''}" onclick="setLang('en')">English</button></div>
+        <div class="hint">只改介面文字。摘要、逐字稿和報告的內容仍是繁體中文。</div></div>
+      <div class="card mb"><h2>🔌 埠號</h2>
         <div class="muted sm mb">TACO 網頁介面使用的埠號。跟其他程式衝突時才需要改；改完要從系統匣結束 TACO 再重新開啟才會生效，網址和遠端網址的埠號也會跟著變。</div>
         <div class="row" style="gap:8px;align-items:center"><input type="number" id="cfgPort" min="1024" max="65535" value="${C.port||8765}" style="width:120px">
           <button class="btn" onclick="cfgSave({port:+$('#cfgPort').value}, '已儲存，重新啟動 TACO 後生效')">儲存</button>

@@ -42,6 +42,7 @@ import tva_push as push
 import tva_config as config
 import tva_idle as idle
 import tva_backup as backup
+from tva_i18n import T
 
 HOST, PORT = "127.0.0.1", config.port()   # 埠號在 config.json（安裝時或設定頁可改，改了要重新啟動）
 URL = f"http://{HOST}:{PORT}/"
@@ -608,7 +609,7 @@ NOTIFY = None  # 系統匣啟動後設成 icon.notify，用來跳 Windows 通知
 def notify(title: str, msg: str) -> None:
     try:
         if NOTIFY:
-            NOTIFY(msg[:250], title[:60])
+            NOTIFY(T(msg)[:250], T(title)[:60])
     except Exception as e:
         logline(f"notify failed: {e}")
 
@@ -1276,7 +1277,7 @@ GET_JSON = {   # 網址 → 回傳內容
     "/api/videos": core.list_videos,
     "/api/remote": lambda: REMOTE,
     "/api/autorestart": watchdog_state,
-    "/api/version": lambda: {"ui": int((STATIC / "index.html").stat().st_mtime)},  # 網頁用來判斷要不要自動重新載入
+    "/api/version": lambda: {"ui": int(max((STATIC / f).stat().st_mtime for f in ("index.html", "i18n.js", "en.json")))},  # 網頁用來判斷要不要自動重新載入
     "/api/failed": failed_view,
     "/api/backfill/status": lambda: next(iter(backfill_status().values()), {}),
     "/api/watch": watch.public,
@@ -1538,14 +1539,14 @@ def main() -> None:
     icon = pystray.Icon(
         "take_video_apart", make_icon(), "TACO — Track · Analyze · Condense · Organize",
         menu=pystray.Menu(
-            pystray.MenuItem("打開介面", lambda: webbrowser.open(URL), default=True),
-            pystray.MenuItem("打開遠端網頁（Tailscale）", open_remote),
-            pystray.MenuItem("手機掃描連線（QR code）", lambda: webbrowser.open(URL + "#remote")),
-            pystray.MenuItem("複製遠端網址", copy_remote, enabled=remote_ok),
+            pystray.MenuItem(lambda _i: T("打開介面"), lambda: webbrowser.open(URL), default=True),
+            pystray.MenuItem(lambda _i: T("打開遠端網頁（Tailscale）"), open_remote),
+            pystray.MenuItem(lambda _i: T("手機掃描連線（QR code）"), lambda: webbrowser.open(URL + "#remote")),
+            pystray.MenuItem(lambda _i: T("複製遠端網址"), copy_remote, enabled=remote_ok),
             pystray.Menu.SEPARATOR,
-            pystray.MenuItem("開啟輸出資料夾", lambda: os.startfile(core.OUTPUT)),
+            pystray.MenuItem(lambda _i: T("開啟輸出資料夾"), lambda: os.startfile(core.OUTPUT)),
             pystray.Menu.SEPARATOR,
-            pystray.MenuItem("結束 TACO", lambda ic: (ic.stop(), shutdown(server))),
+            pystray.MenuItem(lambda _i: T("結束 TACO"), lambda ic: (ic.stop(), shutdown(server))),
         ))
     global NOTIFY
     NOTIFY = icon.notify

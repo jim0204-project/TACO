@@ -29,7 +29,7 @@
     for (const [k, v] of Object.entries(d)) {
       if (k.includes('{}')) {
         const lit = k.split('{}');
-        pats.push({re: new RegExp('^' + lit.map(rx).join('([\\s\\S]*?)') + '$'), v, cjk: (k.match(/[\u4e00-\u9fff]/g) || []).length,
+        pats.push({re: new RegExp('^' + lit.map((x, i) => (i ? (lit[i] === '' && i < lit.length - 1 ? '(\\d[\\d,.]*|[\\s\\S]*?)' : '([\\s\\S]*?)') : '') + rx(x)).join('') + '$'), v, cjk: (k.match(/[\u4e00-\u9fff]/g) || []).length,
           key: lit.reduce((a, b) => b.length > a.length ? b : a, '').trim(), len: lit.join('').length});
       } else if (/[：「]$/.test(k)) heads.push([k, v]);
     }

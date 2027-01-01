@@ -441,6 +441,8 @@ def save_settings(patch: dict) -> dict:
         out.setdefault("personal", {})["quiet"] = new
     if patch.get("lang") in ("zh", "en"):    # 系統匣選單和通知的語言
         out["lang"] = patch["lang"]
+    if patch.get("output_lang") in ("zh", "en"):    # 摘要、報告、問答的語言
+        out["output_lang"] = patch["output_lang"]
     if "port" in patch:
         port = int(patch["port"])
         if not 1024 <= port <= 65535:
@@ -480,6 +482,6 @@ def scheduler() -> None:
 
 def public() -> dict:
     cfg = config.load()
-    return {"port": cfg["port"], "remote_enabled": cfg["remote_enabled"], "db_backup": cfg["db_backup"],
+    return {"port": cfg["port"], "output_lang": "en" if cfg["output_lang"] == "en" else "zh", "remote_enabled": cfg["remote_enabled"], "db_backup": cfg["db_backup"],
             "code_backup": cfg["code_backup"], "state": STATE, "secrets_file": SECRETS_FILE.name,
             "secrets_count": len(find_secrets()), "git": (HERE / ".git").exists()}

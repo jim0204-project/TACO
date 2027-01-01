@@ -141,7 +141,7 @@ Demand is recovering; inventories and rates will set the pace.""")
         "glossary": {"terms": ["NVIDIA"], "fixes": {"NVIDEA": "NVIDIA"}},
         "push": {"telegram": {"token_set": True, "token_mask": "123456…demo", "chat_id": "1", "enabled": True},
                  "sections": [{"key": "overview", "name": "總覽"}, {"key": "conclusion", "name": "一句話結論"}, {"key": "link", "name": "完整報告連結"}], "default_sections": ["overview"]},
-        "config": {"port": 8765, "remote_enabled": True, "db_backup": {**bk, "folder": "D:\\Backup", "skip_frames": True}, "code_backup": {**bk, "repo": "https://github.com/you/taco"},
+        "config": {"port": 8765, "output_lang": lang, "remote_enabled": True, "db_backup": {**bk, "folder": "D:\\Backup", "skip_frames": True}, "code_backup": {**bk, "repo": "https://github.com/you/taco"},
                    "state": {"db": {"running": False, "stage": "", "started": 0}, "code": {"running": False, "stage": "", "started": 0}}, "secrets_file": "secrets.txt", "secrets_count": 0,
                    "git": True, "running_port": 8765, "idle": {"enabled": True, "minutes": 5},
                    "quiet": {"enabled": False, "days": [0, 1], "from": "05:50", "to": "07:50", "skip_holidays": True}, "market": {"open_today": True, "until": "2026-12-31"}},
@@ -211,20 +211,20 @@ def parallel(fn, items: list, n: int = 3) -> None:
 TEXT = {
     "zh": {"sub": "追蹤 · 分析 · 濃縮 · 整理", "lead": "自動追蹤你關注的頻道和 Podcast，<br>聽完、看完寫成<em>摘要</em>與<em>每日 / 每週整合報告</em>，<br>還能直接對內容<em>發問</em>。",
            "cards": [("T", "Track", "追蹤", "#E6A317", ["YouTube 頻道與 Podcast 有新集數自動排入分析", "平常每 30 分鐘檢查，指定時段可每 5 分鐘", "可略過 Shorts、會員影片，直播等結束再分析"]),
-                     ("A", "Analyze", "分析", "#D9480F", ["Whisper 轉逐字稿，本機 AI 寫摘要與章節時間軸", "可用視覺模型讀畫面裡的圖表與字卡", "詞彙表修正聽錯的人名與專有名詞"]),
+                     ("A", "Analyze", "分析", "#D9480F", ["中英文內容自動判斷，寫成摘要與章節時間軸", "可用視覺模型讀畫面裡的圖表與字卡", "詞彙表修正聽錯的人名與專有名詞"]),
                      ("C", "Condense", "濃縮", "#5A9E35", ["同分類、同一天的內容交叉比對成每日報告", "標註來源，列出共識、分歧與一句話結論", "每週彙整週報，有新內容自動重寫"]),
                      ("O", "Organize", "整理", "#7A4A2B", ["資料庫月曆依日期、頻道歸檔，可搜尋篩選", "問答附出處，點一下跳回原始時間點", "報告完成自動推送到 Telegram"])],
            "caps": {"home": "總覽", "library": "資料庫月曆", "report": "每日整合報告", "ask": "問答附出處"},
-           "foot": [("電腦", "開機在系統匣執行，<br>點圖示開網頁介面"), ("手機", "Tailscale 遠端連回，<br>加入主畫面變 app"), ("本機 AI", "不用 API 費用，<br>也可改用 Claude / Codex"), ("繁中 / English", "介面可切換語言，<br>MIT 授權開放原始碼")],
+           "foot": [("電腦", "開機在系統匣執行，<br>點圖示開網頁介面"), ("手機", "Tailscale 遠端連回，<br>加入主畫面變 app"), ("本機 AI", "不用 API 費用，<br>也可改用 Claude / Codex"), ("繁中 / English", "介面和分析內容都能選，<br>MIT 授權開放原始碼")],
            "end": "TACO — 把一堆影片和 Podcast，整理成一口吃得下的分量", "note": "畫面中的頻道與內容為示範資料"},
     "en": {"sub": "Your channels and podcasts, in bite-sized form", "lead": "Follows the channels and podcasts you care about,<br>turns them into <em>summaries</em> and <em>daily / weekly reports</em>,<br>and lets you <em>ask questions</em> about all of it.",
            "cards": [("T", "Track", "", "#E6A317", ["New videos and episodes are queued for you", "Checks every 30 min, or 5 in set windows", "Skips Shorts; waits for streams to end"]),
-                     ("A", "Analyze", "", "#D9480F", ["Transcripts, summaries and chapters", "Optional vision model reads charts and slides", "A glossary fixes misheard names and terms"]),
+                     ("A", "Analyze", "", "#D9480F", ["Chinese or English, detected automatically", "Optional vision model reads charts and slides", "A glossary fixes misheard names and terms"]),
                      ("C", "Condense", "", "#5A9E35", ["Daily reports compare your channels", "Sources, agreement and disagreement", "Weekly reports; rewritten when new items arrive"]),
                      ("O", "Organize", "", "#7A4A2B", ["Library calendar by date and channel, with search", "Answers cite sources; click to jump to that moment", "Finished reports are pushed to Telegram"])],
            "caps": {"home": "Overview", "library": "Library calendar", "report": "Combined daily report", "ask": "Answers with sources"},
-           "foot": [("PC", "Runs in the system tray,<br>opens in your browser"), ("Phone", "Connect over Tailscale,<br>add it to the home screen"), ("Local AI", "No API fees, or use<br>Claude / Codex instead"), ("English / 繁中", "Switch the interface language;<br>open source, MIT license")],
-           "end": "TACO — a pile of videos and podcasts, made bite-sized", "note": "Channels and content shown are demo data. AI output is written in Traditional Chinese."},
+           "foot": [("PC", "Runs in the system tray,<br>opens in your browser"), ("Phone", "Connect over Tailscale,<br>add it to the home screen"), ("Local AI", "No API fees, or use<br>Claude / Codex instead"), ("English / 繁中", "Interface and analysis in<br>either one; MIT license")],
+           "end": "TACO — a pile of videos and podcasts, made bite-sized", "note": "Channels and content shown are demo data."},
 }
 
 
@@ -302,7 +302,7 @@ def check() -> list[str]:
             dom = re.sub(r"<script.*?</script>|<[^>]*data-noi18n.*?</div>", "", dom[dom.find("<body"):], flags=re.S)
             for a in re.findall(r'(?:title|placeholder|alt)="([^"]*)"', dom) + re.split(r"<[^>]*>", dom):
                 a = html.unescape(a).strip()
-                if re.search(r"[\u4e00-\u9fff]", a.replace("output\\報告", "")):
+                if re.search(r"[\u4e00-\u9fff]", a.replace("output\\報告", "").replace("機密資料.txt", "")):
                     found.setdefault(a, p)
         parallel(one, pages, 4)
         s.shutdown()

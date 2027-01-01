@@ -21,6 +21,7 @@ from collections import Counter
 import numpy as np
 
 import tva_core as core
+import tva_lang as lang
 import tva_report as report
 import tva_watch as watch
 
@@ -121,7 +122,7 @@ def _video_chunks(v: dict) -> list[dict]:
 def _report_chunks(rp: dict) -> list[dict]:
     p = report.report_path(rp["id"])
     r = core.read_json(p)
-    md = re.sub(r"\n## 本版更新（.*?(?=\n## )", "\n", r.get("report_md", ""), flags=re.S)
+    md = lang.UPDATE_SECTION.sub("\n", r.get("report_md", ""))
     label = ("週報 " + r.get("start", "") + "～" + r.get("date", "")) if rp.get("kind") == "week" else ("日報 " + r.get("date", ""))
     base = {"kind": "rep", "ref": rp["id"], "channel": f"📊 {r.get('category', '')}{label}", "channel_id": "",
             "cat": r.get("category_id", ""), "title": r.get("title", ""), "date": r.get("date", ""), "t": 0.0,
@@ -308,14 +309,15 @@ def ask(q: str, scope: dict, history: list[dict], st: core.Settings) -> dict:
         sync()
     prev_q = " ".join(h.get("q", "") for h in history[-2:])
     hits = search((prev_q + " " + q).strip() if prev_q else q, scope)
+    en = lang.out() == "en"
     if not hits:
-        return {"answer": "在目前選的範圍裡找不到相關內容。可以放寬篩選條件（分類、頻道、日期）再問一次。",
+        return {"answer": "Nothing related was found in the current selection. Widen the filters (category, channel, date) and ask again." if en else "在目前選的範圍裡找不到相關內容。可以放寬篩選條件（分類、頻道、日期）再問一次。",
                 "sources": [], "took": round(time.time() - t0, 1)}
     hits.sort(key=lambda m: (m["date"], m["ref"], m["t"]))  # 依日期排，方便回答時間變化
     ctx, sources = [], []
     for n, m in enumerate(hits, 1):
         when = f"發布 {m['date']}" + (f"，時間 {_fmt_t(m['t'])}" if m["kind"] in ("seg", "chap") else "")
-        kind = {"seg": "逐字稿", "chap": "章節", "sum": "總結", "rep": "整合報告，非原始發言"}[m["kind"]]
+        kind = {"seg": "逐字稿", "chap": "章節", "sum": "總結", "rep": "整合報告，非原始發言" + ("／combined report" if en else "")}[m["kind"]]
         ctx.append(f"[{n}] 【{m['channel']}】{m['title']}（{when}，{kind}）\n{m['text']}")
         sources.append({"n": n, **{k: m[k] for k in ("kind", "ref", "channel", "title", "date", "t", "url", "src")}})
     conv = ""
@@ -326,7 +328,9 @@ def ask(q: str, scope: dict, history: list[dict], st: core.Settings) -> dict:
     user = f"{conv}今天日期：{time.strftime('%Y-%m-%d')}\n\n資料片段：\n\n" + "\n\n".join(ctx) + f"\n\n問題：{q}"
     job = core.Job(id="ask", settings=st)
     llm = core.LLM(st, job)
-    a = llm.chat(ASK_SYS, user, num_ctx=16384)
+    if en:
+        user += "\n\n(Answer in English.)"
+    a = llm.chat(lang.pick("ASK_SYS", ASK_SYS), user, num_ctx=16384)
     keep = core.keep_words_from(*{m["channel"] for m in hits}, *{m["title"] for m in hits},
                                 *[ch["name"] for ch in watch.STATE["channels"]])
     a = core.apply_fixes(core.to_trad(core.strip_think(a), keep=keep, phrases=False).strip())[0]

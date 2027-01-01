@@ -11,6 +11,7 @@ import threading
 import time
 
 import tva_core as core
+import tva_lang as lang
 import tva_watch as watch
 
 REG = core.HERE / "data" / "excluded.json"   # 分析前就排除的集數（給「仍要分析」用）
@@ -145,7 +146,8 @@ def _json(text: str):
 
 def ai_judge(llm, cat: dict, title: str, text: str = "", channel: str = "") -> dict:
     user = f"節目：{channel}\n集數標題：{title}" + (f"\n\n逐字稿節錄（開頭、中段、後段）：\n{text[:3200]}" if text else "")
-    r = _json(llm.chat(JUDGE_SYS.format(cat=cat["name"]), user, num_ctx=8192)) or {}
+    note = "\n「原因」的內容請用英文寫。" if lang.out() == "en" else ""
+    r = _json(llm.chat(JUDGE_SYS.format(cat=cat["name"]) + note, user, num_ctx=8192)) or {}
     return r if isinstance(r, dict) else {}
 
 

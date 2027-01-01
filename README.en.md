@@ -10,24 +10,24 @@ TACO breaks down and summarizes videos with a local model (or Claude / Codex): Y
 
 The channels and content in the picture are demo data. The picture is redrawn when the interface changes.
 
-> **Language:** the interface is available in English and Traditional Chinese. Summaries, transcripts and reports are written in Traditional Chinese, and the installer is in Chinese only for now.
+> **Language:** the installer, the interface and the analysis (summaries, reports, answers) are available in English and Traditional Chinese. Videos in Chinese or English are detected automatically.
 
 ## Install on a new PC
 
 Windows only.
 
-1. Download the single file **`下載並安裝TACO.bat`** ("download and install TACO") and double-click it. It asks which folder to install to and downloads the latest version from GitHub. No Git or GitHub account needed.
-   (Or use Code → Download ZIP, unzip, and double-click `安裝TACO.bat` inside.)
+1. Download the single file **`Download-TACO.bat`** and double-click it. It asks which folder to install to and downloads the latest version from GitHub. No Git or GitHub account needed.
+   (Or use Code → Download ZIP, unzip, and double-click `Install-TACO.bat` inside.)
 2. Installation then starts by itself. It:
    - checks for the programs it needs (Python, FFmpeg, Ollama; optional Git, Tailscale, Claude Code, Codex) and offers to install what is missing or give you the download link
    - creates its own Python environment and installs the packages
    - asks which AI models to download
-   - lets you choose the port (default 8765)
+   - lets you choose the port (default 8765) and the language of summaries and reports
    - explains Tailscale and lets you decide whether to turn on remote access
    - asks for your own GitHub repository URL (only needed if you want to change the code; press Enter to skip)
    - creates a shortcut, with optional "start with Windows" and "restart after a crash" (both on by default; change them in Settings → System)
-3. To only see what this PC is missing, run `安裝TACO.bat -CheckOnly` in a terminal.
-4. To update later, double-click **`更新TACO.bat`**. No Git needed; your results, settings and glossary are kept.
+3. To only see what this PC is missing, run `.\Install-TACO.bat -CheckOnly` in a terminal.
+4. To update later, double-click **`Update-TACO.bat`**. No Git needed; your results, settings and glossary are kept.
 
 Keys, such as the Telegram token, are never uploaded to GitHub. On a new PC, enter them again from the old PC's `機密資料.txt`.
 Analysis data (the `output` folder and `ask_index.sqlite`) is not on GitHub either; copy it back from a database backup.
@@ -80,7 +80,10 @@ With remote access on, TACO runs `tailscale serve` at startup to share the inter
 | 💬 Ask | Ask about analyzed content and reports; answers cite their sources |
 | ⚙ Settings | Profiles, glossary, report push, run times, remote access, backup, system (language, port, automatic start), storage and modules |
 
-- **Language**: click "🌐 English / 繁體中文" at the bottom left (under More on a phone), or use Settings → System. The first visit follows your browser's language, and each device remembers its own choice. The tray menu and Windows notifications follow the choice made on this PC
+- **Interface language**: click "🌐 English / 繁體中文" at the bottom left (under More on a phone), or use Settings → System. The first visit follows your browser's language, and each device remembers its own choice. The tray menu and Windows notifications follow the choice made on this PC
+- **Analysis language**: Settings → System chooses whether summaries, notes, reports, pushes and answers are written in English or Traditional Chinese, whatever language the video is in. It applies from the next video or report; finished ones are not changed. Stock mention records are always in Chinese
+- **Video language**: detected automatically, mainly as Chinese or English. Five samples across the video are checked, and another language is chosen only when it is clear. You can also set the language in a profile
+- When the video and the analysis are in different languages, the transcript is translated too, which takes longer. Turn this off in the profile if you don't need it
 - **Profiles**: Standard, Fast and Deep are included; add or edit your own. Each holds the video language, speech recognition model, AI engine and reasoning effort, vision model, cookies and translation
 - **Video page**: one-line summary, key points, chapters (click a time to open the original at that second), details, conclusion, notes, searchable transcript and frame descriptions
 - Windows notifications appear when an analysis or report is done

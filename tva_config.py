@@ -17,6 +17,7 @@ FILE = HERE / "config.json"
 LOCK = threading.RLock()
 DEFAULT = {
     "lang": "",                   # 系統匣選單和通知的語言：zh／en；空白＝看 Windows 的顯示語言
+    "output_lang": "zh",          # 摘要、報告、問答寫成什麼語言：zh／en（點名紀錄固定中文）
     "port": 8765,                 # 網頁介面的埠號（改了要重新啟動 TACO）
     "remote_enabled": True,       # 啟動時用 Tailscale 開遠端連線（沒裝 Tailscale 就不會開）
     "db_backup": {"folder": "", "skip_frames": False, "auto": False, "time": "03:30", "last": "", "last_result": "", "last_auto_day": ""},

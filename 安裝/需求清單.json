@@ -16,7 +16,8 @@
    ],
    "winget": "Python.Python.3.11",
    "網址": "https://www.python.org/downloads/windows/",
-   "用途": "TACO 本身是 Python 程式。"
+   "用途": "TACO 本身是 Python 程式。",
+   "用途_en": "TACO itself is a Python program."
   },
   {
    "id": "git",
@@ -27,7 +28,8 @@
    ],
    "winget": "Git.Git",
    "網址": "https://git-scm.com/download/win",
-   "用途": "之後更新 TACO、把程式碼備份到 GitHub 要用。不裝也能執行。"
+   "用途": "之後更新 TACO、把程式碼備份到 GitHub 要用。不裝也能執行。",
+   "用途_en": "Needed to update TACO with Git or back up the code to GitHub. TACO runs without it."
   },
   {
    "id": "ffmpeg",
@@ -39,7 +41,8 @@
    ],
    "winget": "Gyan.FFmpeg",
    "網址": "https://www.gyan.dev/ffmpeg/builds/",
-   "用途": "處理影片和聲音（轉檔、抽畫面）。"
+   "用途": "處理影片和聲音（轉檔、抽畫面）。",
+   "用途_en": "Processes video and audio (conversion, extracting frames)."
   },
   {
    "id": "ollama",
@@ -53,7 +56,8 @@
     "%LOCALAPPDATA%\\Programs\\Ollama\\ollama.exe"
    ],
    "網址": "https://ollama.com/download/windows",
-   "用途": "在本機執行 AI 模型，用來整理摘要和點名紀錄。"
+   "用途": "在本機執行 AI 模型，用來整理摘要和點名紀錄。",
+   "用途_en": "Runs AI models on this PC to write summaries and mention records."
   },
   {
    "id": "tailscale",
@@ -67,7 +71,8 @@
     "%ProgramFiles%\\Tailscale\\tailscale.exe"
    ],
    "網址": "https://tailscale.com/download/windows",
-   "用途": "遠端連線：出門在外用手機開 TACO。不需要遠端操作就不用裝。"
+   "用途": "遠端連線：出門在外用手機開 TACO。不需要遠端操作就不用裝。",
+   "用途_en": "Remote access: open TACO on your phone when you are away. Not needed otherwise."
   },
   {
    "id": "claude",
@@ -78,7 +83,8 @@
    ],
    "winget": "Anthropic.ClaudeCode",
    "網址": "https://claude.com/claude-code",
-   "用途": "選用：分析設定可以改用 Claude 寫摘要（需要 Claude 訂閱）。"
+   "用途": "選用：分析設定可以改用 Claude 寫摘要（需要 Claude 訂閱）。",
+   "用途_en": "Optional: write summaries with Claude instead (needs a Claude subscription)."
   },
   {
    "id": "codex",
@@ -89,7 +95,8 @@
    ],
    "winget": "OpenAI.Codex",
    "網址": "https://developers.openai.com/codex/cli",
-   "用途": "選用：分析設定可以改用 Codex 寫摘要（需要 ChatGPT 訂閱）。"
+   "用途": "選用：分析設定可以改用 Codex 寫摘要（需要 ChatGPT 訂閱）。",
+   "用途_en": "Optional: write summaries with Codex instead (needs a ChatGPT subscription)."
   }
  ],
  "Windows內建": [
@@ -115,19 +122,22 @@
    "名稱": "qwen3:14b",
    "大小GB": 9.3,
    "必要": true,
-   "用途": "摘要、點名紀錄、判斷是否跟市場有關（預設模型）。"
+   "用途": "摘要、點名紀錄、判斷是否跟市場有關（預設模型）。",
+   "用途_en": "Summaries, mention records and relevance checks (default model)."
   },
   {
    "名稱": "qwen2.5vl:7b",
    "大小GB": 6.0,
    "必要": false,
-   "用途": "描述影片畫面。談話節目用不到，可以不裝。"
+   "用途": "描述影片畫面。談話節目用不到，可以不裝。",
+   "用途_en": "Describes video frames. Not needed for talk shows."
   },
   {
    "名稱": "bge-m3",
    "大小GB": 1.2,
    "必要": false,
-   "用途": "問答功能的搜尋索引。不用問答就不必裝。"
+   "用途": "問答功能的搜尋索引。不用問答就不必裝。",
+   "用途_en": "Search index for the Ask page. Not needed if you don't use it."
   }
  ],
  "程式裡出現但不需要安裝的模型名稱": [
@@ -140,7 +150,8 @@
  ],
  "顯示卡": {
   "建議記憶體GB": 12,
-  "說明": "建議 NVIDIA 顯示卡、記憶體 12 GB 以上。沒有的話語音辨識和本機模型會改用 CPU，可以跑但慢很多；也可以改用 Claude Code 或 Codex 寫摘要。"
+  "說明": "建議 NVIDIA 顯示卡、記憶體 12 GB 以上。沒有的話語音辨識和本機模型會改用 CPU，可以跑但慢很多；也可以改用 Claude Code 或 Codex 寫摘要。",
+  "說明_en": "An NVIDIA card with 12 GB or more is recommended. Without one, speech recognition and local models run on the CPU, which works but is much slower. You can also write summaries with Claude Code or Codex."
  },
  "套件對照": {
   "PIL": "pillow",

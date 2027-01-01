@@ -27,6 +27,7 @@ from typing import Callable
 
 import tva_config as config
 import tva_idle as idle
+import tva_lang as lang
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "output"
@@ -470,8 +471,9 @@ class Settings:
     effort: str = "normal"          # fast / normal / deep
     vision_model: str = ""          # 空 = 不分析畫面
     vision_frames: int = 24
-    translate: bool = True
+    translate: bool = True          # 影片語言和輸出語言不同時，翻譯逐字稿
     redo: bool = False
+    out_lang: str = ""              # 輸出語言（zh／en），每次開始分析時照「設定 → 系統」填入
     relevance_ok: bool = False      # 已確認跟分類主題有關（使用者按「仍要分析」或標題含保留關鍵字），不再做無關過濾
 
 
@@ -1037,6 +1039,7 @@ def load_crv(out: Path) -> tuple[list[dict], list[dict], str, str]:
 
 
 # ------------------------------------------------------------- language
+_EN_WORDS = re.compile(r"\b(?:the|and|of|to|is|that|in|it|you|for|this|we|are|have)\b", re.I)
 _SIMP = set("们这说时来对会过还发经么没样从现进动为门问间个国们着点长东车开关给让认识应该")
 
 
@@ -1055,6 +1058,8 @@ def detect_lang(segs: list[dict]) -> str:
     if cjk > letters * 0.5:
         simp = sum(1 for c in text if c in _SIMP)
         return "zh-hans" if simp > cjk * 0.02 else "zh-hant"
+    if len(_EN_WORDS.findall(text)) > len(text.split()) * 0.1:
+        return "en"
     return "other"
 
 
@@ -1070,7 +1075,7 @@ def trad_transcript(out: Path, segs: list[dict]) -> None:
 
 
 LANG_NAME = {"zh-hant": "繁體中文", "zh-hans": "簡體中文", "ja": "日文", "ko": "韓文",
-             "other": "外語（英文等）", "none": "無語音"}
+             "en": "英文", "other": "外語", "none": "無語音"}
 
 TRANSLATE_SYS = """你是專業影片字幕翻譯。把每一行翻成自然、通順的繁體中文（台灣用語）。
 輸入每行格式為「編號|原文」，輸出必須維持完全相同的編號與行數，格式「編號|譯文」。
@@ -1080,13 +1085,15 @@ TRANSLATE_SYS = """你是專業影片字幕翻譯。把每一行翻成自然、�
 def translate_segments(job: Job, llm: LLM, segs: list[dict], p0: float, p1: float) -> None:
     batch = 40
     total = (len(segs) + batch - 1) // batch
+    en = job.settings.out_lang == "en"
+    system, key = lang.pick("TRANSLATE_SYS", TRANSLATE_SYS, job.settings.out_lang), "en" if en else "zh"
     for bi in range(total):
         part = segs[bi * batch:(bi + 1) * batch]
-        job.say(f"翻譯逐字稿 {bi + 1}/{total}", "翻譯成繁體中文",
+        job.say(f"翻譯逐字稿 {bi + 1}/{total}", "翻譯成英文" if en else "翻譯成繁體中文",
                 p0 + (p1 - p0) * bi / max(total, 1))
         src = "\n".join(f"{bi * batch + i}|{s['text'].strip()}" for i, s in enumerate(part))
         try:
-            res = llm.chat(TRANSLATE_SYS, src)
+            res = llm.chat(system, src)
         except (Cancelled, Unfinished):
             raise
         except Exception as e:
@@ -1097,7 +1104,7 @@ def translate_segments(job: Job, llm: LLM, segs: list[dict], p0: float, p1: floa
             if m:
                 idx = int(m.group(1))
                 if 0 <= idx < len(segs):
-                    segs[idx]["zh"] = to_trad(m.group(2).strip(), phrases=False)
+                    segs[idx][key] = m.group(2).strip() if en else to_trad(m.group(2).strip(), phrases=False)
 
 
 # ------------------------------------------------------------ vision
@@ -1113,7 +1120,7 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
     cached = {}
     if cache_f.exists():
         data = read_json(cache_f)
-        if data.get("model") == model:
+        if data.get("model") == model and data.get("lang", "zh") == (st.out_lang or "zh"):
             cached = {c["file"]: c for c in data["captions"]}
     if not frames or n <= 0:
         return []
@@ -1129,11 +1136,12 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
             continue
         near = " ".join(s["text"] for s in segs if s["start"] - 3 <= t <= s["end"] + 3)[:200]
         img = base64.b64encode((fp(out, "frames") / f["file"]).read_bytes()).decode()
-        prompt = "描述這張影片畫面。" + (f"（此刻旁白：「{near}」）" if near else "")
+        prompt = ("Describe this video frame in English." + (f' (Narration at this moment: "{near}")' if near else "") if st.out_lang == "en"
+                  else "描述這張影片畫面。" + (f"（此刻旁白：「{near}」）" if near else ""))
         try:
             text = ollama_answer({
                 "model": model, "stream": False, "keep_alive": KEEP_ALIVE,
-                "messages": [{"role": "system", "content": VISION_SYS},
+                "messages": [{"role": "system", "content": lang.pick("VISION_SYS", VISION_SYS, st.out_lang)},
                              {"role": "user", "content": prompt, "images": [img]}],
                 "options": {"num_ctx": 4096, "temperature": 0.2}}, MAX_CAPTION, job)
             text = to_trad(text.replace("\n", " "), phrases=False)
@@ -1142,7 +1150,7 @@ def describe_frames(job: Job, out: Path, frames: list[dict], segs: list[dict],
         except Exception as e:   # 一張畫面描述不出來：略過那一張，不影響整支影片
             text = f"(無法描述：{e})"
         caps.append({"file": f["file"], "t": t, "caption": text})
-        cache_f.write_text(json.dumps({"model": model, "captions": caps}, ensure_ascii=False,
+        cache_f.write_text(json.dumps({"model": model, "lang": st.out_lang or "zh", "captions": caps}, ensure_ascii=False,
                                       indent=1), encoding="utf-8")
     job.say(f"已描述 {len(caps)} 張畫面")
     ollama_unload(model)
@@ -1211,6 +1219,8 @@ def build_chunks(segs: list[dict], caps: list[dict], chunk_chars: int) -> list[s
         line = f"[{fmt_ts(s['start'])}] {s['text'].strip()}"
         if s.get("zh"):
             line += f"（中譯：{s['zh']}）"
+        elif s.get("en"):
+            line += f" (translation: {s['en']})"
         events.append((s["start"], line))
     events += [(c["t"], f"[{fmt_ts(c['t'])}] （畫面：{c['caption']}）") for c in caps]
     events.sort(key=lambda e: e[0])
@@ -1241,14 +1251,14 @@ def parse_summary(md: str) -> dict:
     def get(*keys: str) -> str:
         for k in keys:
             for h, b in sections.items():
-                if k in h:
+                if k in h.lower():
                     return b
         return ""
 
     bullets = lambda b: [re.sub(r"^(?:[-*•]\s*|\d{1,2}[.)、]\s+|\d{1,2}[)、]\s*)+", "", ln.strip()).strip()
                          for ln in b.splitlines() if ln.strip() and not ln.strip().startswith("(")]
     chapters = []
-    for ln in get("章節", "時間軸").splitlines():
+    for ln in get("章節", "時間軸", "chapter").splitlines():
         m = re.search(r"\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*[\-–—:：]?\s*(.+)", ln)
         if m:
             parts = re.split(r"\s+[—–-]{1,2}\s+", m.group(2), maxsplit=1)
@@ -1257,21 +1267,23 @@ def parse_summary(md: str) -> dict:
                              "title": name.strip(" *`"), "desc": desc.strip()})
     return {
         "title": title,
-        "one_liner": get("一句話").strip(),
-        "key_points": [b for b in bullets(get("重點")) if b],
+        "one_liner": get("一句話", "one-sentence").strip(),
+        "key_points": [b for b in bullets(get("重點", "key point")) if b],
         "chapters": chapters,
-        "details_md": get("詳細"),
-        "conclusion_md": get("結論", "行動"),
+        "details_md": get("詳細", "detail"),
+        "conclusion_md": get("結論", "行動", "conclusion"),
         "markdown": md,
     }
 
 
 def summarize(job: Job, llm: LLM, segs: list[dict], caps: list[dict], meta: str, out: Path,
               p0: float, p1: float, strict_date: str = "") -> tuple[str, dict]:
-    map_sys, reduce_sys = MAP_SYS, REDUCE_SYS
+    o = job.settings.out_lang
+    en = o == "en"
+    map_sys, reduce_sys = lang.pick("MAP_SYS", MAP_SYS, o), lang.pick("REDUCE_SYS", REDUCE_SYS, o)
     if strict_date:
-        rules = STRICT_RULES.format(date=strict_date)
-        map_sys += rules.replace("每一條重點", "每一條筆記")
+        rules = lang.pick("STRICT_RULES", STRICT_RULES, o).format(date=strict_date)
+        map_sys += rules.replace("每一條重點", "每一條筆記").replace("every key point", "every note")
         reduce_sys += rules
     chunk_chars = 6000 if job.settings.backend == "ollama" else 20000
     chunks = build_chunks(segs, caps, chunk_chars)
@@ -1281,12 +1293,12 @@ def summarize(job: Job, llm: LLM, segs: list[dict], caps: list[dict], meta: str,
     for i, ch in enumerate(chunks):
         job.say(f"整理第 {i + 1}/{len(chunks)} 段筆記", f"分段筆記 {i + 1}/{len(chunks)}",
                 p0 + (p1 - p0) * 0.8 * i / len(chunks))
-        notes.append(apply_fixes(to_trad(llm.chat(map_sys, f"{meta}\n\n第 {i + 1}/{len(chunks)} 段：\n{ch}"), phrases=False))[0])
+        notes.append(apply_fixes(to_trad(llm.chat(map_sys, f"{meta}\n\n" + (f"Part {i + 1}/{len(chunks)}:" if en else f"第 {i + 1}/{len(chunks)} 段：") + f"\n{ch}"), phrases=False))[0])
     notes_md = "\n\n".join(notes)
     keep_old_text(out)
     write_atomic(fp(out, "NOTES.md"), notes_md)
     job.say("合併成最終總結", "產生總結", p0 + (p1 - p0) * 0.85)
-    final = apply_fixes(llm.chat(reduce_sys, f"{meta}\n\n各段筆記：\n\n{notes_md}"))[0]
+    final = apply_fixes(llm.chat(reduce_sys, f"{meta}\n\n{'Notes on each part:' if en else '各段筆記：'}\n\n{notes_md}"))[0]
     grounding = None
     if strict_date:
         final, grounding = ground_check(job, llm, reduce_sys, meta, notes_md, final, segs, strict_date,
@@ -1297,12 +1309,12 @@ def summarize(job: Job, llm: LLM, segs: list[dict], caps: list[dict], meta: str,
     if len(summary["chapters"]) > 15:
         job.say(f"章節太細（{len(summary['chapters'])} 個），合併中", "整理章節", p0 + (p1 - p0) * 0.95)
         listing = "\n".join(f"- [{c['t']}] {c['title']} — {c['desc']}" for c in summary["chapters"])
-        merged = llm.chat(MERGE_SYS, listing)
+        merged = llm.chat(lang.pick("MERGE_SYS", MERGE_SYS, o), listing)
         chapters = parse_summary("## 章節時間軸\n" + merged)["chapters"]
         if 3 <= len(chapters) < len(summary["chapters"]):
             summary["chapters"] = chapters
             new_sec = "\n".join(f"- [{c['t']}] {c['title']} — {c['desc']}" for c in chapters)
-            summary["markdown"] = re.sub(r"(^##\s*章節[^\n]*\n)(.*?)(?=^##\s)", lambda m: m.group(1) + new_sec + "\n\n",
+            summary["markdown"] = re.sub(r"(^##\s*(?:章節|Chapters)[^\n]*\n)(.*?)(?=^##\s)", lambda m: m.group(1) + new_sec + "\n\n",
                                          summary["markdown"], count=1, flags=re.S | re.M)
     return notes_md, summary
 
@@ -1312,19 +1324,21 @@ def ground_check(job: Job, llm: LLM, reduce_sys: str, meta: str, notes_md: str, 
     """自我檢查：日期晚於本集日期（逐字稿沒講過）、數字對不回逐字稿、重點缺少時間 → 重做（最多 2 次），
     還是不行就把有問題的那幾行刪掉，並把檢查結果記在 summary["grounding"]"""
     import tva_ground as g
-    transcript = "\n".join(f"{s.get('text', '')} {s.get('zh', '')}" for s in segs)
+    transcript = "\n".join(f"{s.get('text', '')} {s.get('zh', '')} {s.get('en', '')}" for s in segs)
     codes = set(g.tw_stocks())
     duration = max([s["end"] for s in segs] + [0])
+    en = job.settings.out_lang == "en"
+    names = (lambda t: t) if en else g.codes_to_names   # 英文摘要不把代號換成中文公司名
 
     def problems(md: str) -> tuple[list[str], list[str], int, int]:
-        md = g.codes_to_names(md)
-        dates = g.later_dates(md, ep_date, transcript)
-        nums = g.unverified_numbers(md, transcript, codes)
+        md = names(md)
+        dates = g.later_dates(md, ep_date, transcript) + (g.later_dates_en(md, ep_date, transcript) if en else [])
+        nums = (g.unverified_numbers_en if en else g.unverified_numbers)(md, transcript, codes)
         pts = parse_summary(md)["key_points"]
         refs = [p for p in pts if re.search(r"\[\d{1,2}:\d{2}(?::\d{2})?\]", p)]
         return dates, nums, len(refs), len(pts)
 
-    final = g.codes_to_names(final)
+    final = names(final)
     dates, nums, nref, npts = problems(final)
     history = []
     tries = 0
@@ -1333,17 +1347,18 @@ def ground_check(job: Job, llm: LLM, reduce_sys: str, meta: str, notes_md: str, 
         history.append({"dates": dates, "numbers": nums, "points_without_time": npts - nref})
         msg = []
         if dates:
-            msg.append("- 逐字稿沒講過、又晚於本集日期的日期：" + "、".join(dates))
+            msg.append(("- Dates not said in the transcript and later than the episode: " if en else "- 逐字稿沒講過、又晚於本集日期的日期：") + "、".join(dates))
         if nums:
-            msg.append("- 逐字稿裡找不到的數字：" + "、".join(nums))
+            msg.append(("- Numbers not found in the transcript: " if en else "- 逐字稿裡找不到的數字：") + "、".join(nums))
         if nref < npts:
-            msg.append(f"- 有 {npts - nref} 條重點沒有標 [mm:ss]")
+            msg.append(f"- {npts - nref} key points have no [mm:ss]" if en else f"- 有 {npts - nref} 條重點沒有標 [mm:ss]")
         job.say(f"自我檢查未通過（{'；'.join(m.strip('- ') for m in msg)[:120]}），重寫總結（第 {tries} 次）",
                 "檢查並重寫總結", progress)
-        redo = REDO_SYS.format(problems="\n".join(msg), date=ep_date)
+        redo = lang.pick("REDO_SYS", REDO_SYS, job.settings.out_lang).format(problems="\n".join(msg), date=ep_date)
         final = apply_fixes(llm.chat(reduce_sys + "\n\n" + redo,
-                                     f"{meta}\n\n各段筆記：\n\n{notes_md}\n\n===== 上一版總結 =====\n{final}"))[0]
-        final = g.codes_to_names(final)
+                                     f"{meta}\n\n{'Notes on each part:' if en else '各段筆記：'}\n\n{notes_md}\n\n"
+                                     f"===== {'Previous summary' if en else '上一版總結'} =====\n{final}"))[0]
+        final = names(final)
         dates, nums, nref, npts = problems(final)
     removed = []
     if dates or nums:
@@ -1361,6 +1376,7 @@ def ground_check(job: Job, llm: LLM, reduce_sys: str, meta: str, notes_md: str, 
 # --------------------------------------------------------------- pipeline
 def run_job(job: Job) -> None:
     st = job.settings
+    st.out_lang = lang.out()
     with job_guard(job):
         src_dir = Path(st.source)
         if src_dir.is_dir() and (fp(src_dir, "frames.json").exists() or (src_dir / "frames.json").exists()):
@@ -1394,26 +1410,27 @@ def run_job(job: Job) -> None:
                 segs, frames, source, tsrc = load_crv(out)
             if not segs:
                 raise RuntimeError("這支影片抓不到聲音，沒有逐字稿可以分析（已試過另外下載音軌）")
-        lang = detect_lang(segs)
+        src_lang = detect_lang(segs)
         job.say(f"逐字稿 {len(segs)} 句（{tsrc or '無'}）、關鍵畫面 {len(frames)} 張、"
-                f"長度 {fmt_ts(duration)}、語言：{LANG_NAME.get(lang, lang)}", progress=0.36)
+                f"長度 {fmt_ts(duration)}、語言：{LANG_NAME.get(src_lang, src_lang)}", progress=0.36)
 
         llm = LLM(st, job)
-        if lang == "zh-hans":
+        if src_lang == "zh-hans":
             # Whisper 的中文輸出多半是簡體（zh 不分簡繁，訓練資料又以簡體為主）。
             # 用 OpenCC 在本機瞬間轉成台灣繁體、直接取代原文，不需要 AI 再翻譯一次。
             # （實測給 Whisper 繁體提示雖然能直接出繁體，但會讓斷句變成 30 秒一大段、還會聽錯字，所以不採用）
             trad_transcript(out, segs)
-            lang = "zh-hant"
+            src_lang = "zh-hant"
             tsrc = (tsrc + "，已轉繁體") if tsrc else "已轉繁體"
             job.say("逐字稿是簡體中文，已在本機轉成繁體（OpenCC，不經 AI）")
-        if lang == "zh-hant":
+        if src_lang == "zh-hant":
             n = fix_transcript(out, segs)
             if n:
                 job.say(f"依詞彙表修正逐字稿裡的誤聽詞 {n} 處")
         if RELEVANCE_HOOK and not src_dir.is_dir():
             RELEVANCE_HOOK(job, "transcript", info, segs, out)  # 逐字稿出來後再看一次內容
-        if lang in ("other", "ja", "ko") and st.translate:
+        en = st.out_lang == "en"
+        if st.translate and src_lang not in (("en", "none") if en else ("zh-hant", "none")):
             translate_segments(job, llm, segs, 0.36, 0.55)
 
         caps = []
@@ -1424,7 +1441,10 @@ def run_job(job: Job) -> None:
 
         meta = (f"{'Podcast' if direct_audio(st) else '節目'}：{info.get('channel', '')}｜{info.get('title', '')}\n長度：{fmt_ts(duration)}" if is_audio(st) and info.get("title")
                 else f"影片來源：{st.display_name or source or st.source}\n影片長度：{fmt_ts(duration)}")
-        if lang == "zh-hant" and glossary_hint():
+        if en:
+            meta = (f"{'Podcast' if direct_audio(st) else 'Show'}: {info.get('channel', '')} | {info.get('title', '')}\nLength: {fmt_ts(duration)}" if is_audio(st) and info.get("title")
+                    else f"Video source: {st.display_name or source or st.source}\nVideo length: {fmt_ts(duration)}")
+        if src_lang == "zh-hant" and glossary_hint():
             meta += "\n" + glossary_hint()
         strict_date = ""
         if STRICT_HOOK and info.get("published"):
@@ -1434,19 +1454,19 @@ def run_job(job: Job) -> None:
             except Exception as e:
                 job.say(f"（判斷分類失敗，使用一般規則：{e}）")
         if strict_date:
-            meta += f"\n本集發布日期：{strict_date}（台北時間）"
+            meta += f"\nPublished on: {strict_date} (Taipei time)" if en else f"\n本集發布日期：{strict_date}（台北時間）"
             job.say(f"股票分類：摘要只根據本集逐字稿，並檢查日期與數字（本集日期 {strict_date}）")
         p_end = 0.90 if strict_date and MENTIONS_HOOK else 0.99
         notes_md, summary = summarize(job, llm, segs, caps, meta, out, 0.70, p_end, strict_date)
 
-        backend_label = {"ollama": "本地 Ollama", "claude": "Claude", "codex": "Codex"}[st.backend]
+        backend_label = {"ollama": "Local Ollama" if en else "本地 Ollama", "claude": "Claude", "codex": "Codex"}[st.backend]
         result = {
             "id": vid_of(out), "source": source or st.source,
             "display_name": st.display_name or source or st.source,
             "channel": info.get("channel", ""), "video_title": info.get("title", ""),
             "name": info.get("name", ""),
             "duration": duration, "created": time.time(),
-            "language": lang, "language_name": LANG_NAME.get(lang, lang),
+            "language": src_lang, "language_name": LANG_NAME.get(src_lang, src_lang), "out_lang": st.out_lang,
             "transcript_source": tsrc,
             "engine": f"{backend_label} {st.model or '(預設模型)'}",
             "vision": st.vision_model, "settings": asdict(st),
@@ -1469,8 +1489,9 @@ def run_job(job: Job) -> None:
                 job.say(f"（舊版分析結果保存失敗：{e}）")
         result.setdefault("version", 1)
         write_atomic(rf, json.dumps(result, ensure_ascii=False, indent=1))
-        write_atomic(fp(out, "SUMMARY.md"), summary["markdown"] + f"\n\n---\n來源：{result['source']}"
-                     f"　｜　{result['engine']}｜{result['mode']}｜產生時間：{time.strftime('%Y-%m-%d %H:%M')}\n")
+        write_atomic(fp(out, "SUMMARY.md"), summary["markdown"] + f"\n\n---\n{'Source: ' if en else '來源：'}{result['source']}"
+                     + (f"　｜　{result['engine']}｜Created: {time.strftime('%Y-%m-%d %H:%M')}\n" if en else
+                        f"　｜　{result['engine']}｜{result['mode']}｜產生時間：{time.strftime('%Y-%m-%d %H:%M')}\n"))
         if strict_date and MENTIONS_HOOK:
             try:
                 MENTIONS_HOOK(job, out, info, segs, llm, result)

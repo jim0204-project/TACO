@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 import tva_core as core
+import tva_lang as lang
 import tva_watch as watch
 
 DATA_DIR = "_報告資料"
@@ -124,6 +125,8 @@ def week_days(key: str) -> list[str]:
 
 def md_day(d: str) -> str:
     t = time.strptime(d, "%Y-%m-%d")
+    if lang.out() == "en":
+        return f"{t.tm_mon}/{t.tm_mday} ({lang.WEEKDAY_EN[t.tm_wday]})"
     return f"{t.tm_mon}/{t.tm_mday}（{WEEKDAY[t.tm_wday]}）"
 
 
@@ -314,12 +317,14 @@ def fix_sources(md: str, vids: list[dict]) -> tuple[str, dict]:
             return chans[ch]
         return []
 
+    en = lang.out() == "en"
+
     def rep(m):
         stats["citations"] += 1
         body = m.group(1)
         out, bad = [], []
         parts = []
-        for part in re.split(r"[、,，/／;；]", body):
+        for part in re.split(r"[、,，／;；]|(?<!\d)/|/(?!\d)", body):
             if one(part) or not re.search(r"與|和|及", part):
                 parts.append(part)
             else:  # 「財經皓角與榮耀華爾街」：整段對不到時才拆開
@@ -332,11 +337,11 @@ def fix_sources(md: str, vids: list[dict]) -> tuple[str, dict]:
                 bad.append(part.strip())
         if bad:
             stats["unresolved"] += bad
-        new = "（來源：" + "、".join(out + bad) + "）"
+        new = ("(Source: " + "、".join(out + bad) + ")") if en else "（來源：" + "、".join(out + bad) + "）"
         if new != m.group(0):
             stats["fixed"] += 1
         return new
-    md = re.sub(r"[（(]\s*來源\s*[:：]\s*([^）)]*)[）)]", rep, md)
+    md = re.sub(r"[（(]\s*(?:來源|Sources?)\s*[:：]\s*([^）)]*)[）)]", rep, md)
     return md, stats
 
 
@@ -349,7 +354,7 @@ def report_mode(st, date: str) -> str:
 def digest(v: dict, details: bool, label: bool = False) -> str:
     s = v["summary"]
     t = time.strftime("%H:%M", time.localtime(v["published"])) if v["published"] else ""
-    out = ([f"### 來源標籤：{ep_label(v)}", f"（{v['title']}，{t} 發布，長度 {core.fmt_ts(v['duration'])}）"] if label else
+    out = ([f"### {'Source label: ' if lang.out() == 'en' else '來源標籤：'}{ep_label(v)}", f"（{v['title']}，{t} 發布，長度 {core.fmt_ts(v['duration'])}）"] if label else
            [f"### 【{v['channel']}】{v['title']}（{t} 發布，長度 {core.fmt_ts(v['duration'])}）"])
     if s.get("one_liner"):
         out.append(f"一句話總結：{s['one_liner']}")
@@ -394,34 +399,36 @@ def compare_versions(llm, prev: dict, new_md: str, vids: list[dict], cat: str, d
     changes = {"from_version": version - 1, "added_channels": sorted(nch - pch), "removed_channels": sorted(pch - nch),
                "added_videos": [f"【{v['channel']}】{v['title']}" for v in added],
                "removed_videos": [f"【{v['channel']}】{v['title']}" for v in removed]}
-    lines = [f"## 本版更新（第 {version} 版，與第 {version - 1} 版比較）"]
-    lines.append(f"- 前一版產生於 {time.strftime('%Y-%m-%d %H:%M', time.localtime(prev.get('created') or 0))}，"
-                 f"收錄 {len(pv)} 支影片；本版收錄 {len(nv)} 支")
+    en = lang.out() == "en"
+    when = time.strftime('%Y-%m-%d %H:%M', time.localtime(prev.get('created') or 0))
+    lines = [f"## What Changed (version {version} compared with version {version - 1})" if en else f"## 本版更新（第 {version} 版，與第 {version - 1} 版比較）"]
+    lines.append(f"- Previous version: {when}, {len(pv)} videos; this version: {len(nv)} videos" if en else
+                 f"- 前一版產生於 {when}，收錄 {len(pv)} 支影片；本版收錄 {len(nv)} 支")
     if changes["added_channels"]:
-        lines.append("- **新增頻道**：" + "、".join(changes["added_channels"]))
+        lines.append(("- **Channels added**: " if en else "- **新增頻道**：") + "、".join(changes["added_channels"]))
     if changes["removed_channels"]:
-        lines.append("- **不再收錄的頻道**：" + "、".join(changes["removed_channels"]))
+        lines.append(("- **Channels no longer included**: " if en else "- **不再收錄的頻道**：") + "、".join(changes["removed_channels"]))
     if added:
-        lines.append("- **新增影片**：" + "；".join(changes["added_videos"]))
+        lines.append(("- **Videos added**: " if en else "- **新增影片**：") + "；".join(changes["added_videos"]))
     if removed:
-        lines.append("- **移除影片**：" + "；".join(changes["removed_videos"]))
+        lines.append(("- **Videos removed**: " if en else "- **移除影片**：") + "；".join(changes["removed_videos"]))
     if not (added or removed):
-        lines.append("- 收錄的影片與前一版相同（重新整合）")
+        lines.append("- Same videos as the previous version (combined again)" if en else "- 收錄的影片與前一版相同（重新整合）")
     try:
-        old_body = re.sub(r"\n## 本版更新（.*?(?=\n## )", "\n", prev.get("report_md", ""), flags=re.S)
+        old_body = lang.UPDATE_SECTION.sub("\n", prev.get("report_md", ""))
         user = ("影片清單的變化：\n" + "\n".join(lines[1:]) +
                 f"\n\n===== 前一版報告（第 {version - 1} 版）=====\n{old_body[:12000]}"
                 f"\n\n===== 新版報告（第 {version} 版）=====\n{new_md[:12000]}")
-        diff = llm.chat(DIFF_SYS.format(cat=cat, date=date), user, num_ctx=24576)
+        diff = llm.chat(lang.pick("DIFF_SYS", DIFF_SYS).format(cat=cat, date=date), user, num_ctx=24576)
         diff = core.to_trad(core.strip_think(diff), keep=keep, phrases=False).strip()
         items = [ln for ln in diff.splitlines() if ln.strip().startswith(("-", "*", "•"))] or [f"- {diff}"]
         changes["content_diff"] = items
-        lines.append("\n**內容差異：**")
+        lines.append("\n**Differences in content:**" if en else "\n**內容差異：**")
         lines += [("- " + ln.strip().lstrip("-*• ").strip()) for ln in items]
     except core.Cancelled:
         raise
     except Exception as e:
-        lines.append(f"- （內容差異比較失敗：{e}）")
+        lines.append(f"- (Comparing the versions failed: {e})" if en else f"- （內容差異比較失敗：{e}）")
     return changes, "\n".join(lines)
 
 
@@ -456,11 +463,12 @@ def run_report_job(job: core.Job) -> None:
         local = st.backend == "ollama"
         budget = 10000 if local else 80000
         strict = bool(cat.get("strict"))
-        sys_full = REPORT_SYS.format(cat=cat["name"], date=date, n=len(vids))
-        part_sys = PARTIAL_SYS.format(cat=cat["name"], date=date)
+        en = lang.out() == "en"
+        sys_full = lang.pick("REPORT_SYS", REPORT_SYS).format(cat=cat["name"], date=date, n=len(vids))
+        part_sys = lang.pick("PARTIAL_SYS", PARTIAL_SYS).format(cat=cat["name"], date=date)
         if strict:
-            rules = STRICT_REPORT_RULES.format(date=date)
-            sys_full = sys_full.replace("格式：（來源：頻道名稱）", "格式見最後的嚴格規則") + rules
+            rules = lang.pick("STRICT_REPORT_RULES", STRICT_REPORT_RULES).format(date=date)
+            sys_full = sys_full.replace("格式：（來源：頻道名稱）", "格式見最後的嚴格規則").replace("in this format: (Source: channel name)", "in the format given in the strict rules at the end") + rules
             part_sys += rules
         head = f"分類：{cat['name']}\n日期：{date}\n影片數：{len(vids)}\n\n"
         body = "\n\n".join(digest(v, True, strict) for v in vids)
@@ -490,20 +498,24 @@ def run_report_job(job: core.Job) -> None:
         extra = {"mode": report_mode(st, date), "model": st.model, "backend": st.backend}
         if strict:
             import tva_ground as ground
-            md = ground.codes_to_names(md)
+            if not en:
+                md = ground.codes_to_names(md)
             md, src = fix_sources(md, vids)
             extra["source_check"] = src
             if src["fixed"] or src["unresolved"]:
                 job.say(f"來源標註：共 {src['citations']} 處，修正 {src['fixed']} 處" +
                         (f"，無法對應 {len(src['unresolved'])} 處：{'、'.join(src['unresolved'][:5])}" if src["unresolved"] else ""))
         m = re.search(r"^#\s+(.+)$", md, re.M)
-        title = m.group(1).strip() if m else f"{cat['name']} {date} 每日報告"
-        engine = f"{ {'ollama': '本地 Ollama', 'claude': 'Claude', 'codex': 'Codex'}[st.backend]} {st.model or ''}".strip()
+        title = m.group(1).strip() if m else f"{cat['name']} {date} {'Daily Report' if en else '每日報告'}"
+        engine = f"{ {'ollama': 'Local Ollama' if en else '本地 Ollama', 'claude': 'Claude', 'codex': 'Codex'}[st.backend]} {st.model or ''}".strip()
         listing = "\n".join(
             f"- {time.strftime('%H:%M', time.localtime(v['published'])) if v['published'] else ''}　"
-            f"【{v['channel']}】[{v['title']}]({v['url']})" + (f"　來源標籤：{ep_label(v)}" if strict else "") for v in vids)
-        full = (f"{md}\n\n---\n## 本日納入的影片（{len(vids)} 支）\n{listing}\n\n"
-                f"> 分類：{cat['name']}｜影片發布日期：{date}｜產生時間：{time.strftime('%Y-%m-%d %H:%M')}｜{engine}｜{extra['mode']}\n")
+            f"【{v['channel']}】[{v['title']}]({v['url']})" + ((f"　Source label: {ep_label(v)}" if en else f"　來源標籤：{ep_label(v)}") if strict else "") for v in vids)
+        stamp = time.strftime('%Y-%m-%d %H:%M')
+        full = (f"{md}\n\n---\n## Videos Included ({len(vids)})\n{listing}\n\n"
+                f"> Category: {cat['name']}｜Published: {date}｜Created: {stamp}｜{engine}\n" if en else
+                f"{md}\n\n---\n## 本日納入的影片（{len(vids)} 支）\n{listing}\n\n"
+                f"> 分類：{cat['name']}｜影片發布日期：{date}｜產生時間：{stamp}｜{engine}｜{extra['mode']}\n")
         save_report(job, llm, cat, cat_id, date, md, full, title, engine, vids, keep, extra)
 
 
@@ -527,7 +539,7 @@ def save_report(job, llm, cat: dict, cat_id: str, date: str, md: str, full: str,
         core.write_atomic(od / f"{date}_第{version - 1}版.json", json.dumps(prev, ensure_ascii=False, indent=1))
         core.write_atomic(od / f"{date}_第{version - 1}版.md", prev.get("markdown", ""))
     if version > 1:
-        full = full.replace(f"｜產生時間：", f"｜第 {version} 版｜產生時間：", 1)
+        full = full.replace(f"｜產生時間：", f"｜第 {version} 版｜產生時間：", 1).replace("｜Created: ", f"｜Version {version}｜Created: ", 1)
     history = (prev.get("history", []) if prev else []) + ([{
         "version": prev.get("version", 1), "created": prev.get("created"), "title": prev.get("title"),
         "engine": prev.get("engine"), "mode": prev.get("mode", ""), "count": len(prev.get("videos", [])),
@@ -537,7 +549,7 @@ def save_report(job, llm, cat: dict, cat_id: str, date: str, md: str, full: str,
         "id": rid, "key": date, "category": cat["name"], "category_id": cat_id,
         "date": week_range(date)[1] if is_week(date) else date, "start": week_range(date)[0] if is_week(date) else date, "title": title,
         "created": time.time(), "engine": engine, "markdown": full, "report_md": md,
-        "version": version, "history": history, "changes": changes,
+        "out_lang": lang.out(), "version": version, "history": history, "changes": changes,
         "mode": (extra or {}).get("mode") or report_mode(job.settings, week_range(date)[1] if is_week(date) else date),
         "model": (extra or {}).get("model", job.settings.model), "backend": job.settings.backend,
         **{k: v for k, v in (extra or {}).items() if k not in ("mode", "model", "backend")},
@@ -562,7 +574,7 @@ def run_weekly(job: core.Job, cat: dict, key: str) -> None:
         rp = report_path(reps[d]["id"]) if d in reps else None
         if rp and rp.exists():
             r = core.read_json(rp)
-            body = re.sub(r"\n## 本版更新（.*?(?=\n## )", "\n", r.get("report_md", ""), flags=re.S)
+            body = lang.UPDATE_SECTION.sub("\n", r.get("report_md", ""))
             blocks.append((d, f"## {md_day(d)} 日報（{len(r.get('videos', []))} 支）\n{body}"))
         elif dv:
             blocks.append((d, f"## {md_day(d)}（{len(dv)} 支，沒有日報，以下是各支摘要）\n" + "\n\n".join(digest(v, False) for v in dv)))
@@ -580,24 +592,27 @@ def run_weekly(job: core.Job, cat: dict, key: str) -> None:
         for i, (d, b) in enumerate(blocks):
             if len(b) > per:
                 job.say(f"濃縮 {md_day(d)} 的內容", f"濃縮每日內容 {i + 1}/{len(blocks)}", 0.1 + 0.5 * i / len(blocks))
-                b = f"## {md_day(d)}\n" + llm.chat(WEEK_DAY_SYS.format(cat=cat["name"], date=d), b[:24000], num_ctx=24576)
+                b = f"## {md_day(d)}\n" + llm.chat(lang.pick("WEEK_DAY_SYS", WEEK_DAY_SYS).format(cat=cat["name"], date=d), b[:24000], num_ctx=24576)
             out.append((d, b))
         blocks = out
+    en = lang.out() == "en"
     job.say("整合整週內容、撰寫週報", "撰寫週報", 0.65)
     head = (f"分類：{cat['name']}\n期間：{start}～{end}\n內容數：{len(vids)}\n"
             f"本週日期與星期（「每日重點」請照這個寫，不要自己推算）：{'、'.join(md_day(d) for d in days)}\n\n")
-    md = llm.chat(WEEKLY_SYS.format(cat=cat["name"], start=start, end=end), head + "\n\n".join(b for _, b in blocks), num_ctx=32768)
+    md = llm.chat(lang.pick("WEEKLY_SYS", WEEKLY_SYS).format(cat=cat["name"], start=start, end=end), head + "\n\n".join(b for _, b in blocks), num_ctx=32768)
     keep = core.keep_words_from(*[v["channel"] for v in vids], *[v["title"] for v in vids])
     md = core.apply_fixes(core.to_trad(core.strip_think(md), keep=keep, phrases=False).strip())[0]
     m = re.search(r"^#\s+(.+)$", md, re.M)
-    title = m.group(1).strip() if m else f"{cat['name']} {start}～{end} 週報"
-    engine = f"{ {'ollama': '本地 Ollama', 'claude': 'Claude', 'codex': 'Codex'}[st.backend]} {st.model or ''}".strip()
+    title = m.group(1).strip() if m else f"{cat['name']} {start}～{end} {'Weekly Report' if en else '週報'}"
+    engine = f"{ {'ollama': 'Local Ollama' if en else '本地 Ollama', 'claude': 'Claude', 'codex': 'Codex'}[st.backend]} {st.model or ''}".strip()
     listing = []
     for d in days:
         dv = [v for v in vids if core.local_date(v["published"]) == d]
         if dv:
-            listing.append(f"**{md_day(d)}**" + ("（有日報）" if d in reps else ""))
+            listing.append(f"**{md_day(d)}**" + ((" (daily report)" if en else "（有日報）") if d in reps else ""))
             listing += [f"- 【{v['channel']}】[{v['title']}]({v['url']})" for v in dv]
-    full = (f"{md}\n\n---\n## 本週納入的內容（{len(vids)} 支）\n" + "\n".join(listing) +
-            f"\n\n> 分類：{cat['name']}｜期間：{start}～{end}｜產生時間：{time.strftime('%Y-%m-%d %H:%M')}｜{engine}｜{report_mode(job.settings, end)}\n")
+    stamp, items = time.strftime('%Y-%m-%d %H:%M'), "\n".join(listing)
+    full = (f"{md}\n\n---\n## Content Included ({len(vids)})\n{items}\n\n> Category: {cat['name']}｜Period: {start}～{end}｜Created: {stamp}｜{engine}\n" if en else
+            f"{md}\n\n---\n## 本週納入的內容（{len(vids)} 支）\n{items}"
+            f"\n\n> 分類：{cat['name']}｜期間：{start}～{end}｜產生時間：{stamp}｜{engine}｜{report_mode(job.settings, end)}\n")
     save_report(job, llm, cat, cat["id"], key, md, full, title, engine, vids, keep)

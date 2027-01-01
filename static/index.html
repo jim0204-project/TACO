@@ -563,7 +563,7 @@ function modelOptions(be, cur){
 }
 function fieldsHtml(st, opts={}){
   const vs = (S.opts?.ollama_models||[]).filter(m=>m.vision), vrec = S.opts?.recommend?.vision;
-  const langs = {auto:'自動辨識', zh:'中文', en:'英文', ja:'日文', ko:'韓文'};
+  const langs = {auto:'自動判斷（中文、英文為主）', zh:'中文', en:'英文', ja:'日文', ko:'韓文'};
   const isOther = st.lang && !langs[st.lang];
   return `<div class="grid g2" style="gap:0 14px">
     <div><label class="f">影片語言（語音 / 字幕）</label><div class="row"><select id="fLang" onchange="$('#fLangO').style.display=this.value==='other'?'':'none'">
@@ -584,7 +584,7 @@ function fieldsHtml(st, opts={}){
     <div><label class="f">需要登入的網站（IG、會員影片）讀取瀏覽器登入</label><select id="fCookies">
       ${['','chrome','edge','firefox'].map(k=>`<option value="${k}" ${st.cookies_browser===k?'selected':''}>${k||'不使用'}</option>`).join('')}</select></div>
     </div>
-    <label class="chk"><input type="checkbox" id="fTr" ${st.translate!==false?'checked':''}> 非中文影片自動翻譯成繁體中文</label>
+    <label class="chk"><input type="checkbox" id="fTr" ${st.translate!==false?'checked':''}> 影片語言跟分析內容的語言不同時，翻譯逐字稿（會花比較久）</label>
     ${opts.once?`<div class="grid g2" style="gap:0 14px"><div><label class="f">只分析片段：從</label><input type="text" id="fStart" placeholder="如 1:30"></div>
       <div><label class="f">到</label><input type="text" id="fEnd" placeholder="如 10:00"></div></div>
       <label class="chk"><input type="checkbox" id="fRedo"> 重新下載與辨識（不沿用舊結果）</label>`:''}`;
@@ -799,6 +799,7 @@ register({id:'queue', name:'佇列', icon:'⏳', group:'main', live:['jobs'], ba
 window.failedAct = async (act, key) => { try{ const r = await post('/api/failed/'+act, {key}); if(act==='requeue') toast(`已重新排入 ${r.queued} 集`); }catch(e){ return toast(e.message); }
   loadFailed(); loadJobs(); };
 window.jobAct = async (id, a) => { await api(`/api/jobs/${id}/${a}`, {method:'POST'}).catch(e=>toast(e.message)); loadJobs(); };
+window.setOutLang = async l => { try{ S.cfg = await post('/api/config', {output_lang:l}); }catch(e){ return toast(e.message); } render(); toast(l==='en' ? '分析內容改成英文，下一支開始生效' : '分析內容改成繁體中文，下一支開始生效'); };
 window.togglePause = async () => { S.status = {...S.status, ...(await post('/api/queue/pause', {paused:!S.status.paused}))};
   toast(S.status.paused?'佇列已暫停（進行中的會做完）':'佇列繼續'); loadJobs(); };
 window.clearDone = async () => { await post('/api/queue/clear'); loadJobs(); };
@@ -1022,7 +1023,7 @@ register({id:'video', name:'影片內容', icon:'🎬', group:'main', hidden:tru
     const url = lv.url || (/^https?:/.test(r.source)?r.source:''); r.url = url; r.kind = lv.kind;
     const pod = lv.kind==='podcast';
     const cat = catOfVideo(lv);
-    const hasZh = r.segments.some(x=>x.zh);
+    const hasZh = r.segments.some(x=>x.zh||x.en);
     const dlName = (r.name || s.title || 'video').replace(/[\/:*?"<>|]+/g,' ').slice(0,80);
     const inReps = S.reps.filter(x=>(x.video_ids||[]).includes(r.id));
     const same = S.videos.filter(v=>v.channel && v.channel===lv.channel && v.id!==r.id).slice(0,4);
@@ -1046,7 +1047,7 @@ register({id:'video', name:'影片內容', icon:'🎬', group:'main', hidden:tru
         ${url?`<button class="btn s" onclick="reanalyze()">用其他設定重新分析</button>`:''}
         <button class="btn s danger" onclick="askDel('${esc(r.id)}')">刪除</button></div>
       <div class="tabs" id="vTabs"><button data-t="sum">總結</button><button data-t="notes">分段筆記</button>
-        <button data-t="tr">逐字稿${hasZh?'＋中譯':''}</button>${r.captions.length?'<button data-t="frames">畫面</button>':''}</div>
+        <button data-t="tr">逐字稿${hasZh?'＋翻譯':''}</button>${r.captions.length?'<button data-t="frames">畫面</button>':''}</div>
       <div id="tabBody"></div>
     </div>
     <div class="side">
@@ -1084,22 +1085,22 @@ function renderTab(){
   } else if(TAB==='notes'){
     body.innerHTML = `<div class="card md">${md(r.notes_md)}</div>`;
   } else if(TAB==='tr'){
-    const hasZh = r.segments.some(x=>x.zh);
+    const hasZh = r.segments.some(x=>x.zh||x.en);
     let m = hasZh ? store.get('trmode', 'both') : 'orig';
     body.innerHTML = `<div class="tools"><input type="text" id="trQ" placeholder="搜尋逐字稿…" value="${esc(LIB.q)}">
-      ${hasZh?`<div class="seg" id="trSeg"><button data-v="both">對照</button><button data-v="zh">只看中文</button><button data-v="orig">只看原文</button></div>`:''}
+      ${hasZh?`<div class="seg" id="trSeg"><button data-v="both">對照</button><button data-v="zh">只看翻譯</button><button data-v="orig">只看原文</button></div>`:''}
       <span class="muted sm" id="cnt"></span></div><div class="card" id="trList"></div>`;
     const setSeg = () => document.querySelectorAll('#trSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v===m));
     if(hasZh){ setSeg(); $('#trSeg').onclick = e => { const b = e.target.closest('button'); if(b){ m = b.dataset.v; store.set('trmode', m); setSeg(); draw(); } }; }
     const draw = () => {
       const q = $('#trQ').value.trim().toLowerCase();
       const hl = t => { const e = esc(t); if(!q) return e; return e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'), x=>`<mark>${x}</mark>`); };
-      const rows = r.segments.filter(x => !q || x.text.toLowerCase().includes(q) || (x.zh||'').toLowerCase().includes(q));
+      const rows = r.segments.filter(x => !q || x.text.toLowerCase().includes(q) || (x.zh||x.en||'').toLowerCase().includes(q));
       $('#cnt').textContent = q ? `${rows.length} 句符合` : `共 ${r.segments.length} 句`;
       $('#trList').innerHTML = rows.map(x => {
         const ts = `<button class="ts" onclick="seek(${x.start})">${fmt(x.start)}</button>`;
-        if(m==='both' && hasZh) return `<div class="tr">${ts}<div class="orig">${hl(x.text)}</div><div class="zh">${hl(x.zh||'')}</div></div>`;
-        return `<div class="tr one">${ts}<div>${hl(m==='zh' ? (x.zh||x.text) : x.text)}</div></div>`;
+        if(m==='both' && hasZh) return `<div class="tr">${ts}<div class="orig">${hl(x.text)}</div><div class="zh">${hl(x.zh||x.en||'')}</div></div>`;
+        return `<div class="tr one">${ts}<div>${hl(m==='zh' ? (x.zh||x.en||x.text) : x.text)}</div></div>`;
       }).join('') || '<div class="muted">沒有逐字稿</div>';
     };
     $('#trQ').oninput = draw; draw();
@@ -1404,7 +1405,7 @@ register({id:'report', name:'報告內容', title:'報告', icon:'📊', group:'
     const r = REP, eid = encodeURIComponent(r.id);
     let body = (r.report_md||r.markdown||'').replace(/^#\s+.+\n?/, '');
     let upd = '';
-    body = body.replace(/^##\s*本版更新[^\n]*\n[\s\S]*?(?=^##\s|(?![\s\S]))/m, m => { upd = m; return ''; });
+    body = body.replace(/^##\s*(?:本版更新|What Changed)[^\n]*\n[\s\S]*?(?=^##\s|(?![\s\S]))/m, m => { upd = m; return ''; });
     const updTitle = (upd.match(/^##\s*(.+)/)||[])[1] || '';
     return `
     <div class="row mb mtop"><button class="btn s ghost" onclick="go('day','${esc(r.date||'')}')">← ${esc(r.date||'')} 這天</button><button class="btn s ghost" onclick="go('library')">🗂 資料庫月曆</button></div>
@@ -1689,9 +1690,11 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
         <div class="note" style="margin-top:10px">如果存檔時正好在時段內，進行中的那一集會中斷，時段結束後從頭重做。</div>
         <div class="btns" style="justify-content:flex-start"><button class="btn pri" onclick="quietSave()">儲存設定</button></div>
         <div class="srow" style="margin-top:10px"><div class="grow"><b>目前狀態</b><span>${S.status.quiet?`暫停中（${esc(S.status.quiet)}）`:Q.enabled?'已設定，現在不在暫停時段':'全天都會分析'}</span></div></div></div>`; })(),
-      system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🌐 介面語言</h2>
-        <div class="seg" data-noi18n><button class="${LANG==='zh'?'on':''}" onclick="setLang('zh')">繁體中文</button><button class="${LANG==='en'?'on':''}" onclick="setLang('en')">English</button></div>
-        <div class="hint">只改介面文字。摘要、逐字稿和報告的內容仍是繁體中文。</div></div>
+      system: (()=>{ const W = S.wd || {}, C = S.cfg || {}; return `<div class="card mb"><h2>🌐 語言</h2>
+        <label class="f">介面</label><div class="seg" data-noi18n><button class="${LANG==='zh'?'on':''}" onclick="setLang('zh')">繁體中文</button><button class="${LANG==='en'?'on':''}" onclick="setLang('en')">English</button></div>
+        <div class="hint">選單、按鈕和說明的文字，每台裝置分開記住。</div>
+        <label class="f">分析內容</label><div class="seg" data-noi18n><button class="${C.output_lang!=='en'?'on':''}" onclick="setOutLang('zh')">繁體中文</button><button class="${C.output_lang==='en'?'on':''}" onclick="setOutLang('en')">English</button></div>
+        <div class="hint">摘要、筆記、報告和問答寫成什麼語言，跟影片本身的語言無關。下一支影片、下一份報告開始生效，已經分析好的不會改；點名紀錄固定用中文。</div></div>
       <div class="card mb"><h2>🔌 埠號</h2>
         <div class="muted sm mb">TACO 網頁介面使用的埠號。跟其他程式衝突時才需要改；改完要從系統匣結束 TACO 再重新開啟才會生效，網址和遠端網址的埠號也會跟著變。</div>
         <div class="row" style="gap:8px;align-items:center"><input type="number" id="cfgPort" min="1024" max="65535" value="${C.port||8765}" style="width:120px">

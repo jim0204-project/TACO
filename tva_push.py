@@ -22,14 +22,14 @@ API = "https://api.telegram.org/bot{token}/{method}"
 
 # 段落代號 → 日報／週報裡的標題（第一個符合的 ## 標題）
 SECTIONS = [
-    ("overview", "總覽", ("今日總覽", "本週總覽")),
-    ("themes", "主題整合／本週主軸", ("主題整合", "本週主軸")),
-    ("daily", "每日重點（週報）", ("每日重點",)),
-    ("consensus", "共識與分歧", ("共識與分歧",)),
-    ("data", "重要數據與事件", ("重要數據與事件",)),
-    ("followup", "後續／下週關注", ("後續關注", "下週關注")),
-    ("conclusion", "一句話結論", ("一句話結論",)),
-    ("updates", "本版更新（重新產生時）", ("本版更新",)),
+    ("overview", "總覽", ("今日總覽", "本週總覽", "Overview")),
+    ("themes", "主題整合／本週主軸", ("主題整合", "本週主軸", "Topics", "Main Themes")),
+    ("daily", "每日重點（週報）", ("每日重點", "Day by Day")),
+    ("consensus", "共識與分歧", ("共識與分歧", "Agreement")),
+    ("data", "重要數據與事件", ("重要數據與事件", "Key Figures")),
+    ("followup", "後續／下週關注", ("後續關注", "下週關注", "What to Watch")),
+    ("conclusion", "一句話結論", ("一句話結論", "Conclusion")),
+    ("updates", "本版更新（重新產生時）", ("本版更新", "What Changed")),
 ]
 DEFAULT_SECTIONS = ["overview", "conclusion", "link"]
 
@@ -159,9 +159,12 @@ def split_sections(md: str) -> dict[str, str]:
 def report_message(r: dict, sections: list[str], base_url: str = "") -> str:
     is_week = report.is_week(str(r.get("key", "")))
     label = f"📅 週報 {r.get('start', '')}～{r.get('date', '')}" if is_week else f"📊 日報 {r.get('date', '')}"
+    en = r.get("out_lang") == "en"
+    if en:
+        label = f"📅 Weekly report {r.get('start', '')}～{r.get('date', '')}" if is_week else f"📊 Daily report {r.get('date', '')}"
     head = (f"<b>{html.escape(r.get('category', ''))}｜{label}</b>"
-            + (f"（第 {r['version']} 版）" if r.get("version", 1) > 1 else "")
-            + f"\n<b>{html.escape(r.get('title', ''))}</b>\n<i>收錄 {len(r.get('videos', []))} 支・{html.escape(r.get('engine', ''))}</i>")
+            + ((f" (v{r['version']})" if en else f"（第 {r['version']} 版）") if r.get("version", 1) > 1 else "")
+            + f"\n<b>{html.escape(r.get('title', ''))}</b>\n<i>{'' if en else '收錄 '}{len(r.get('videos', []))} {'items' if en else '支'}・{html.escape(r.get('engine', ''))}</i>")
     secs = split_sections(r.get("report_md", ""))
     parts = [head]
     for k, name, _ in SECTIONS:
@@ -170,7 +173,7 @@ def report_message(r: dict, sections: list[str], base_url: str = "") -> str:
                           if re.search(r"^## " + re.escape(t), r.get("report_md", ""), re.M)), name)
             parts.append(f"<b>▍{html.escape(title)}</b>\n{md_to_tg(secs[k])}")
     if "link" in sections and base_url:
-        parts.append(f'<a href="{html.escape(base_url.rstrip("/"))}/#report/{urllib.parse.quote(r["id"])}">📖 閱讀完整報告</a>')
+        parts.append(f'<a href="{html.escape(base_url.rstrip("/"))}/#report/{urllib.parse.quote(r["id"])}">📖 {"Read the full report" if en else "閱讀完整報告"}</a>')
     return "\n\n".join(parts)
 
 

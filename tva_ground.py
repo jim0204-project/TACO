@@ -146,6 +146,58 @@ def unverified_numbers(summary: str, transcript: str, codes: set[str] = frozense
     return bad
 
 
+# ---------------------------------------------------------------- 英文摘要（輸出語言選英文時）
+_EN_SCALE = {"trillion": 1e12, "tn": 1e12, "billion": 1e9, "bn": 1e9, "million": 1e6, "mn": 1e6, "thousand": 1e3, "k": 1e3}
+_EN_NUM = re.compile(r"(?<![0-9A-Za-z_.:/\[])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(trillion|tn|billion|bn|million|mn|thousand|k|percentage points?|percent|%)?(?![0-9A-Za-z:])", re.I)
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+_EN_DATE = re.compile(r"\b(" + "|".join(f"{m[:3]}(?:{m[3:]})?" if len(m) > 3 else m for m in _MONTHS)
+                      + r")\.?\s+(?:(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s*(20\d{2}))?|(20\d{2}))")   # 月份要大寫開頭，避免把 may 20 當日期
+
+
+def _en_values(text: str) -> set[float]:
+    vals = set()
+    for m in _EN_NUM.finditer(text):
+        base = float(m.group(1).replace(",", "") + (m.group(2) or ""))
+        vals |= {round(base, 4), round(base * _EN_SCALE.get((m.group(3) or "").lower(), 1), 4)}
+    return vals
+
+
+def unverified_numbers_en(summary: str, transcript: str, codes: set[str] = frozenset()) -> list[str]:
+    """英文摘要裡對不回逐字稿的數字：35 億 ＝ 3.5 billion、3 兆 5200 億 ＝ 3.52 trillion 都算對得上（四捨五入容許 0.5%）"""
+    tv = transcript_values(transcript) | _en_values(transcript)
+    t = cn_to_digits(transcript)
+    for m in re.finditer(r"(\d+)\s*(兆|億)\s*(\d+)\s*(億|萬)", t):   # 兩個單位連著講的合計
+        tv.add(float(m.group(1)) * _SCALE[m.group(2)] + float(m.group(3)) * _SCALE[m.group(4)])
+    text = _masked(_EN_DATE.sub(lambda m: " " * len(m.group(0)), summary))
+    bad = []
+    for m in _EN_NUM.finditer(text):
+        raw, unit, token = m.group(1).replace(",", ""), (m.group(3) or "").lower(), m.group(0).strip()
+        base = float(raw + (m.group(2) or ""))
+        if not unit and not m.group(2) and (base < 100 or raw in codes or 1900 <= base <= 2100):
+            continue
+        cand = {base, base * _EN_SCALE.get(unit, 1)}
+        if any(abs(c - v) <= (abs(v) * 0.005 if unit in _EN_SCALE else 1e-4) for c in cand for v in tv):
+            continue
+        if token not in bad:
+            bad.append(token)
+    return bad
+
+
+def later_dates_en(summary: str, ep_date: str, transcript: str) -> list[str]:
+    """英文寫法的日期（March 5, 2027、Mar 2027）裡，晚於本集日期、且逐字稿沒講過的"""
+    y0, m0, d0 = (int(x) for x in ep_date.split("-"))
+    said = {(m.group(1)[:3].lower(), m.group(2)) for m in _EN_DATE.finditer(transcript)}
+    out = []
+    for mo in _EN_DATE.finditer(summary):
+        m = next(i for i, n in enumerate(_MONTHS, 1) if n.startswith(mo.group(1)[:3]))
+        d, y = int(mo.group(2) or 0), int(mo.group(3) or mo.group(4) or y0)
+        if (y, m, d) <= (y0, m0, d0 if d else 0) or (mo.group(1)[:3].lower(), mo.group(2)) in said:
+            continue
+        if not _said(transcript, y if not d or y != y0 else None, m, d or None) and mo.group(0) not in out:
+            out.append(mo.group(0))
+    return out
+
+
 # ---------------------------------------------------------------- 日期
 def _cn_variants(n: int) -> list[str]:
     digits = "零一二三四五六七八九"

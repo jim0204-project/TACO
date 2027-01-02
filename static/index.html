@@ -1640,7 +1640,7 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
       backup: (()=>{ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {}, st = C.state || {db:{}, code:{}};
         const local = ['127.0.0.1','localhost'].includes(location.hostname);
         return `<div class="card mb"><h2>🗄 資料庫備份（複製到另一個資料夾）</h2>
-        <div class="muted sm mb">把分析結果、點名資料、問答索引、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。</div>
+        <div class="muted sm mb">把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。</div>
         <div class="hint">可以選雲端同步資料夾，例如 Google 雲端硬碟的 <b>G:\\我的雲端硬碟\\TACO備份</b>（也可以直接把路徑貼進下面的欄位）。注意雲端空間要夠，而且檔案很多，第一次同步上雲端會花很久。</div>
         <label class="f">備份資料夾</label>
         <div class="row" style="gap:8px"><input type="text" id="bkFolder" value="${esc(D.folder||'')}" placeholder="例如 D:\\TACO備份" class="grow">

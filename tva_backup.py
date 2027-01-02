@@ -1,5 +1,5 @@
 """備份：
-1. 資料庫備份：把分析結果（output）、問答索引、佇列、設定複製到使用者選的資料夾。只新增和更新，不會刪備份裡的舊檔。
+1. 資料庫備份：把分析結果（output）、佇列、設定複製到使用者選的資料夾（問答索引不備份，可以從分析結果重建）。只新增和更新，不會刪備份裡的舊檔。
 2. 程式碼備份：把程式碼提交到本機 git，設定了 GitHub 倉庫網址就一併上傳。分析資料太大，不上傳。
 3. 機密資料清單：把金鑰、token 這類資料整理到專案最上層的「機密資料.txt」（不上傳），換電腦時照著重新填。
 
@@ -11,7 +11,6 @@ import json
 import os
 import re
 import shutil
-import sqlite3
 import subprocess
 import sys
 import threading
@@ -189,21 +188,6 @@ def _robocopy(src: Path, dst: Path, skip_frames: bool = False, dry: bool = False
     return r.returncode < 8, info or f"robocopy 結束碼 {r.returncode}"
 
 
-def _sqlite_copy(src: Path, dst: Path) -> None:
-    """問答索引用 SQLite 自己的備份功能複製，程式正在用也不會複製到一半的資料"""
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
-        return
-    tmp = dst.with_suffix(".tmp")
-    a = sqlite3.connect(f"file:{src.as_posix()}?mode=ro", uri=True, timeout=60)
-    b = sqlite3.connect(str(tmp))
-    try:
-        a.backup(b)
-    finally:
-        b.close()
-        a.close()
-    os.replace(tmp, dst)
-
-
 def run_db_backup(auto: bool = False) -> dict:
     st = STATE["db"]
     with _LOCK:
@@ -228,9 +212,7 @@ def run_db_backup(auto: bool = False) -> dict:
                     parts.append(info)
         if _CANCEL.is_set():
             raise Stopped()
-        st["stage"] = "複製問答索引"
-        for f in HERE.glob("*.sqlite"):
-            _sqlite_copy(f, dst / f.name)
+        # 問答索引（*.sqlite）不備份：很大、每天整份更新，放雲端硬碟會塞滿垃圾桶；不見時 TACO 會自動從分析結果重建
         st["stage"] = "複製設定檔"
         (dst / "設定").mkdir(exist_ok=True)
         for name in SMALL_FILES:

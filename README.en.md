@@ -30,13 +30,13 @@ Windows only.
 4. To update later, double-click **`Update-TACO.bat`**. No Git needed; your results, settings and glossary are kept.
 
 Keys, such as the Telegram token, are never uploaded to GitHub. On a new PC, enter them again from the old PC's `機密資料.txt`.
-Analysis data (the `output` folder and `ask_index.sqlite`) is not on GitHub either; copy it back from a database backup.
+Analysis data (the `output` folder) is not on GitHub either; copy it back from a database backup. You don't need to move the question index `ask_index.sqlite`; TACO rebuilds it after it starts.
 
 Required programs and models are listed in `安裝/需求清單.json`, Python packages in `requirements.txt`.
 
 ## Backup (Settings → Backup)
 
-- **Database backup**: pick a folder, and results, mention records, the question index, the queue and settings are copied there, daily at a set time or on demand. It only adds and updates; old files in the backup are never deleted.
+- **Database backup**: pick a folder, and results, mention records, the queue and settings are copied there, daily at a set time or on demand. It only adds and updates; old files in the backup are never deleted. The question index is not backed up because it is large and changes every day, which fills a synced cloud drive; it is rebuilt from the results when needed.
 - **Code backup (GitHub)**: enter your own repository URL to upload the code daily or by hand. Tracked channels, analysis data, keys and this PC's settings (`config.json`) are never uploaded.
 - **Secrets list**: keys and tokens are collected in `機密資料.txt`, which stays on this PC.
 

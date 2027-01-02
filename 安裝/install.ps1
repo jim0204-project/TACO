@@ -237,6 +237,6 @@ if ((Ask (L '要開啟「開機自動啟動」和「當掉自動重開」嗎？ 
 Title (L '完成' 'Done')
 Show-Status | Out-Null
 Say (L '金鑰類的資料（例如 Telegram 推送）不會跟著程式碼過來，請照舊電腦的「機密資料.txt」到 TACO 設定頁重新填。' 'Keys (such as the Telegram token) do not come with the code. Enter them again in TACO''s settings, using the secrets file (機密資料.txt) on your old PC.')
-Say (L '舊電腦的分析資料如果要搬過來：把資料庫備份資料夾裡的 output、data、ask_index.sqlite 複製回這個專案資料夾，「設定」資料夾裡的檔案也複製回專案最上層。' 'To move analysis data from an old PC: copy output, data and ask_index.sqlite from the database backup folder into this project folder, and copy the files in its settings folder (設定) into the top of the project folder.')
+Say (L '舊電腦的分析資料如果要搬過來：把資料庫備份資料夾裡的 output、data 複製回這個專案資料夾，「設定」資料夾裡的檔案也複製回專案最上層。問答索引會自動重建。' 'To move analysis data from an old PC: copy output and data from the database backup folder into this project folder, and copy the files in its settings folder (設定) into the top of the project folder. The question index is rebuilt automatically.')
 if ((Ask (L '現在啟動 TACO 嗎？ Y / N' 'Start TACO now? Y / N') 'Y') -match '^[Yy]') { Start-Process (Join-Path $Root 'TACO.lnk') }
 Read-Host (L '按 Enter 關閉這個視窗' 'Press Enter to close this window') | Out-Null

@@ -644,7 +644,6 @@
 "例如 D:\\TACO備份": "e.g. D:\\TACO-backup",
 "https://github.com/你的帳號/倉庫名稱": "https://github.com/your-account/repository",
 "🗄 資料庫備份（複製到另一個資料夾）": "🗄 Database backup (copy to another folder)",
-"把分析結果、點名資料、問答索引、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。": "Copies analysis results, mentions, the question index, the queue and settings to a folder you choose (external disk, second disk or synced cloud folder). It only adds and updates; old files in the backup are never deleted. The first run takes longer.",
 "可以選雲端同步資料夾，例如 Google 雲端硬碟的": "A synced cloud folder works too, for example Google Drive's",
 "G:\\我的雲端硬碟\\TACO備份": "G:\\My Drive\\TACO-backup",
 "（也可以直接把路徑貼進下面的欄位）。注意雲端空間要夠，而且檔案很多，第一次同步上雲端會花很久。": " (or paste the path below). Make sure there is enough cloud space; there are many files and the first sync takes a long time.",
@@ -793,7 +792,6 @@
 "回答失敗：{}": "Could not answer: {}",
 "已從佇列移除": "Removed from the queue",
 "找不到這一集": "Episode not found",
-"複製問答索引": "Copying the question index",
 "複製設定檔": "Copying settings",
 "提交變動": "Committing changes",
 "還沒選備份資料夾": "No backup folder chosen yet",
@@ -1021,5 +1019,6 @@
 "分析內容改成英文，下一支開始生效": "Analysis output is now English, starting with the next item",
 "分析內容改成繁體中文，下一支開始生效": "Analysis output is now Traditional Chinese, starting with the next item",
 "自動判斷語言：{}": "Language detected: {}",
-"＋翻譯": " + translation"
+"＋翻譯": " + translation",
+"把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。": "Copies analysis results, mentions, the queue and settings to a folder you choose (external disk, second disk or synced cloud folder). It only adds and updates; old files in the backup are never deleted. The first run takes longer. The question index is not backed up; it is rebuilt from the analysis results when needed."
 }

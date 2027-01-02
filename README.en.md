@@ -36,7 +36,7 @@ Required programs and models are listed in `安裝/需求清單.json`, Python pa
 
 ## Backup (Settings → Backup)
 
-- **Database backup**: pick a folder, and results, mention records, the queue and settings are copied there, daily at a set time or on demand. It only adds and updates; old files in the backup are never deleted. The question index is not backed up because it is large and changes every day, which fills a synced cloud drive; it is rebuilt from the results when needed.
+- **Database backup**: pick a folder, and results, mention records, the queue and settings are copied there, daily at a set time or on demand. By default it only adds and updates. Turn on "Keep only the latest copy" to delete files that are no longer on this PC after each backup (if an unusually large number would be deleted, nothing is). The question index is not backed up because it is large and changes every day, which fills a synced cloud drive; it is rebuilt from the results when needed.
 - **Code backup (GitHub)**: enter your own repository URL to upload the code daily or by hand. Tracked channels, analysis data, keys and this PC's settings (`config.json`) are never uploaded.
 - **Secrets list**: keys and tokens are collected in `機密資料.txt`, which stays on this PC.
 

@@ -566,7 +566,6 @@
 "正在停止備份…": "Stopping the backup…",
 "略過": "skipped",
 "一起備份（檔案很多、佔空間）": "included (many files, takes space)",
-"備份到：{} 關鍵畫面截圖：{} 確定開始嗎？": "Back up to: {} Key frame images: {} Start now?",
 "開始備份資料庫": "Database backup started",
 "開始備份程式碼": "Code backup started",
 "已推送到 Telegram（{} 則）": "Pushed to Telegram ({} messages)",
@@ -1020,5 +1019,10 @@
 "分析內容改成繁體中文，下一支開始生效": "Analysis output is now Traditional Chinese, starting with the next item",
 "自動判斷語言：{}": "Language detected: {}",
 "＋翻譯": " + translation",
-"把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。": "Copies analysis results, mentions, the queue and settings to a folder you choose (external disk, second disk or synced cloud folder). It only adds and updates; old files in the backup are never deleted. The first run takes longer. The question index is not backed up; it is rebuilt from the analysis results when needed."
+"把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。": "Copies analysis results, mentions, the queue and settings to a folder you choose (external disk, second disk or synced cloud folder). The first run takes longer. The question index is not backed up; it is rebuilt from the analysis results when needed.",
+"只保留最新一份（備份完成後，刪掉電腦上已經沒有的舊檔）": "Keep only the latest copy (after each backup, delete old files that are no longer on this PC)",
+"備份完成後，會刪掉備份裡的舊檔": "After the backup, old files in it are deleted",
+"備份裡的舊檔會留著": "Old files in the backup are kept",
+"刪除舊檔": "Deleting old files",
+"備份到：{} 關鍵畫面截圖：{} {} 確定開始嗎？": "Back up to: {} Key frame images: {} {} Start now?"
 }

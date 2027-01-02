@@ -1,5 +1,5 @@
 """備份：
-1. 資料庫備份：把分析結果（output）、佇列、設定複製到使用者選的資料夾（問答索引不備份，可以從分析結果重建）。只新增和更新，不會刪備份裡的舊檔。
+1. 資料庫備份：把分析結果（output）、佇列、設定複製到使用者選的資料夾（問答索引不備份，可以從分析結果重建）。預設只新增和更新；開啟「只保留最新一份」（mirror）時，備份完成後會刪掉電腦上已經沒有的舊檔。
 2. 程式碼備份：把程式碼提交到本機 git，設定了 GitHub 倉庫網址就一併上傳。分析資料太大，不上傳。
 3. 機密資料清單：把金鑰、token 這類資料整理到專案最上層的「機密資料.txt」（不上傳），換電腦時照著重新填。
 
@@ -188,6 +188,50 @@ def _robocopy(src: Path, dst: Path, skip_frames: bool = False, dry: bool = False
     return r.returncode < 8, info or f"robocopy 結束碼 {r.returncode}"
 
 
+def _long(p) -> str:
+    """Windows 長路徑寫法，避免路徑超過 260 字時被誤判成檔案不存在"""
+    s = str(p)
+    return s if os.name != "nt" or s.startswith("\\\\") else "\\\\?\\" + s
+
+
+def prune_backup(dst: Path, names: list[str]) -> str:
+    """只保留最新一份：刪掉備份裡有、電腦上已經沒有的檔案。只處理 TACO 自己備份的資料夾，
+    要刪的檔案異常多（超過 50 個且超過備份的 20%）時不刪，避免電腦上的資料出問題時連備份一起刪掉。"""
+    extra, total = [], 0
+    for name in names:
+        src, top = _long(HERE / name), _long(dst / name)
+        if not os.path.isdir(src) or not os.path.isdir(top):
+            continue
+        for d, _, files in os.walk(top):
+            for f in files:
+                total += 1
+                p = os.path.join(d, f)
+                try:
+                    os.lstat(src + p[len(top):])
+                except (FileNotFoundError, NotADirectoryError):   # 其他錯誤（讀不到、沒權限）不算不存在
+                    extra.append(p)
+    if len(extra) > 50 and len(extra) > total * 0.2:
+        return f"要刪的舊檔太多（{len(extra):,} 個），這次沒有刪，請先確認電腦上的資料"
+    extra += [_long(p) for p in dst.glob("ask_index.*") if p.is_file()]   # 以前備份的問答索引，現在不再備份
+    done = 0
+    for p in extra:
+        if _CANCEL.is_set():
+            raise Stopped()
+        try:
+            os.remove(p)
+            done += 1
+        except OSError:
+            continue
+        d = os.path.dirname(p)
+        while len(d) > len(_long(dst)) + 1:   # 順手移除空資料夾；有東西的資料夾 rmdir 會失敗，不會被刪
+            try:
+                os.rmdir(d)
+            except OSError:
+                break
+            d = os.path.dirname(d)
+    return f"刪掉舊檔 {done:,} 個" + (f"，{len(extra) - done} 個刪不掉" if done < len(extra) else "") if extra else ""
+
+
 def run_db_backup(auto: bool = False) -> dict:
     st = STATE["db"]
     with _LOCK:
@@ -218,6 +262,11 @@ def run_db_backup(auto: bool = False) -> dict:
         for name in SMALL_FILES:
             if (HERE / name).exists():
                 shutil.copy2(HERE / name, dst / "設定" / name)
+        if cfg.get("mirror"):
+            st["stage"] = "刪除舊檔"
+            info = prune_backup(dst, ["output", "data", "_已移除_YouTube版"])
+            if info:
+                parts.append(info)
         mins = (time.time() - st["started"]) / 60
         result, ok = f"完成（{mins:.1f} 分鐘）：" + "；".join(parts) + ("（略過關鍵畫面截圖）" if skip else ""), True
     except Stopped:
@@ -384,8 +433,9 @@ def save_settings(patch: dict) -> dict:
             new["auto"] = bool(p["auto"])
         if "time" in p:
             new["time"] = config.valid_time(p["time"], cur[key]["time"])
-        if key == "db_backup" and "skip_frames" in p:
-            new["skip_frames"] = bool(p["skip_frames"])
+        for k in ("skip_frames", "mirror"):
+            if key == "db_backup" and k in p:
+                new[k] = bool(p[k])
         if key == "db_backup" and "folder" in p:
             new["folder"] = str(check_folder(p["folder"])) if str(p["folder"]).strip() else ""
         if key == "code_backup" and "repo" in p:

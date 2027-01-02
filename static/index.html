@@ -1558,7 +1558,7 @@ window.quietSave = async () => { const days = [0,1,2,3,4,5,6].filter(i => $('#qD
   try{ S.cfg = await post('/api/config', {quiet:{enabled:$('#qOn').checked, days, from:$('#qFrom').value, to:$('#qTo').value, skip_holidays:$('#qHol').checked}});
     S.status = await api('/api/status'); toast('已儲存，馬上生效'); render(); }catch(e){ toast(e.message); } };
 window.bkSave = async kind => { const patch = kind==='db'
-    ? {db_backup:{folder:$('#bkFolder').value.trim(), skip_frames:$('#bkSkip').checked, auto:$('#bkAuto').checked, time:$('#bkTime').value||'03:30'}}
+    ? {db_backup:{folder:$('#bkFolder').value.trim(), skip_frames:$('#bkSkip').checked, mirror:$('#bkMirror').checked, auto:$('#bkAuto').checked, time:$('#bkTime').value||'03:30'}}
     : {code_backup:{repo:$('#ghRepo').value.trim(), auto:$('#ghAuto').checked, time:$('#ghTime').value||'03:00'}};
   try{ S.cfg = await post('/api/config', patch); toast('已儲存'); render(); return true; }catch(e){ toast(e.message); return false; } };
 window.bkPick = async () => { toast('請在電腦上跳出的視窗選資料夾（雲端硬碟、外接硬碟都可以）');
@@ -1566,7 +1566,7 @@ window.bkPick = async () => { toast('請在電腦上跳出的視窗選資料夾�
 window.bkStop = async () => { if(!confirm('要停止這次備份嗎？已經複製的檔案會留在備份資料夾，下次備份會接著補齊。')) return;
   try{ await post('/api/backup/db/stop', {}); toast('正在停止備份…'); }catch(e){ toast(e.message); } setTimeout(()=>cfgWatch(true), 1500); };
 window.bkRun = async kind => { if(!(await bkSave(kind))) return;
-  if(kind==='db'){ const D = S.cfg.db_backup; if(!confirm(`備份到：${D.folder}\n關鍵畫面截圖：${D.skip_frames?'略過':'一起備份（檔案很多、佔空間）'}\n\n確定開始嗎？`)) return; }
+  if(kind==='db'){ const D = S.cfg.db_backup; if(!confirm(`備份到：${D.folder}\n關鍵畫面截圖：${D.skip_frames?'略過':'一起備份（檔案很多、佔空間）'}\n${D.mirror?'備份完成後，會刪掉備份裡的舊檔':'備份裡的舊檔會留著'}\n\n確定開始嗎？`)) return; }
   try{ await post(`/api/backup/${kind}/run`, {}); }catch(e){ return toast(e.message); }
   toast(kind==='db'?'開始備份資料庫':'開始備份程式碼'); setTimeout(()=>cfgWatch(true), 800); };
 window.wdSet = async p => { const W = S.wd || {}; try{ S.wd = await post('/api/autorestart', {enabled:W.enabled!==false, boot:W.boot!==false, ...p}); toast('已儲存，馬上生效'); }catch(e){ toast(e.message); } render(); };
@@ -1640,13 +1640,14 @@ register({id:'settings', name:'設定', icon:'⚙', group:'系統', live:[],
       backup: (()=>{ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {}, st = C.state || {db:{}, code:{}};
         const local = ['127.0.0.1','localhost'].includes(location.hostname);
         return `<div class="card mb"><h2>🗄 資料庫備份（複製到另一個資料夾）</h2>
-        <div class="muted sm mb">把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。只會新增和更新，不會刪掉備份裡的舊檔。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。</div>
+        <div class="muted sm mb">把分析結果、點名資料、佇列和設定複製到你選的資料夾（外接硬碟、另一顆硬碟或雲端同步資料夾）。第一次會比較久，之後只複製有變動的。問答索引不備份，需要時會從分析結果重建。</div>
         <div class="hint">可以選雲端同步資料夾，例如 Google 雲端硬碟的 <b>G:\\我的雲端硬碟\\TACO備份</b>（也可以直接把路徑貼進下面的欄位）。注意雲端空間要夠，而且檔案很多，第一次同步上雲端會花很久。</div>
         <label class="f">備份資料夾</label>
         <div class="row" style="gap:8px"><input type="text" id="bkFolder" value="${esc(D.folder||'')}" placeholder="例如 D:\\TACO備份" class="grow">
           ${local?'<button class="btn s" onclick="bkPick()">瀏覽…</button>':''}</div>
         ${local?'':'<div class="hint">遠端操作時請直接輸入那台電腦上的完整路徑；「瀏覽」按鈕只有在 TACO 那台電腦上開網頁才有。</div>'}
         <label class="chk" style="margin-top:12px"><input type="checkbox" id="bkSkip" ${D.skip_frames?'checked':''}> 略過關鍵畫面截圖（備份小很多、檔案少很多）</label>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="bkMirror" ${D.mirror?'checked':''}> 只保留最新一份（備份完成後，刪掉電腦上已經沒有的舊檔）</label>
         <div class="hint">截圖佔備份的大部分空間。略過後摘要、逐字稿、點名資料都還在，只是還原後影片頁看不到畫面截圖。</div>
         <label class="chk" style="margin-top:12px"><input type="checkbox" id="bkAuto" ${D.auto?'checked':''}> 每天自動備份</label>
         <div class="row" style="gap:8px;align-items:center"><span class="muted sm">時間</span><input type="time" id="bkTime" value="${esc(D.time||'03:30')}" style="width:auto"></div>
@@ -1736,7 +1737,7 @@ function bkStatHtml(kind){ const C = S.cfg || {}, c = (kind==='db'?C.db_backup:C
   const mins = st.running && st.started ? Math.max(0, Math.round((Date.now()/1000 - st.started)/60)) : 0;
   return `<div class="grow"><b>${st.running?'進行中':'上次備份'}</b><span>${st.running?esc((st.stage||'準備中')+(mins?`（已 ${mins} 分鐘）`:'')):c.last?esc(c.last+'　'+(c.last_result||'')):'還沒備份過'}</span></div>`; }
 function bkDirty(){ const C = S.cfg || {}, D = C.db_backup || {}, G = C.code_backup || {}, Q = C.quiet || {}, I = C.idle || {};
-  const pairs = [['#bkFolder', D.folder||''], ['#bkSkip', !!D.skip_frames], ['#bkAuto', !!D.auto], ['#bkTime', D.time||'03:30'],
+  const pairs = [['#bkFolder', D.folder||''], ['#bkSkip', !!D.skip_frames], ['#bkMirror', !!D.mirror], ['#bkAuto', !!D.auto], ['#bkTime', D.time||'03:30'],
     ['#ghRepo', G.repo||''], ['#ghAuto', !!G.auto], ['#ghTime', G.time||'03:00'], ['#cfgPort', String(C.port||8765)],
     ['#iOn', !!I.enabled], ['#iMin', String(I.minutes||5)], ['#qOn', !!Q.enabled], ['#qFrom', Q.from||'05:50'], ['#qTo', Q.to||'07:50'], ['#qHol', !!Q.skip_holidays],
     ...[0,1,2,3,4,5,6].map(i => ['#qD'+i, (Q.days||[0,1,2,3,4,5,6]).includes(i)])];

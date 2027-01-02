@@ -32,7 +32,6 @@ DEFAULT = {
         # 有另一個程式也會負責啟動它時，填那個程式的埠號：它開著就先讓它啟動，等 yield_seconds 秒還沒好才由 TACO 啟動
         "ollama": {"watch": False, "yield_port": 0, "yield_seconds": 120},
         "backfill": {"field": "", "from": "", "to": "", "started": "", "range_note": "", "note": ""},  # 要統計進度的回補範圍
-        "outbox": False,          # 頻道完成、每 100 集時寫「通知待送.json」給其他程式讀
         "hosts": {},              # 頻道名稱 → 主持人名單（點名紀錄判斷說話者用）
     },
 }

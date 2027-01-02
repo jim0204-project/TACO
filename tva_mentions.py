@@ -1102,7 +1102,6 @@ def progress_text(last: dict | None = None) -> str:
 
 # ------------------------------------------------------------------ 狀態.json ＋ 給其他程式的通知
 STATUS_NAME = "狀態.json"
-OUTBOX_NAME = "通知待送.json"   # 待送出的通知（config.json 的 personal.outbox 開啟才會寫；讀取的程式送出後標記 sent）
 BATCH = 100                      # 每完成 100 集算一批
 FIELDS = {
     "每日檔": ["日期", "分類", "版本", "更新時間", "集數"],
@@ -1187,7 +1186,7 @@ def write_review(cat_name: str = "股票") -> int:
 
 
 def write_status(event: str = "", cat_name: str = "股票") -> dict:
-    """更新 _點名資料/狀態.json；有 event（頻道完成、一批完成）就加進通知待送"""
+    """更新 _點名資料/狀態.json；有 event（頻道完成、一批完成）就記在「最近事件」"""
     with LOCK:
         d = _status_dir(cat_name)
         d.mkdir(parents=True, exist_ok=True)
@@ -1209,13 +1208,4 @@ def write_status(event: str = "", cat_name: str = "股票") -> dict:
             write_review(cat_name)
         except Exception:
             pass  # 例如檔案正用 Excel 開著：下一集做完再寫
-        if event and config.personal("outbox"):
-            ob = d / OUTBOX_NAME
-            try:
-                box = core.read_json(ob)
-            except Exception:
-                box = []
-            box.append({"時間": st["更新時間"], "事件": event, "進度": f"{st['回補進度']['已完成']}/{st['回補進度']['總數']}",
-                        "sent": False})
-            core.write_atomic(ob, json.dumps(box[-200:], ensure_ascii=False, indent=1))
         return st
